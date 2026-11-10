@@ -3,7 +3,7 @@
 # 变更: data.coarse_dir / statics_dir / split_manifest / hr_data_shape + loader.dl_data_ver
 # 目的: 固定架构与超参, 只变尺度, 使差异可归因于'灰度区间'
 data:
-  coarse_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_coarse
+  coarse_dir: /data/users/tangziqing/sbr/prepare_npz_outline_coarse
   day_night_filter: all
   dtype: float32
   hr_cropped_shape:
@@ -25,8 +25,8 @@ data:
   missing_value: 0.0
   normalize_json: null
   scheme: myj
-  split_manifest: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static_sq9to3/split.json
-  statics_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static_sq9to3
+  split_manifest: /data/users/tangziqing/sbr/prepare_npz_outline_static_sq9to3/split.json
+  statics_dir: /data/users/tangziqing/sbr/prepare_npz_outline_static_sq9to3
   target_levels:
   - 0
   - 1

@@ -11,10 +11,10 @@
 # si.phys_* 来源: phys_scale<-probe.meta.phys_scale, phys_dz<-config_wind_canvas_p2_div_mid.yml si.phys_dz, phys_div_tau<-config_wind_canvas_p2_div_mid.yml si.phys_div_tau(AGL 损失反标准化 + return_parts 诊断必需,基座无该三键)
 data:
   scheme: myj
-  coarse_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_coarse
-  statics_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static
+  coarse_dir: /data/users/tangziqing/sbr/prepare_npz_outline_coarse
+  statics_dir: /data/users/tangziqing/sbr/prepare_npz_outline_static
   normalize_json: null
-  split_manifest: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static/split.json
+  split_manifest: /data/users/tangziqing/sbr/prepare_npz_outline_static/split.json
   target_levels:
   - 0
   - 1

@@ -3,10 +3,10 @@
 # 变更: train.seed 78269 -> 78270(种子对照臂,其余逐键同参考臂)
 data:
   scheme: myj
-  coarse_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_coarse
-  statics_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static
+  coarse_dir: /data/users/tangziqing/sbr/prepare_npz_outline_coarse
+  statics_dir: /data/users/tangziqing/sbr/prepare_npz_outline_static
   normalize_json: null
-  split_manifest: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static/split.json
+  split_manifest: /data/users/tangziqing/sbr/prepare_npz_outline_static/split.json
   target_levels:
   - 0
   - 1

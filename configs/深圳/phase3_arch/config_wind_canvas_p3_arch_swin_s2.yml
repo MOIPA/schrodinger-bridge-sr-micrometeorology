@@ -4,10 +4,10 @@
 # 变更: train.seed = 78270(与 p3_arch_reg_s2 / p3_arch_unet_s2 同种子)
 data:
   scheme: myj
-  coarse_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_coarse
-  statics_dir: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static
+  coarse_dir: /data/users/tangziqing/sbr/prepare_npz_outline_coarse
+  statics_dir: /data/users/tangziqing/sbr/prepare_npz_outline_static
   normalize_json: null
-  split_manifest: /fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology/prepare_npz_outline_static/split.json
+  split_manifest: /data/users/tangziqing/sbr/prepare_npz_outline_static/split.json
   target_levels:
   - 0
   - 1
