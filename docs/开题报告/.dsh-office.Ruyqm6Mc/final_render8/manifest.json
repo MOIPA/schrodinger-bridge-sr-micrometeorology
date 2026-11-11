@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/Proposal_TangZiqing_2026.docx",
+  "sourceSha256": "a63c8eaadf151c211feabb6ac36f28e06f990be7d55d0b4772a973982f8ceca8",
+  "dpi": 144,
+  "pageCount": 29,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final_render8/page-0001.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 126449
+    },
+    {
+      "index": 2,
+      "page": 18,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final_render8/page-0002.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 317887
+    }
+  ],
+  "missingFonts": [
+    "SimSun"
+  ]
+}

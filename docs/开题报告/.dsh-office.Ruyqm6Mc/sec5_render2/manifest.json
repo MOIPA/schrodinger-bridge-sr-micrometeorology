@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/Proposal_TangZiqing_2026.docx",
+  "sourceSha256": "b14617ed3bad9cdcd56ebb5982578ee10ad5ca07a0b27450dd4a15ecf19a2c21",
+  "dpi": 144,
+  "pageCount": 26,
+  "images": [
+    {
+      "index": 1,
+      "page": 14,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0001.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 335035
+    },
+    {
+      "index": 2,
+      "page": 15,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0002.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 343076
+    },
+    {
+      "index": 3,
+      "page": 16,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0003.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 334513
+    },
+    {
+      "index": 4,
+      "page": 17,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0004.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 354005
+    },
+    {
+      "index": 5,
+      "page": 21,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0005.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 292722
+    },
+    {
+      "index": 6,
+      "page": 22,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0006.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 237658
+    },
+    {
+      "index": 7,
+      "page": 25,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0007.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 36690
+    },
+    {
+      "index": 8,
+      "page": 26,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/sec5_render2/page-0008.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 53331
+    }
+  ],
+  "missingFonts": [
+    "SimSun"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/Proposal_TangZiqing_2026.docx",
+  "sourceSha256": "17b9b215024fbaca6b7d94297e2a9835b90f3ce97a7216341bf086f5e7638a7d",
+  "dpi": 144,
+  "pageCount": 27,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0001.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 126449
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0002.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 334988
+    },
+    {
+      "index": 3,
+      "page": 6,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0003.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 363653
+    },
+    {
+      "index": 4,
+      "page": 7,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0004.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 307813
+    },
+    {
+      "index": 5,
+      "page": 18,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0005.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 294269
+    },
+    {
+      "index": 6,
+      "page": 19,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0006.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 323357
+    },
+    {
+      "index": 7,
+      "page": 21,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0007.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 128184
+    },
+    {
+      "index": 8,
+      "page": 22,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0008.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 249593
+    },
+    {
+      "index": 9,
+      "page": 25,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0009.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 152061
+    },
+    {
+      "index": 10,
+      "page": 26,
+      "path": "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/docs/开题报告/.dsh-office.Ruyqm6Mc/final3/page-0010.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 36786
+    }
+  ],
+  "missingFonts": [
+    "SimSun"
+  ]
+}
