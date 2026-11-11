@@ -1,0 +1,91 @@
+{
+  "block": 24,
+  "n_boot": 2000,
+  "seed": 0,
+  "hours": {
+    "first": "2020-07-16T00:00:00",
+    "last": "2020-07-31T23:00:00"
+  },
+  "rows": [
+    {
+      "target_km": 1.0,
+      "span_km": 3.0,
+      "span_ratio": 3.0,
+      "tag": "sq3to1_reg",
+      "npz": "sidequest_scale3x/results/sq3to1_reg_perhour.npz",
+      "n_hours": 144,
+      "rmse": 0.47482958613455317,
+      "y0_rmse": 0.6432911690126332,
+      "gain_pct": 26.187454607319772,
+      "gain_ci": [
+        17.246770825328923,
+        40.21293007148046
+      ],
+      "ratio": 0.7381254539268023
+    },
+    {
+      "target_km": 1.0,
+      "span_km": 9.0,
+      "span_ratio": 9.0,
+      "tag": "p3_arch_reg",
+      "npz": "results/phase3_arch/p3_arch_reg_perhour.npz",
+      "n_hours": 144,
+      "rmse": 0.8276750662802086,
+      "y0_rmse": 1.1160742798462466,
+      "gain_pct": 25.84050351969124,
+      "gain_ci": [
+        17.030980002363656,
+        38.00538909665958
+      ],
+      "ratio": 0.7415949648030876
+    },
+    {
+      "target_km": 1.0,
+      "span_km": 27.0,
+      "span_ratio": 27.0,
+      "tag": "p4_27to1_reg",
+      "npz": "results/phase4/p4_27to1_reg_perhour.npz",
+      "n_hours": 144,
+      "rmse": 1.0909035838835517,
+      "y0_rmse": 1.5168249209417675,
+      "gain_pct": 28.079795576787426,
+      "gain_ci": [
+        16.59861398355105,
+        41.144033100645416
+      ],
+      "ratio": 0.7192020442321257
+    },
+    {
+      "target_km": 3.0,
+      "span_km": 9.0,
+      "span_ratio": 3.0,
+      "tag": "sq9to3_reg",
+      "npz": "sidequest_scale3x/results/sq9to3_reg_perhour.npz",
+      "n_hours": 144,
+      "rmse": 0.4943064281564469,
+      "y0_rmse": 0.790244707410766,
+      "gain_pct": 37.44894163530179,
+      "gain_ci": [
+        27.451783478630425,
+        52.94151452770414
+      ],
+      "ratio": 0.6255105836469821
+    },
+    {
+      "target_km": 9.0,
+      "span_km": 27.0,
+      "span_ratio": 3.0,
+      "tag": "sq27to9_reg",
+      "npz": "sidequest_scale3x/results/sq27to9_reg_perhour.npz",
+      "n_hours": 144,
+      "rmse": 0.61422009825637,
+      "y0_rmse": 1.0395134939472477,
+      "gain_pct": 40.91273448273872,
+      "gain_ci": [
+        31.93233950951867,
+        51.97091239754599
+      ],
+      "ratio": 0.5908726551726128
+    }
+  ]
+}
