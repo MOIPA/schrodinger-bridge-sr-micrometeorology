@@ -88,6 +88,17 @@ def build_input_channel_names(groups, L, include_w):
         names += ['d_hgt']
     if 'coords' in groups:
         names += ['xlat', 'xlong']
+    # 多档联合输入:带 "scale:" 前缀的组统一排在最后(与 _inputs 同序)
+    for grp in groups:
+        if ':' not in grp:
+            continue
+        scale, base = grp.split(':', 1)
+        if base == 'coarse_wind_uv':
+            names += ['{}_{}_{:02d}'.format(scale, c, k) for c in ('u', 'v') for k in L]
+        elif base == 'coarse_w':
+            names += ['{}_w_{:02d}'.format(scale, k) for k in WL]
+        else:
+            raise ValueError("多档联合只支持 coarse_wind_uv / coarse_w,收到 " + grp)
     return names
 
 
@@ -153,6 +164,11 @@ class DatasetWindCanvasConfig(BaseDatasetConfig):
     include_w: bool = True
     normalize_json: typing.Optional[str] = None
     split_manifest: typing.Optional[str] = None
+    # 多档联合输入(阶段 4 T4.2):额外的粗端档位
+    #   {"d09": {"coarse_dir": ..., "statics_dir": ..., "normalize_json": Optional}}
+    # 组名写成 "d09:coarse_wind_uv" 这种带前缀的形式;**带前缀的组一律排在所有
+    # 无前缀组之后**(build_input_channel_names 用同一条规则,顺序即索引)。
+    extra_coarse: typing.Optional[dict] = None
     hr_data_shape: list[int] = dataclasses.field(default_factory=lambda: [99, 120])
     hr_cropped_shape: list[int] = dataclasses.field(default_factory=lambda: [96, 112])
     is_clipped: bool = False
@@ -168,7 +184,14 @@ class DatasetWindCanvasConfig(BaseDatasetConfig):
         assert self.scheme in ("myj", "ysu")
         assert self.dtype in ("float16", "float32")
         for g in self.input_groups:
-            assert g in INPUT_GROUPS, "unknown input group " + g
+            if ':' in g:                       # 多档联合:"d09:coarse_wind_uv"
+                scale, base = g.split(':', 1)
+                assert base in INPUT_GROUPS, "unknown input group " + g
+                assert self.extra_coarse and scale in self.extra_coarse, (
+                    "input group {} 引用了未配置的档位(缺 data.extra_coarse.{})"
+                    .format(g, scale))
+            else:
+                assert g in INPUT_GROUPS, "unknown input group " + g
         if self.day_night_filter != "all":
             # 细端 npz 不含 swdown,day/night 过滤无法在 canvas 上工作(评估侧按 cos SZA 分层)
             warnings.warn("canvas 数据集不支持 day_night_filter={},已降级为 all".format(
@@ -192,6 +215,15 @@ class DatasetWindCanvas(Dataset):
         self.fn = norms['fine'][self.c.scheme]
         self.cn = norms['coarse'][self.c.scheme]
         self.sn = norms['static']
+        # 多档联合输入:每个额外档位自带重网格表与标准化统计量
+        self.stat_extra, self.cn_extra = {}, {}
+        for scale, spec in (self.c.extra_coarse or {}).items():
+            self.stat_extra[scale] = CanvasStatics(spec['statics_dir'])
+            npath = spec.get('normalize_json') or os.path.join(spec['statics_dir'],
+                                                              'normalize_config.json')
+            with open(npath) as f:
+                nm = json.load(f)
+            self.cn_extra[scale] = nm['coarse'][self.c.scheme]
         self.L = list(self.c.target_levels)
         self.WL = list(range(self.L[0], self.L[-1] + 2))  # W 界面层
         self.dtype = torch.float32 if self.c.dtype == "float32" else torch.float16
@@ -220,8 +252,9 @@ class DatasetWindCanvas(Dataset):
         sig = np.asarray(self.fn[comp]['sigma'], dtype=np.float32)[self.L]
         return np.asarray(arr, dtype=np.float32)[self.L] / sig[:, None, None]
 
-    def _std_coarse_wind(self, arr, comp):
-        sig = np.asarray(self.cn[comp]['sigma'], dtype=np.float32)[self.L]
+    def _std_coarse_wind(self, arr, comp, cn=None):
+        cn = self.cn if cn is None else cn
+        sig = np.asarray(cn[comp]['sigma'], dtype=np.float32)[self.L]
         return np.asarray(arr, dtype=np.float32)[self.L] / sig[:, None, None]
 
     def _targets(self, fine):
@@ -268,7 +301,7 @@ class DatasetWindCanvas(Dataset):
         return torch.from_numpy(self.stat.place(
             self.stat.regrid_field(rho, 'mass'))).to(self.dtype)
 
-    def _inputs(self, co, stamp):
+    def _inputs(self, co, stamp, extras=None):
         g = self.c.input_groups
         chans = []
 
@@ -369,6 +402,28 @@ class DatasetWindCanvas(Dataset):
                 v = np.asarray(self.stat.d[key], dtype=np.float32)
                 v = (v - float(v.min())) / max(float(v.max() - v.min()), 1e-6)
                 add(name, v[None])
+        # ---- 多档联合输入:带 "scale:" 前缀的组,统一排在最后 ----
+        for grp in g:
+            if ':' not in grp:
+                continue
+            scale, base = grp.split(':', 1)
+            if extras is None or scale not in (extras or {}):
+                raise KeyError("input_groups 里出现了 {} ,但 config.data.extra_coarse "
+                              "没有配这一档".format(grp))
+            st = self.stat_extra[scale]
+            cn = self.cn_extra[scale]
+            c = extras[scale]
+            if base == 'coarse_wind_uv':
+                u = self._std_coarse_wind(c['c_u'], 'u', cn)
+                v = self._std_coarse_wind(c['c_v'], 'v', cn)
+                chans.append(st.place(st.regrid_field(u, 'u')))
+                chans.append(st.place(st.regrid_field(v, 'v')))
+            elif base == 'coarse_w':
+                sig = np.asarray(cn['w']['sigma'], dtype=np.float32)[self.WL]
+                w = np.asarray(c['c_w'], dtype=np.float32)[self.WL] / sig[:, None, None]
+                chans.append(st.place(st.regrid_field(w, 'mass')))
+            else:
+                raise ValueError("多档联合只支持 coarse_wind_uv / coarse_w,收到 " + grp)
         return torch.from_numpy(np.concatenate(chans, axis=0)).to(self.dtype)
 
     def __getitem__(self, idx):
@@ -380,9 +435,14 @@ class DatasetWindCanvas(Dataset):
                               "c_{}_{}.npz".format(self.c.scheme, stamp))
         with np.load(co_path) as f:
             co = {k: f[k] for k in f.keys()}
+        extras = {}
+        for scale, spec in (self.c.extra_coarse or {}).items():
+            ep = os.path.join(spec['coarse_dir'], "c_{}_{}.npz".format(self.c.scheme, stamp))
+            with np.load(ep) as f:
+                extras[scale] = {k: f[k] for k in f.keys()}
         y = self._targets(fine)
         y0 = self._y0(co)
-        x = self._inputs(co, stamp)
+        x = self._inputs(co, stamp, extras)
         rho = self._rho(co)
         n, nx = y.shape[0], x.shape[0]
         # rho 与 y/y0/x 拼成同一张量后再切,保证各段共享同一次随机裁剪窗口
