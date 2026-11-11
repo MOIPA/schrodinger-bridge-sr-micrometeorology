@@ -1,0 +1,27 @@
+{
+ "note": "y0 用 84 官方链的 acc_y0 累加量,主指标 AGL 10-500 m 矢量 RMSE",
+ "rows": [
+  {
+   "tag": "27to1",
+   "n_hours": 144,
+   "y0_main_rmse": 1.5168249204504287,
+   "n_cells": 15396480,
+   "coarse_shape": [
+    150,
+    180
+   ]
+  },
+  {
+   "tag": "54to1",
+   "n_hours": 144,
+   "y0_main_rmse": 1.704147417410927,
+   "n_cells": 15396480,
+   "coarse_shape": [
+    75,
+    90
+   ],
+   "delta_vs_first": 0.1873224969604983,
+   "pct_vs_first": 12.349645264588084
+  }
+ ]
+}
