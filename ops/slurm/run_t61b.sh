@@ -7,13 +7,16 @@
 # 用法:
 #   bash ops/slurm/run_t61b.sh
 #   DRY_RUN=1 bash ops/slurm/run_t61b.sh
+#   TAG=p4_27to1_ysu_reg_s2 REV=p4_xfer27to1_myj_s2 bash ops/slurm/run_t61b.sh   # 种子重复
+#   DEP_JOB=123 ...                                                        # 排在已有作业后
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
 . ops/slurm/slurm_common.sh
 
 DRY_RUN="${DRY_RUN:-0}"
-TAG="p4_27to1_ysu_reg"
-REV="p4_xfer27to1_myj"
+TAG="${TAG:-p4_27to1_ysu_reg}"
+REV="${REV:-p4_xfer27to1_myj}"
+DEP_JOB="${DEP_JOB:-}"
 CFG_ROOT="configs/深圳"
 OUT_DIR="results/phase6"
 TRAINER=scripts/train_regression_model.py
@@ -31,7 +34,7 @@ else
     if [ "$DRY_RUN" = "1" ]; then
         say "[DRY] 提交训练 ${TAG}"; jid="<train>"
     else
-        out=$(sub_train "${CFG_ROOT}/phase4/config_wind_canvas_${TAG}.yml" "$TAG" "$TRAINER" "")
+        out=$(sub_train "${CFG_ROOT}/phase4/config_wind_canvas_${TAG}.yml" "$TAG" "$TRAINER" "$DEP_JOB")
         echo "$out" | sed 's/^/    /'
         jid=$(echo "$out" | sed -n 's/.*Submitted batch job \([0-9]*\).*/\1/p')
         [ -z "$jid" ] && { say "[失败] 没拿到 jobid"; exit 1; }
