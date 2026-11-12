@@ -66,9 +66,26 @@ def main():
     idx_w = list(range(46, 70))          # w 24
     idx_10m = [70, 71]
 
-    acc = {k: {"m": [], "l": []} for k in ("uv", "w", "10m")}
+    # 物理量纲(m/s)换算:每通道乘该层 sigma(见 normalize_config.json 的 fine.<scheme>)
+    try:
+        fn = ds.fn
+        sig_u = np.asarray(fn['u']['sigma'], dtype=np.float64)[ds.L]
+        sig_v = np.asarray(fn['v']['sigma'], dtype=np.float64)[ds.L]
+        sig_w = np.asarray(fn['w']['sigma'], dtype=np.float64)[ds.WL[:len(ds.WL)]]
+        sig_u10 = np.asarray(fn['u10']['sigma'], dtype=np.float64).reshape(-1)
+        sig_v10 = np.asarray(fn['v10']['sigma'], dtype=np.float64).reshape(-1)
+        SIG = {"uv": np.concatenate([sig_u, sig_v]),
+               "w": sig_w,
+               "10m": np.array([sig_u10[0], sig_v10[0]])}
+        print("[phys] sigma(u) 10-500m:", np.round(sig_u[:3], 2), "...  sigma(w):",
+              np.round(sig_w[:3], 2), "sigma(u10)=", round(float(sig_u10[0]), 2))
+    except Exception as e:                                    # 换算失败就只报标准化空间
+        SIG = None
+        print("[phys] 跳过物理量纲换算:", repr(e))
+
+    acc = {k: {"m": [], "l": [], "mp": [], "lp": []} for k in ("uv", "w", "10m")}
     inc = {"truth": [], "li": [], "model": []}
-    per_tau = {t: {"m": [], "l": []} for t in range(1, 6)}
+    per_tau = {t: {"m": [], "l": [], "mp": [], "lp": []} for t in range(1, 6)}
 
     with torch.no_grad():
         for i in range(len(ds)):
@@ -87,9 +104,18 @@ def main():
                     el = (y0[:, sl] - y[:, sl]).pow(2).mean().sqrt().item()
                     acc[name]["m"].append(em)
                     acc[name]["l"].append(el)
+                    if SIG is not None:
+                        sg = torch.from_numpy(SIG[name]).to(pred.device).view(1, -1, 1, 1)
+                        e2m = ((pred[:, sl] - y[:, sl]) ** 2 * sg ** 2).mean(dim=(0, 2, 3))
+                        e2l = ((y0[:, sl] - y[:, sl]) ** 2 * sg ** 2).mean(dim=(0, 2, 3))
+                        acc[name]["mp"].append(float(e2m.mean().sqrt()))
+                        acc[name]["lp"].append(float(e2l.mean().sqrt()))
                     if name == "uv":
                         per_tau[tau]["m"].append(em)
                         per_tau[tau]["l"].append(el)
+                        if SIG is not None:
+                            per_tau[tau]["mp"].append(float(e2m.mean().sqrt()))
+                            per_tau[tau]["lp"].append(float(e2l.mean().sqrt()))
             t6 = [ds.frame(i, 0)["y"].cpu()] + frames_true + [ds.frame(i, 6)["y"].cpu()]
             l6 = [ds.frame(i, 0)["y0"].cpu()] + frames_li + [ds.frame(i, 6)["y0"].cpu()]
             m6 = [ds.frame(i, 0)["y0"].cpu()] + frames_mod + [ds.frame(i, 6)["y0"].cpu()]
@@ -103,10 +129,18 @@ def main():
             k: {"rmse_model": float(np.mean(v["m"])), "rmse_li": float(np.mean(v["l"])),
                 "gain_pct": float(100.0 * (1.0 - np.mean(v["m"]) / np.mean(v["l"])))}
             for k, v in acc.items()},
+        "metric_phys": ({
+            k: {"rmse_model": float(np.mean(v["mp"])), "rmse_li": float(np.mean(v["lp"])),
+                "gain_pct": float(100.0 * (1.0 - np.mean(v["mp"]) / np.mean(v["lp"])))}
+            for k, v in acc.items()} if SIG is not None else None),
         "per_tau_uv": {
             str(t): {"rmse_model": float(np.mean(v["m"])), "rmse_li": float(np.mean(v["l"])),
                      "gain_pct": float(100.0 * (1.0 - np.mean(v["m"]) / np.mean(v["l"])))}
             for t, v in per_tau.items()},
+        "per_tau_uv_phys": ({
+            str(t): {"rmse_model": float(np.mean(v["mp"])), "rmse_li": float(np.mean(v["lp"])),
+                     "gain_pct": float(100.0 * (1.0 - np.mean(v["mp"]) / np.mean(v["lp"])))}
+            for t, v in per_tau.items()} if SIG is not None else None),
         "tenmin_increment_rms": {k: float(np.mean(v)) for k, v in inc.items()},
     }
     res["tenmin_increment_ratio_vs_truth"] = {

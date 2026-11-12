@@ -64,7 +64,7 @@ def main():
                   meta={"config_path": cfg_path, "checkpoint": ck_path,
                         "note": "extra cond channels [{}:{}] zeroed".format(lo, hi)})
 
-    p = os.path.join(a.out_dir, "{}_summary{}.json".format(a.tag, a.out_suffix))
+    p = os.path.join(a.out_dir, "{}{}_summary.json".format(a.tag, a.out_suffix))
     with open(p, encoding="utf-8") as f:
         s = json.load(f)
     print("=== {} (extra channels [{}:{}] = 0) ===".format(a.tag, lo, hi))
