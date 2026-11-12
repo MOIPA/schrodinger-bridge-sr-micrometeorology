@@ -1,0 +1,15 @@
+{
+  "json": "results/phase5/p5_t51_li_unet/eval.json",
+  "n_windows": 142,
+  "n_blocks": 6,
+  "block": "24 h (one day per block)",
+  "n_boot": 2000,
+  "seed": 0,
+  "gain_pct": 7.532401240238684,
+  "ci95_pct": [
+    6.2786463881158525,
+    10.252082539380059
+  ],
+  "significant": true,
+  "note": "只有 6 个日块:CI 宽是样本量问题,不是模型问题;'CI 含 0'应读作'看不出',不能读作'证明无效'。"
+}

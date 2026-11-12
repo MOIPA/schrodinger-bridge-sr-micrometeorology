@@ -18,6 +18,7 @@ DEP_JOB="${DEP_JOB:-}"
 TAG="${TAG:-p5_t51_li_unet}"
 CFG="configs/深圳/phase5/config_wind_canvas_${TAG}.yml"
 TRAINER=scripts/train_regression_model.py
+CKPTDIR="data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_${TAG:-p5_t51_li_unet}"
 OUTDIR="results/phase5/${TAG}"
 say() { echo "[t51] $*"; }
 
@@ -60,7 +61,7 @@ sb="$LOGD/sbatch/eval_${TAG}.sbatch"
     echo "module load ${PY_MODULE}"
     echo "cd ${REPO} || exit 1"
     echo "python -u scripts/outline/98_t51_eval.py --cfg ${CFG} \\"
-    echo "    --ckpt_dir ${OUTDIR} --out ${OUTDIR}/eval.json --device cuda:0"
+    echo "    --ckpt_dir ${CKPTDIR} --out ${OUTDIR}/eval.json --device cuda:0"
 } >"$sb"
 sbatch "$sb" | tee -a "$LOGD/submit_history.log"
 say "$TAG: 评估已提交(依赖 ${jid:-无})"

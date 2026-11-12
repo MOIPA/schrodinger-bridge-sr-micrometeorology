@@ -48,7 +48,7 @@ def main():
         root_dir=ROOT, loader_config=cfg.loader, dataset_config=cfg.data,
         world_size=None, rank=None, train_valid_test_kinds=["test"])
     ds = dl["test"].dataset
-    ds.eval_no_crop = True
+    ds.eval_no_crop = False       # 与空间臂(84)一致:固定中心裁剪 96×112,不随机
     n_out = len(ds.target_channel_names())
     assert n_out == cfg.model.out_channel
 
@@ -85,6 +85,8 @@ def main():
 
     acc = {k: {"m": [], "l": [], "mp": [], "lp": []} for k in ("uv", "w", "10m")}
     inc = {"truth": [], "li": [], "model": []}
+    inc_err = {"li": [], "model": []}
+    per_win = []   # 每个窗口的 u/v SSE,供配对块 bootstrap 用
     per_tau = {t: {"m": [], "l": [], "mp": [], "lp": []} for t in range(1, 6)}
 
     with torch.no_grad():
@@ -92,9 +94,9 @@ def main():
             frames_true, frames_li, frames_mod = [], [], []
             for tau in range(1, 6):
                 s = ds.frame(i, tau)
-                y = s["y"].to(device).float()
-                y0 = s["y0"].to(device).float()
-                x = s["x"].to(device).float()
+                y = s["y"].unsqueeze(0).to(device).float()
+                y0 = s["y0"].unsqueeze(0).to(device).float()
+                x = s["x"].unsqueeze(0).to(device).float()
                 pred = reg.sample_y1_bare_diffusion(y0, x)[0].clamp(-50, 50)
                 frames_true.append(y.cpu())
                 frames_li.append(y0.cpu())
@@ -116,12 +118,26 @@ def main():
                         if SIG is not None:
                             per_tau[tau]["mp"].append(float(e2m.mean().sqrt()))
                             per_tau[tau]["lp"].append(float(e2l.mean().sqrt()))
-            t6 = [ds.frame(i, 0)["y"].cpu()] + frames_true + [ds.frame(i, 6)["y"].cpu()]
-            l6 = [ds.frame(i, 0)["y0"].cpu()] + frames_li + [ds.frame(i, 6)["y0"].cpu()]
-            m6 = [ds.frame(i, 0)["y0"].cpu()] + frames_mod + [ds.frame(i, 6)["y0"].cpu()]
+            sse_m = float(sum(((frames_mod[k][:, idx_uv] - frames_true[k][:, idx_uv]) ** 2).sum()
+                              for k in range(5)))
+            sse_l = float(sum(((frames_li[k][:, idx_uv] - frames_true[k][:, idx_uv]) ** 2).sum()
+                              for k in range(5)))
+            per_win.append({"window": i, "hour": ds.windows[i][0][:10],
+                            "sse_model": sse_m, "sse_li": sse_l,
+                            "n": int(sum(frames_true[k][:, idx_uv].numel() for k in range(5)))})
+            f0, f6 = ds.frame(i, 0), ds.frame(i, 6)
+            t6 = [f0["y"].cpu()] + frames_true + [f6["y"].cpu()]
+            l6 = [f0["y0"].cpu()] + frames_li + [f6["y0"].cpu()]
+            m6 = [f0["y0"].cpu()] + frames_mod + [f6["y0"].cpu()]
             for name, seq in (("truth", t6), ("li", l6), ("model", m6)):
                 d = [float((seq[k + 1] - seq[k]).pow(2).mean().sqrt()) for k in range(6)]
                 inc[name].append(float(np.mean(d)))
+            # 10 分钟增量的**误差**(不是量级):估计增量与真值增量的差
+            dt_true = [t6[k + 1] - t6[k] for k in range(6)]
+            for name, seq in (("li", l6), ("model", m6)):
+                e = [float((seq[k + 1] - seq[k] - dt_true[k]).pow(2).mean().sqrt())
+                     for k in range(6)]
+                inc_err[name].append(float(np.mean(e)))
 
     res = {
         "cfg": a.cfg, "ckpt_dir": a.ckpt_dir, "n_windows": len(ds),
@@ -141,8 +157,13 @@ def main():
             str(t): {"rmse_model": float(np.mean(v["mp"])), "rmse_li": float(np.mean(v["lp"])),
                      "gain_pct": float(100.0 * (1.0 - np.mean(v["mp"]) / np.mean(v["lp"])))}
             for t, v in per_tau.items()} if SIG is not None else None),
+        "per_window": per_win,
         "tenmin_increment_rms": {k: float(np.mean(v)) for k, v in inc.items()},
+        "tenmin_increment_err_rmse": {k: float(np.mean(v)) for k, v in inc_err.items()},
     }
+    res["tenmin_increment_err_skill_pct"] = float(
+        100.0 * (1.0 - res["tenmin_increment_err_rmse"]["model"]
+                 / res["tenmin_increment_err_rmse"]["li"]))
     res["tenmin_increment_ratio_vs_truth"] = {
         k: res["tenmin_increment_rms"][k] / res["tenmin_increment_rms"]["truth"]
         for k in ("li", "model")}
