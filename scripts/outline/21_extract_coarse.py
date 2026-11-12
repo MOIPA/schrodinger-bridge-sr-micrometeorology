@@ -102,12 +102,20 @@ def main():
     parser.add_argument("--domain", default="d02", choices=["d01", "d02", "d03"],
                         help="粗端来源域;27 km 档用 d01,开发档默认 d02")
     parser.add_argument("--out_dir", default=OUT_COARSE)
+    parser.add_argument("--dates", default="",
+                        help="只抽这些日期(逗号分隔 YYYYMMDD),用于跨参数化/鲁棒的 test-only 抽取")
     args = parser.parse_args()
 
     ensure_dir(args.out_dir)
     schemes = SCHEMES if args.scheme == "both" else [args.scheme]
     for scheme in schemes:
         files = domain_files(scheme, args.domain)
+        if args.dates:
+            keep = {d.strip() for d in args.dates.split(",") if d.strip()}
+            # 文件名是 wrfout_d01_2020-07-16_00:00:00 这种形式,日期带连字符
+            keep_dash = {"{}-{}-{}".format(d[:4], d[4:6], d[6:]) for d in keep}
+            files = [f for f in files
+                     if any(d in os.path.basename(f) for d in keep | keep_dash)]
         if args.limit > 0:
             files = files[:args.limit]
         print("scheme {} [{}]: {} files -> {}".format(scheme, args.domain, len(files), args.out_dir))

@@ -12,9 +12,13 @@ from datetime import datetime
 
 import numpy as np
 
-WRF_BASE = "/fsb/home/yutingwang/share/Data_WRFout/case01_Shenzhen"
-GEOG_BASE = "/fsb/home/yutingwang/share/WPS_GeoStatic"
-OUT_ROOT = "/fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology"
+# 2026-11-12:旧集群绝对路径已不可达;改成"环境变量优先、旧路径兜底",
+# 这样在 multiscale 上跑抽取/baseline 时不用改代码:
+#   export WRF_BASE=/data/shared/Data_WRFout/case01_Shenzhen
+#   export GEOG_BASE=/data/shared/WPS_GeoStatic        (若存在)
+WRF_BASE = os.environ.get("WRF_BASE", "/fsb/home/yutingwang/share/Data_WRFout/case01_Shenzhen")
+GEOG_BASE = os.environ.get("GEOG_BASE", "/fsb/home/yutingwang/share/WPS_GeoStatic")
+OUT_ROOT = os.environ.get("OUT_ROOT", "/fsb/home/yutingwang/ytw_tangzq/schrodinger-bridge-sr-micrometeorology")
 OUT_FINE = os.path.join(OUT_ROOT, "prepare_npz_outline_fine")
 OUT_COARSE = os.path.join(OUT_ROOT, "prepare_npz_outline_coarse")
 OUT_STATIC = os.path.join(OUT_ROOT, "prepare_npz_outline_static")
