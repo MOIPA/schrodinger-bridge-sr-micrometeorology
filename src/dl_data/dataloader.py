@@ -19,6 +19,7 @@ from src.dl_data.dataset_2d_tm2m import (
 )
 from src.dl_data.dataset_3d_wind import Dataset3dWind
 from src.dl_data.dataset_wind_canvas import DatasetWindCanvas, DatasetWindCanvasConfig
+from src.dl_data.dataset_temporal_canvas import DatasetTemporalCanvas
 from src.utils.random_seed_helper import get_torch_generator, seed_worker
 
 logger = getLogger()
@@ -50,10 +51,13 @@ def make_dataloaders_and_samplers(
         dataset_initializer = Dataset3dWind
         extension = "npz"
     elif dataset_config.dataset_name == "DatasetWindCanvas":
-        logger.info(f"{dataset_config.dataset_name=}")
-        dataset_initializer = DatasetWindCanvas
+        logger.info(f"{dataset_config.dataset_name=} temporal={getattr(dataset_config, 'temporal', False)}")
+        dataset_initializer = (DatasetTemporalCanvas
+                               if getattr(dataset_config, "temporal", False)
+                               else DatasetWindCanvas)
         extension = "npz"
         assert isinstance(dataset_config, DatasetWindCanvasConfig)
+
     else:
         raise NotImplementedError(
             f"Dataset {dataset_config.dataset_name} is not supported."

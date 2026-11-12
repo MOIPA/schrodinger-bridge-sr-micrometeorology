@@ -169,6 +169,11 @@ class DatasetWindCanvasConfig(BaseDatasetConfig):
     # 组名写成 "d09:coarse_wind_uv" 这种带前缀的形式;**带前缀的组一律排在所有
     # 无前缀组之后**(build_input_channel_names 用同一条规则,顺序即索引)。
     extra_coarse: typing.Optional[dict] = None
+    # 阶段 5 T5.1:时间窗口模式(逐时两端 -> 中间 5 帧 10 分钟)。
+    # 默认 False 时与改动前逐位一致;True 时 dataloader 换用 DatasetTemporalCanvas,
+    # 复用本 dataclass(避免再引入一套配置类),gap_frames 只在该模式下生效。
+    temporal: bool = False
+    gap_frames: int = 6
     hr_data_shape: list[int] = dataclasses.field(default_factory=lambda: [99, 120])
     hr_cropped_shape: list[int] = dataclasses.field(default_factory=lambda: [96, 112])
     is_clipped: bool = False
