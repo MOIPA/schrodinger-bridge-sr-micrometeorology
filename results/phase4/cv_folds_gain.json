@@ -1,0 +1,62 @@
+{
+ "rows": [
+  {
+   "tag": "p4_cv27to1_f1",
+   "n_hours": 168,
+   "rmse_model": 0.9991,
+   "rmse_y0": 1.5032,
+   "gain_pct": 33.54,
+   "gain_ci": [
+    29.22,
+    38.75
+   ]
+  },
+  {
+   "tag": "p4_cv27to1_f2",
+   "n_hours": 168,
+   "rmse_model": 0.9344,
+   "rmse_y0": 1.5396,
+   "gain_pct": 39.31,
+   "gain_ci": [
+    36.87,
+    41.5
+   ]
+  },
+  {
+   "tag": "p4_cv27to1_f3",
+   "n_hours": 168,
+   "rmse_model": 1.0461,
+   "rmse_y0": 1.5354,
+   "gain_pct": 31.86,
+   "gain_ci": [
+    26.07,
+    36.1
+   ]
+  },
+  {
+   "tag": "p4_cv27to1_f4",
+   "n_hours": 168,
+   "rmse_model": 1.2275,
+   "rmse_y0": 1.6113,
+   "gain_pct": 23.82,
+   "gain_ci": [
+    14.81,
+    33.02
+   ]
+  }
+ ],
+ "mean": 32.13,
+ "range_pp": 15.49,
+ "criteria": {
+  "baseline_gain": 28.1,
+  "tol_mean_pp": 2.0,
+  "tol_range_pp": 4.0,
+  "min_gain_pct": 20.0
+ },
+ "checks": {
+  "mean_ok": false,
+  "range_ok": false,
+  "min_ok": true
+ },
+ "verdict": "需修订"
+}
