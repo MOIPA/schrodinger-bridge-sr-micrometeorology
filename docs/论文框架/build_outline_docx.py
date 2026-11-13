@@ -1,53 +1,31 @@
 # -*- coding: utf-8 -*-
-"""生成《硕士学位论文框架与完成进度》docx。
+"""生成《硕士学位论文框架与完成进度》docx（第二版，平实版）。
 
-章节骨架严格沿用导师《研究任务计划与硕士论文大纲》，不改结构；
-所有数字均可经“附录 A 数字出处索引”追溯到 docs/ 下的报告文件。
+黑白排版，只用宋体和黑体，表格用全框线；章节结构沿用大纲。
+正文里的数字按章节列在附录，能追溯到 docs/ 下的报告。
 """
 
 import os
 
 from docx import Document
-from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt, RGBColor
+from docx.shared import Cm, Pt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "硕士论文框架与进度_20261113.docx")
 
-FONT_CN_BODY = "宋体"
-FONT_CN_HEAD = "黑体"
-FONT_EN = "Times New Roman"
-
-DONE, PART, NEG, TODO, WIP = "已完成", "部分完成", "负结果", "未开始", "进行中"
-STATUS_COLOR = {
-    DONE: RGBColor(0x1E, 0x7A, 0x34),
-    PART: RGBColor(0xB4, 0x5F, 0x06),
-    NEG: RGBColor(0xC0, 0x39, 0x2B),
-    TODO: RGBColor(0x80, 0x80, 0x80),
-    WIP: RGBColor(0x1F, 0x4E, 0x9A),
-}
-STATUS_FILL = {
-    DONE: "E4F0E6",
-    PART: "FBEFD9",
-    NEG: "F8E0DC",
-    TODO: "EFEFEF",
-    WIP: "DDE7F4",
-}
+SONG = "宋体"
+HEI = "黑体"
+TIMES = "Times New Roman"
 
 
-# --------------------------------------------------------------------------
-# 基础排版工具
-# --------------------------------------------------------------------------
-def set_font(run, cn=FONT_CN_BODY, size=10.5, bold=False, color=None, en=FONT_EN):
+def set_font(run, cn=SONG, size=10.5, bold=False, en=TIMES):
     run.font.size = Pt(size)
     run.bold = bold
     run.font.name = en
-    if color is not None:
-        run.font.color.rgb = color
     rpr = run._element.get_or_add_rPr()
     rfonts = rpr.find(qn("w:rFonts"))
     if rfonts is None:
@@ -58,38 +36,67 @@ def set_font(run, cn=FONT_CN_BODY, size=10.5, bold=False, color=None, en=FONT_EN
     rfonts.set(qn("w:eastAsia"), cn)
 
 
-def set_para_format(p, before=0, after=4, line=1.45, first_indent=None,
-                    align=None, keep_with_next=False, size=10.5):
-    """行距按“倍数 × 字号”折算成固定磅值，保证换字体后版面不变形。"""
+def fmt(p, before=0, after=4, line=1.6, size=10.5, indent=None,
+        align=WD_ALIGN_PARAGRAPH.JUSTIFY, keep_next=False):
     pf = p.paragraph_format
     pf.space_before = Pt(before)
     pf.space_after = Pt(after)
     pf.line_spacing = Pt(round(size * line, 1))
-    if first_indent is not None:
-        pf.first_line_indent = Cm(first_indent)
-    if align is not None:
-        p.alignment = align
-    if keep_with_next:
-        pf.keep_with_next = True
+    if indent is not None:
+        pf.first_line_indent = Cm(indent)
+    p.alignment = align
+    pf.keep_with_next = keep_next
+    return p
 
 
-def shade_cell(cell, fill):
-    tcpr = cell._tc.get_or_add_tcPr()
-    shd = OxmlElement("w:shd")
-    shd.set(qn("w:val"), "clear")
-    shd.set(qn("w:color"), "auto")
-    shd.set(qn("w:fill"), fill)
-    tcpr.append(shd)
+def body(doc, text, indent=0.74):
+    p = doc.add_paragraph()
+    fmt(p, after=4, indent=indent)
+    set_font(p.add_run(text))
+    return p
 
 
-def cell_valign_center(cell):
-    tcpr = cell._tc.get_or_add_tcPr()
-    va = OxmlElement("w:vAlign")
-    va.set(qn("w:val"), "center")
-    tcpr.append(va)
+def item(doc, text):
+    """不带首行缩进的条目行，用于创新点这类并列短句。"""
+    p = doc.add_paragraph()
+    fmt(p, after=2, indent=0.74)
+    set_font(p.add_run(text))
+    return p
 
 
-def set_cell_margins(table, top=60, bottom=60, left=90, right=90):
+def h1(doc, text):
+    p = doc.add_paragraph()
+    fmt(p, before=16, after=8, line=1.4, size=14, indent=0,
+        align=WD_ALIGN_PARAGRAPH.LEFT, keep_next=True)
+    set_font(p.add_run(text), cn=HEI, size=14, bold=True)
+    return p
+
+
+def chapter(doc, text):
+    p = doc.add_paragraph()
+    fmt(p, before=14, after=6, line=1.4, size=13, indent=0,
+        align=WD_ALIGN_PARAGRAPH.LEFT, keep_next=True)
+    set_font(p.add_run(text), cn=HEI, size=13, bold=True)
+    return p
+
+
+def h2(doc, text):
+    p = doc.add_paragraph()
+    fmt(p, before=9, after=2, line=1.4, size=11.5, indent=0,
+        align=WD_ALIGN_PARAGRAPH.LEFT, keep_next=True)
+    set_font(p.add_run(text), cn=HEI, size=11.5, bold=True)
+    return p
+
+
+def progress(doc, text):
+    p = doc.add_paragraph()
+    fmt(p, before=1, after=9, size=9.5, indent=0, align=WD_ALIGN_PARAGRAPH.LEFT)
+    set_font(p.add_run("进度："), cn=HEI, size=9.5, bold=True)
+    set_font(p.add_run(text), size=9.5)
+    return p
+
+
+def set_margins(table, top=40, bottom=40, left=90, right=90):
     tblpr = table._tbl.tblPr
     mar = OxmlElement("w:tblCellMar")
     for tag, val in (("top", top), ("left", left), ("bottom", bottom), ("right", right)):
@@ -100,24 +107,30 @@ def set_cell_margins(table, top=60, bottom=60, left=90, right=90):
     tblpr.append(mar)
 
 
-def set_col_widths(table, widths_cm):
-    """同时写 tblGrid 与每个单元格的 tcW —— 只写 tcW 时 LibreOffice 会用等分网格。"""
+def set_widths(table, widths):
     table.autofit = False
     tblpr = table._tbl.tblPr
     tblw = tblpr.find(qn("w:tblW"))
     if tblw is None:
         tblw = OxmlElement("w:tblW")
         tblpr.append(tblw)
-    tblw.set(qn("w:w"), str(int(sum(widths_cm) * 567)))
+    tblw.set(qn("w:w"), str(int(sum(widths) * 567)))
     tblw.set(qn("w:type"), "dxa")
     layout = OxmlElement("w:tblLayout")
     layout.set(qn("w:type"), "fixed")
     tblpr.append(layout)
-    for i, w in enumerate(widths_cm):
+    for i, w in enumerate(widths):
         table.columns[i].width = Cm(w)
     for row in table.rows:
-        for i, w in enumerate(widths_cm):
+        for i, w in enumerate(widths):
             row.cells[i].width = Cm(w)
+
+
+def no_split(row):
+    trpr = row._tr.get_or_add_trPr()
+    el = OxmlElement("w:cantSplit")
+    el.set(qn("w:val"), "true")
+    trpr.append(el)
 
 
 def repeat_header(row):
@@ -127,744 +140,474 @@ def repeat_header(row):
     trpr.append(el)
 
 
-def add_field(paragraph, instr, size=9, cn=FONT_CN_BODY):
-    run = paragraph.add_run()
-    set_font(run, cn=cn, size=size)
-    fld_begin = OxmlElement("w:fldChar")
-    fld_begin.set(qn("w:fldCharType"), "begin")
-    instr_el = OxmlElement("w:instrText")
-    instr_el.set(qn("xml:space"), "preserve")
-    instr_el.text = instr
-    fld_end = OxmlElement("w:fldChar")
-    fld_end.set(qn("w:fldCharType"), "end")
-    run._r.append(fld_begin)
-    run._r.append(instr_el)
-    run._r.append(fld_end)
-
-
-# --------------------------------------------------------------------------
-# 文档级构件
-# --------------------------------------------------------------------------
-def build_table(doc, headers, rows, widths, font_size=9, header_fill="E8EAED",
-                status_col=None, zebra=True, pad=60):
-    """rows: list of list[str]；status_col 指明哪一列按状态着色/填充。"""
-    table = doc.add_table(rows=1, cols=len(headers))
-    table.style = "Table Grid"
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table.autofit = False
-    set_cell_margins(table, top=pad, bottom=pad)
-
-    hdr = table.rows[0]
+def table(doc, headers, rows, widths, size=9, pad=40):
+    t = doc.add_table(rows=1, cols=len(headers))
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_margins(t, top=pad, bottom=pad)
+    hdr = t.rows[0]
     repeat_header(hdr)
     for i, h in enumerate(headers):
-        cell = hdr.cells[i]
-        cell.width = Cm(widths[i])
-        shade_cell(cell, header_fill)
-        cell_valign_center(cell)
-        p = cell.paragraphs[0]
-        set_para_format(p, before=1, after=1, line=1.15, size=font_size,
-                        align=WD_ALIGN_PARAGRAPH.CENTER)
-        run = p.add_run(h)
-        set_font(run, cn=FONT_CN_HEAD, size=font_size, bold=True)
-
-    for r_idx, row in enumerate(rows):
-        tr = table.add_row()
-        for c_idx, val in enumerate(row):
-            cell = tr.cells[c_idx]
-            cell.width = Cm(widths[c_idx])
-            cell_valign_center(cell)
-            if status_col is not None and c_idx == status_col and val in STATUS_FILL:
-                shade_cell(cell, STATUS_FILL[val])
-            elif zebra and r_idx % 2 == 1:
-                shade_cell(cell, "F7F8F9")
-            p = cell.paragraphs[0]
-            set_para_format(p, before=1, after=1, line=1.15, size=font_size,
-                            align=WD_ALIGN_PARAGRAPH.CENTER
-                            if c_idx in (0,) or (status_col is not None and c_idx == status_col)
-                            else WD_ALIGN_PARAGRAPH.LEFT)
-            run = p.add_run(val)
-            color = STATUS_COLOR.get(val) if (status_col is not None and c_idx == status_col) else None
-            set_font(run, size=font_size, bold=bool(color), color=color)
-    set_col_widths(table, widths)
-    return table
+        p = hdr.cells[i].paragraphs[0]
+        fmt(p, after=1, line=1.25, size=size, indent=0, align=WD_ALIGN_PARAGRAPH.CENTER)
+        set_font(p.add_run(h), cn=HEI, size=size, bold=True)
+    for row in rows:
+        tr = t.add_row()
+        for i, val in enumerate(row):
+            p = tr.cells[i].paragraphs[0]
+            center = (i == 0)
+            fmt(p, after=1, line=1.25, size=size, indent=0,
+                align=WD_ALIGN_PARAGRAPH.CENTER if center else WD_ALIGN_PARAGRAPH.LEFT)
+            set_font(p.add_run(val), size=size)
+    for row in t.rows:
+        no_split(row)
+    set_widths(t, widths)
+    return t
 
 
-def add_caption(doc, text):
+def caption(doc, text):
     p = doc.add_paragraph()
-    set_para_format(p, before=2, after=10, line=1.2, align=WD_ALIGN_PARAGRAPH.LEFT)
-    run = p.add_run(text)
-    set_font(run, size=8.5, color=RGBColor(0x66, 0x66, 0x66))
-
-
-# --------------------------------------------------------------------------
-# 内容
-# --------------------------------------------------------------------------
-def build_cover(doc):
-    def blank(n=1, size=10.5):
-        for _ in range(n):
-            par = doc.add_paragraph()
-            set_para_format(par, after=0, line=1.0, size=size)
-
-    blank(6)
-    p = doc.add_paragraph()
-    set_para_format(p, after=6, line=1.2, size=26, align=WD_ALIGN_PARAGRAPH.CENTER)
-    set_font(p.add_run("硕士学位论文框架与完成进度"), cn=FONT_CN_HEAD, size=26, bold=True)
-
-    p = doc.add_paragraph()
-    set_para_format(p, after=4, line=1.2, size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
-    set_font(p.add_run("Research Framework and Progress Report"), size=12,
-             color=RGBColor(0x55, 0x55, 0x55))
-
-    blank(3)
-    p = doc.add_paragraph()
-    set_para_format(p, after=8, line=1.5, size=18, align=WD_ALIGN_PARAGRAPH.CENTER)
-    set_font(p.add_run("基于深度学习的低空三维风场时空降尺度研究"), cn=FONT_CN_HEAD, size=18, bold=True)
-
-    p = doc.add_paragraph()
-    set_para_format(p, after=6, line=1.4, size=11, align=WD_ALIGN_PARAGRAPH.CENTER)
-    set_font(p.add_run("Deep Learning for Spatio-temporal Downscaling of 3-D Wind Fields in the Lower Boundary Layer"),
-             size=10.5, color=RGBColor(0x55, 0x55, 0x55))
-
-    blank(6)
-    info = [("汇 报 人", "唐子晴"), ("研究方向", "大气科学 · 气象大数据与人工智能"),
-            ("所属课题", "深圳低空三维风场降尺度（case01，2020 年 7 月）"),
-            ("提交日期", "2026 年 11 月 15 日")]
-    for k, v in info:
-        p = doc.add_paragraph()
-        set_para_format(p, after=6, line=1.4, size=11, align=WD_ALIGN_PARAGRAPH.CENTER)
-        set_font(p.add_run(k + "　"), size=11, color=RGBColor(0x44, 0x44, 0x44))
-        set_font(p.add_run(v), size=11, bold=True)
-
-    blank(5)
-    p = doc.add_paragraph()
-    set_para_format(p, after=2, line=1.4, size=9, align=WD_ALIGN_PARAGRAPH.CENTER)
-    set_font(p.add_run("依据导师 2026 年 11 月 12 日群内要求整理"), size=9,
-             color=RGBColor(0x77, 0x77, 0x77))
-    p = doc.add_paragraph()
-    set_para_format(p, after=0, line=1.4, size=9, align=WD_ALIGN_PARAGRAPH.CENTER)
-    set_font(p.add_run("章节结构沿用导师《研究任务计划与硕士论文大纲》，未作改动"), size=9,
-             color=RGBColor(0x77, 0x77, 0x77))
-
-
-def build_body(doc):
-    H1 = lambda t: add_h1(doc, t)
-    H2 = lambda t: add_h2(doc, t)
-
-    def body(text, indent=0.0):
-        p = doc.add_paragraph()
-        set_para_format(p, after=4, line=1.45, first_indent=indent,
-                        align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        set_font(p.add_run(text), size=10.5)
-        return p
-
-    def lead(text):
-        p = doc.add_paragraph()
-        set_para_format(p, before=2, after=8, line=1.45, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        set_font(p.add_run(text), size=10, color=RGBColor(0x3A, 0x3A, 0x3A))
-
-    def field(label, text):
-        p = doc.add_paragraph()
-        set_para_format(p, after=3, line=1.45, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        p.paragraph_format.left_indent = Cm(0.0)
-        set_font(p.add_run(label + "　"), cn=FONT_CN_HEAD, size=10, bold=True,
-                 color=RGBColor(0x22, 0x22, 0x22))
-        set_font(p.add_run(text), size=10.5)
-
-    def progress(exp, wr, status, note=""):
-        p = doc.add_paragraph()
-        set_para_format(p, after=10, line=1.35, align=WD_ALIGN_PARAGRAPH.LEFT)
-        set_font(p.add_run("进　度　"), cn=FONT_CN_HEAD, size=10, bold=True,
-                 color=RGBColor(0x22, 0x22, 0x22))
-        set_font(p.add_run("实验 "), size=9.5, color=RGBColor(0x44, 0x44, 0x44))
-        set_font(p.add_run(exp), size=9.5, bold=True)
-        set_font(p.add_run("　／　写作 "), size=9.5, color=RGBColor(0x44, 0x44, 0x44))
-        set_font(p.add_run(wr), size=9.5, bold=True)
-        set_font(p.add_run("　　"), size=9.5)
-        set_font(p.add_run("【" + status + "】"), size=10, bold=True,
-                 color=STATUS_COLOR[status])
-        if note:
-            set_font(p.add_run("　" + note), size=9, color=RGBColor(0x66, 0x66, 0x66))
-
-    # ======================================================================
-    H1("§0　这份文件是什么")
-
-    body("这是按导师 11 月 12 日群内要求提交的“论文框架 + 每章主要内容 + 完成进度”三合一材料。"
-         "章节骨架直接来自导师《研究任务计划与硕士论文大纲》，一级、二级标题不改动；"
-         "本文档填进去的是两样东西：每一节准备写什么，以及目前手上已有什么证据。", 0.0)
-
-    p = doc.add_paragraph()
-    set_para_format(p, before=2, after=4, line=1.45)
-    set_font(p.add_run("三个口径先说清楚："), cn=FONT_CN_HEAD, size=10, bold=True)
-
-    items = [
-        ("① 结构不动。", "七章标题、节标题与导师大纲逐字一致。若某节现有证据不足以支撑，"
-                    "标注状态并写明缺什么，而不是删节或合并。"),
-        ("② 进度分两列。", "“实验”指该节所需的数值实验是否跑完、有无可引用读数；"
-                      "“写作”指正文是否已成文。两列分开报，是因为目前实验完成度约八成、写作完成度为零，"
-                      "合成一个数字会把问题盖掉。"),
-        ("③ 每个数字带出处。", "正文中的结果一律用〔标记〕标注，标记到附录 A 查文件路径。"
-                         "凡是项目自建、非导师提供的量，在 §4 逐条列明来源与重建依据。"),
-    ]
-    for head, txt in items:
-        p = doc.add_paragraph()
-        set_para_format(p, after=3, line=1.45, first_indent=0.74,
-                        align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        set_font(p.add_run(head), cn=FONT_CN_HEAD, size=10, bold=True)
-        set_font(p.add_run(txt), size=10.5)
-
-    p = doc.add_paragraph()
-    set_para_format(p, before=6, after=4, line=1.45)
-    set_font(p.add_run("状态图例："), cn=FONT_CN_HEAD, size=10, bold=True)
-    legend = [(DONE, "该节所需实验全部完成，读数可直接写进正文"),
-              (PART, "主体已完成，但有明确缺口（缺一组实验或缺一项指标）"),
-              (NEG, "实验完成，但结果是负的（精度未提升或变差）——正文会如实写"),
-              (WIP, "正在跑，尚无可用读数"),
-              (TODO, "尚未开始")]
-    table = doc.add_table(rows=0, cols=2)
-    table.autofit = False
-    set_cell_margins(table, top=30, bottom=30)
-    for st, desc in legend:
-        tr = table.add_row()
-        c0, c1 = tr.cells[0], tr.cells[1]
-        c0.width = Cm(3.0)
-        c1.width = Cm(13.0)
-        shade_cell(c0, STATUS_FILL[st])
-        p0 = c0.paragraphs[0]
-        set_para_format(p0, before=1, after=1, line=1.2, align=WD_ALIGN_PARAGRAPH.CENTER)
-        set_font(p0.add_run("【" + st + "】"), size=9.5, bold=True, color=STATUS_COLOR[st])
-        p1 = c1.paragraphs[0]
-        set_para_format(p1, before=1, after=1, line=1.2)
-        set_font(p1.add_run(desc), size=9.5)
-    set_col_widths(table, [2.6, 13.4])
-
-    body("")
-    body("一句话结论：七章里有五章可以直接落笔；第 6 章缺的是观测数据接入——不是缺数据（探空数据已确认可得，"
-         "属纯工作量）；第 3、4 章各有一处口径需要与老师当面对齐。真正卡进度的不是实验，是写作。")
-
-    # ======================================================================
-    doc.add_page_break()
-    H1("§1　总体进度")
-
-    H2("分章进度")
-    rows = [
-        ["第 1 章", "研究背景、国内外进展、研究内容与结构", "文献就绪", "0%", "素材齐，缺成文"],
-        ["第 2 章", "数据与变量体系、两个空间、标准化、真值诊断、两层评估", "90%", "0%", "只差观测锚定层"],
-        ["第 3 章", "网络结构、分组消融、下垫面、太阳编码、损失设计", "100%", "0%", "含一处系统性负结果"],
-        ["第 4 章", "方法对比、分布类指标、监督空间选择、最终配置", "85%", "0%", "一组关键组合未测"],
-        ["第 5 章", "技巧—跨度规律、多档联合、时间维增强", "90%", "0%", "T5.3 部分完成"],
-        ["第 6 章", "跨参数化、eta 鲁棒性、观测锚定、个例分析", "45%", "0%", "模型侧完成，观测侧未接"],
-        ["第 7 章", "主要结论、创新点、局限与展望", "20%", "0%", "依赖前六章定稿"],
-    ]
-    build_table(doc, ["章", "本章内容", "实验", "写作", "状态说明"], rows,
-                [1.7, 7.2, 1.8, 1.5, 3.8], font_size=9)
-    add_caption(doc, "表 1　分章进度。实验列按“该章所需实验已产生可引用读数的比例”估；写作列全为 0，"
-                     "因为目前没有任何一章正文成文——这是这份框架要解决的问题。")
-
-    H2("35 项任务的完成分布")
-    body("导师大纲共列 35 项具体任务（T0.1–T6.5）。按“实验是否做完、有无可引用读数”计：已完成 27 项"
-         "（其中 4 项是负结果——实验做完了，但精度没有提升）、部分完成 5 项、未开始 3 项，合计 27/35 ≈ 77%，"
-         "约四分之三的实验任务已经收口。剩下的 8 项里，5 项是“差最后一块”（T0.7、T3.5、T5.3、T6.2、T6.5），"
-         "3 项需要接入新数据（T0.8、T6.3、T6.4）——而这 3 项中只有 T0.8（风廓线雷达）真正依赖外部资源。"
-         "逐项状态见 §3。")
-    p = doc.add_paragraph()
-    set_para_format(p, before=2, after=8, line=1.45)
-    set_font(p.add_run("需要提请注意："), cn=FONT_CN_HEAD, size=10, bold=True,
-             color=STATUS_COLOR[NEG])
-    set_font(p.add_run("大纲把“原生网格自洽的物理约束”列为创新点之一，而第 3 章的四项约束实验"
-                       "（散度、涡度、谱、极值）全部以精度为代价。这一条如何表述，建议组会定口径。"), size=10.5)
-
-    H2("三处需要组会拍板的问题")
-    q = [
-        ("问题一｜物理约束的负结果怎么写。",
-         "第 3.5 节：散度约束确实把输出散度压低 34%、超阈值比例压低 58%，机制成立；但残差模型的输出散度本来"
-         "就已经贴着真值水平（P95 5.5×10⁻⁴ 对真值 4.9×10⁻⁴），训练期的惩罚项主要在罚单步估计器的随机噪声。"
-         "是写成“机理成立但精度无增量”的定标方法与负结果发现，还是调整创新点表述？"),
-        ("问题二｜监督空间的最终形态。",
-         "第 4.3 节：双空间联合监督的切变收益（−20.5%）三种子一致显著，主指标改善（−9.2%）则对种子敏感。"
-         "更关键的是，联合监督是在扩散/SI 框架上验证的，而目前最优的回归架构是在另一条训练器上训练的——"
-         "“回归 + 联合监督”这个组合从来没有跑过。是先补这一组（单臂约 35 min GPU）再定稿检查点 C，"
-         "还是按现有结果定稿？"),
-        ("问题三｜test 只有 6 天。",
-         "全部跨档位结果共用 6 个 24 小时的测试块，所有置信区间都在 ±11 个百分点量级。"
-         "四折按日交叉验证的方案已定稿并提交代码（把 test 从 6 天扩到 28 天），但尚无读数。"
-         "第 5 章是否等它出结果再写？"),
-    ]
-    for head, txt in q:
-        p = doc.add_paragraph()
-        set_para_format(p, before=4, after=2, line=1.4, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        set_font(p.add_run(head), cn=FONT_CN_HEAD, size=10, bold=True)
-        p = doc.add_paragraph()
-        set_para_format(p, after=8, line=1.45, first_indent=0.74,
-                        align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        set_font(p.add_run(txt), size=10.5)
-
-    # ======================================================================
-    doc.add_page_break()
-    H1("§2　章节框架与每节主要内容")
-
-    body("以下逐章逐节给出三件事：这一节准备写什么、手上已有什么证据、进度如何。"
-         "证据一律用〔标记〕指向附录 A 的文件。第 1 章为综述章，不涉及本文实验。")
-
-    # ---------------------------- 第 1 章 ----------------------------
-    H1("第 1 章　绪论")
-    lead("本章不依赖本文实验，作用是立题：说明为什么需要 1 km 以下的三维风场、现有方法差在哪、本文要做哪三件事。")
-
-    H2("1.1　研究背景与意义")
-    field("写什么", "低空经济（物流、巡检、载人飞行）对 1 km 以下三维风场的业务需求，与现有数值模式业务分辨率"
-                   "（3–9 km）之间的落差；动力降尺度每提升一档分辨率的算力代价；由此引出数据驱动降尺度的动机。")
-    field("现有证据", "非实验章。产业与政策背景见文献综述〔文献〕；算力代价可用本项目的实际配置作例证——"
-                    "四重嵌套 27/9/3/1 km 的模拟成本〔0〕。")
-    progress("—", "0%", DONE, "不需实验，素材齐")
-
-    H2("1.2　国内外研究进展")
-    field("写什么", "统计降尺度与动力降尺度两条传统路线；深度学习降尺度的三条脉络——判别回归型、生成对抗型、"
-                   "扩散/生成型，物理约束作为横切主题；最后落到研究空白：现有工作的降尺度目标多为单层风速，"
-                   "或已插值到等压面/固定高度的产品，而“模式层三维风场的监督空间选择”这一精度损失发生在哪个"
-                   "空间的问题，尚未被正面研究。")
-    field("现有证据", "8 篇核心文献已逐篇读完并成文〔文献〕，与本文的异同对照已成表（含 CorrDiff 系、GAN 系、"
-                    "风能资源应用）。综述骨架可直接落笔。")
-    progress("—", "0%", DONE, "文献 100%，缺成文")
-
-    H2("1.3　研究内容与论文结构")
-    field("写什么", "三项研究内容：① 监督空间选择（模式层监督 vs 双空间联合监督）；② 降尺度技巧随跨度如何变化；"
-                   "③ 时间维增强与跨参数化、跨垂直层配置的泛化；配一张七章结构图。")
-    field("现有证据", "三项内容分别对应第 4、5、6 章，均已有结果，见后文。")
-    progress("100%", "0%", DONE)
-
-    # ---------------------------- 第 2 章 ----------------------------
-    H1("第 2 章　数据、变量体系与评估框架")
-    lead("本章是全文的“宪法”：数据怎么来、变量怎么选、在哪个空间打分、怎么防泄漏。"
-         "后面所有章节的对比之所以可比，全靠这一章的口径。")
-
-    H2("2.1　WRF 四重嵌套模拟、两套参数化配置与观测数据")
-    field("写什么", "深圳 case01（2020 年 7 月）四重嵌套 d01–d04（27/9/3/1 km）的模拟配置；myj 与 ysu 两套边界层"
-                   "参数化；两端数据的规模与逐时对齐方式；本节末尾交代观测资料的可得性评估。")
-    field("现有证据", "细端 d04 按逐 10 分钟抽取共 8928 个样本（744 文件 × 6 帧 × 2 套参数化），粗端 1488 个整点"
-                    "样本，两端 744 = 744 逐时对齐；抽查与原始 wrfout 逐点偏差为 0〔0〕。观测可得性："
-                    "探空 IGRA 九龙站（45004）完全可得；地面站 GHCNh 域内仅香港 2 站且为 3 小时频次；"
-                    "风廓线/激光测风雷达在共享数据中没有〔可行性〕。")
-    progress("100%", "0%", DONE)
-
-    H2("2.2　变量体系")
-    field("写什么", "动力核心（粗端 U/V 23 层）、几何通道（由 PHB 导出的逐层 z_agl）、下垫面（月均 log z0）、"
-                   "时间与太阳强迫编码（cos SZA）；以及“不输入地理坐标”的三条理由和支撑它的反例实验。"
-                   "几何通道要专门讨论业务可得性——PHB 在业务系统中不一定输出。")
-    field("现有证据", "网络输入 146 通道（72 状态 + 74 条件）；最终输入集 V* = 粗端 U/V（23 层）+ 粗端逐层 z_agl "
-                    "+ log z0 + cos(SZA) 单通道 + 细端几何。输入 XLAT/XLONG 的对照臂主指标恶化 0.083 m/s"
-                    "（+8.6%，显著），实证支持“坐标不进网络”〔1〕。")
-    progress("100%", "0%", DONE)
-
-    H2("2.3　训练空间与评估空间")
-    field("写什么", "两种监督方式的定义——模式层监督与双空间联合监督，唯一差别是精度损失在哪个空间计算；"
-                   "AGL 11 层交付空间（10–1000 m）与 ln z 线性插值算子；10 m 由 U10/V10 诊断通道承担；"
-                   "插值算子本身的误差定标。")
-    field("现有证据", "AGL 11 层：10/30/50/70/100/150/200/300/500/700/1000 m。往返试验（AGL→模式层→AGL）"
-                    "误差 u 0.146、v 0.155 m/s，约为信号量级的 11%，远小于任务误差（31% 量级），"
-                    "因此插值算子不构成瓶颈〔0〕。")
-    progress("100%", "0%", DONE)
-
-    H2("2.4　数据使用规范、标准化与模型元数据")
-    field("写什么", "防泄漏规则（细端逐时刻量一律禁用，只作监督目标）；标准化细则（风分量 μ=0 只缩放不平移、"
-                   "逐层 σ、粗细端独立统计、长尾变量先变换、残差项重算 σ）；eta 配置与统计量作为模型元数据"
-                   "随权重一同分发，保证推理端可复现。")
-    field("现有证据", "训练/验证/测试 = 528/72/144 小时（71.0/9.7/19.4%），按天气过程切 10 个连续块，"
-                    "留出块 0/5/9 互不相邻；σ 只在训练块上统计〔0〕〔冻结〕。")
-    progress("100%", "0%", DONE)
-
-    H2("2.5　真值场诊断")
-    field("写什么", "四项诊断及其各自回答的问题：各档动能谱与有效分辨率（降尺度目标定在哪）、d04 原生 C 网格的"
-                   "∇·(ρu) 残差定标（物理约束应该定多严）、跨嵌套位置偏移（粗端有没有系统位移）、"
-                   "两套参数化之间的差异（跨配置泛化的难度基线）。")
-    field("现有证据", "各档动能谱在约 7Δx 之后一致变陡（d04 即 7 km），降尺度可学习目标定在其上；"
-                    "9 km 与 1 km 之间无系统性位置偏移；myj 与 ysu 近地风速差 1.39 m/s，故训练固定 myj〔0〕。")
-    progress("100%", "0%", DONE)
-
-    H2("2.6　两层评估体系、分层维度与显著性检验")
-    field("写什么", "内部评估层（以 d04 为裁判，统一在 AGL 空间：逐层误差、切变误差、能谱、分位数、散度残差、"
-                   "空间分布）与观测锚定层（地面站 10 m、探空分箱）；分层维度——昼夜、城郊、强弱风、"
-                   "相对 PBLH 位置；以及块 bootstrap 显著性检验的口径。")
-    field("现有证据", "内部评估层已全部实现并在每一阶段使用，分层掩码含 pbl_low / pbl_ent / pbl_high 三档〔3e〕；"
-                    "显著性用配对移动块 bootstrap（块长 24 h、2000 次重采样）〔3c〕。观测锚定层尚未接入，"
-                    "对应 6.3、6.4 两节。")
-    progress("90%", "0%", PART, "内部层完成，观测层未接")
-
-    # ---------------------------- 第 3 章 ----------------------------
-    H1("第 3 章　模式层降尺度基准模型与输入条件分析")
-    lead("本章解决“网络吃什么、损失怎么定”两个地基问题，产出最终输入集 V* 与损失 L*。"
-         "也是全文唯一一处系统性负结果所在，会如实写并给出机制解释。")
-
-    H2("3.1　网络结构与训练配方")
-    field("写什么", "79.26 M 参数 UNet（inner 64、channel_mults [1,2,4,8,8]、attn_res [16]）的三个结构要点："
-                   "几何解读通道、高分辨率静态场的中部注入、残差学习；以及训练配方（L1、lr 2×10⁻⁴、"
-                   "150 轮上限、耐心 40、固定随机种子）。")
-    field("现有证据", "残差输出相对直接输出在同配置下降 27%（1.311 → 0.963 m/s），并且改变了整张消融表的排序——"
-                    "直接输出时 15 个配置中有 13 个打不过不学习的插值基线〔1〕。学习率 5×10⁻⁴ → 2×10⁻⁴ "
-                    "消除了训练早期的间歇性崩塌，精度打平（0.9574 对 0.9601）〔2〕。")
-    progress("100%", "0%", DONE)
-
-    H2("3.2　近地表参数冗余分析与分组消融")
-    field("写什么", "按“边界层湍流混合强度”这一条物理通道组织变量，而不是逐个变量判断重要性；然后做分组增量"
-                   "消融——MOST 组（RMOL/UST/PBLH）、强度补充组（HFX/T2/PSFC）、垂直层结组（θ 廓线）、"
-                   "粗端 W、几何通道。每组的物理含义不同，因此结果可以进入机理讨论而不只是排名。")
-    field("现有证据", "以残差基准 0.9634 为参照：cos SZA 替代四通道时间编码 0.9601（打平）、+细端 log z0 "
-                    "0.9607（打平）、+θ 廓线 +0.009（显著但仅 0.9%）、+MOST 组 +0.010（不显著）、"
-                    "+逐层 z_agl 差场 +0.034、+urban 分数 +0.079、+water/veg +0.081、+坐标 +0.083、"
-                    "+二维地形差 +0.116、+粗端 W +0.121、+逐时 PH +0.143〔1〕。")
-    progress("100%", "0%", DONE, "含多项负结果，均如实写")
-
-    H2("3.3　下垫面三级消融")
-    field("写什么", "log z0 → urban fraction → water/vegetation fraction 的逐级增量，"
-                   "分离动量粗糙度通道与热力反差通道各自的贡献。")
-    field("现有证据", "只有 log z0 有效（打平，作为必须项保留）；urban 与 water/vegetation 分别 +0.079 / +0.081 m/s，"
-                    "显著变差〔1〕。结论：在本文设置下下垫面主要通过动量粗糙度影响风场，热力反差通道没有增量。")
-    progress("100%", "0%", DONE)
-
-    H2("3.4　太阳强迫编码方案与地理坐标泄漏对照")
-    field("写什么", "仅时间编码 / 仅 cos SZA / 两者兼有三种组合，取最简且不劣者；以及地理坐标泄漏的对照实验——"
-                   "这是“不输入坐标”这条设计原则的实证支撑。")
-    field("现有证据", "cos SZA 单通道 0.9601 与四通道时间编码 0.9634 打平，按“取最简”选 cos SZA；"
-                    "在阶段 3 的胜出架构上复核，四通道时间编码 0.8275（Δ −0.0002，CI [−0.0074, +0.0109]），"
-                    "结论稳定，V* 不动〔3i〕。坐标泄漏臂 +0.083 m/s，训练/验证误差下降而测试变差的方向与预期一致〔1〕。")
-    progress("100%", "0%", DONE)
-
-    H2("3.5　损失设计：极值项、谱损失、原生网格连续方程约束")
-    field("写什么", "四类候选项与纯 L1 的对比；散度约束的离散口径（原生 C 网格、可压缩形式 ∇·(ρu)、"
-                   "按真值残差 P95 定标、权重三档敏感性）；以及“机制明明成立却没有正收益”的物理解释。")
-    field("现有证据", "负结果。L* = 纯 L1。相对基准：涡度结构匹配 +4.2%、L1+谱 +5.2%、L2 +6.1%、"
-                    "散度约束（含预热）+8.6%、极值项 +15.7%（显著有害，退化到插值基线水平）。"
-                    "散度约束确实把输出散度压低 34%、超阈值比例压低 58%，但残差模型的输出散度本来就贴着真值"
-                    "（P95 5.5×10⁻⁴ 对真值 4.9×10⁻⁴），训练期的 hinge 主要在惩罚单步估计器的随机噪声〔2〕。")
-    progress("100%", "0%", NEG, "四项全负，需定口径")
-
-    H2("3.6　本章小结")
-    field("写什么", "给出 V* 与 L* 的最终取值；两条工程结论（残差输出是第一杠杆、学习率决定训练稳定性）；"
-                   "把“物理约束无正收益”作为机理发现陈述，而不是当作失败一句带过。")
-    progress("100%", "0%", DONE)
-
-    # ---------------------------- 第 4 章 ----------------------------
-    H1("第 4 章　降尺度方法对比与监督空间选择")
-    lead("本章是全文核心，对应里程碑检查点 C——第一篇期刊论文与专利的触发点。")
-
-    H2("4.1　方法对比：插值基线、UNet、Transformer 类、回归 + 扩散两步法")
-    field("写什么", "四类方法的公平对比设计（容量匹配、种子重复、同一评估口径）；为什么确定性指标与分布类指标"
-                   "必须并报；以及各方法的失效模式。")
-    field("现有证据", "主指标（144 h，AGL 10–500 m 矢量 RMSE）：未学习基线 y0 1.1161、双三次插值 1.1617；"
-                    "SI 扩散集合 0.9420；回归 0.8277（−12.1%，CI [−0.1856, −0.0520]）、第二种子 0.8215（−12.8%）；"
-                    "EDM 两步法 0.8715（−7.5%）；SwinIR 0.9984（+5.9%）；同容量 UNet-small 1.0596（+12.5%）。"
-                    "容量从 19.87 M 增至 79.26 M 仅值 11.1%，而同容量档 SwinIR 比 UNet-small 好 5.8%〔3c〕〔3h〕。")
-    progress("100%", "0%", DONE)
-
-    H2("4.2　确定性指标与分布类指标的综合评估")
-    field("写什么", "为什么不能只用 RMSE 排序；集合质量的三项指标（spread、CRPS、秩直方图）；"
-                   "平滑与准确之间的权衡——这一节要为第 4.4 节的最终选型提供理由。")
-    field("现有证据", "EDM 的 CRPS 0.3384 为四臂最好（比 SI 集合 −6.8%），spread/RMSE 由 0.61–0.69 修复到 "
-                    "0.87–0.91，秩直方图由 U 形翻成中间隆起；但 RMSE 输给纯回归。结论定为“要条件均值选回归，"
-                    "要概率分布选 EDM”〔3g〕。SwinIR 点误差更差但切变误差更平滑（−12.2%），属“以抹平换差分平滑”〔3c〕。")
-    progress("100%", "0%", DONE)
-
-    H2("4.3　监督空间的选择")
-    field("写什么", "模式层监督与双空间联合监督的正面对决；附加消融把“监督空间对齐”与“等效低层加权”两种效应"
-                   "分开；并论证“直接学习 AGL 层”是被支配方案（主指标与切变两项都更差）。")
-    field("现有证据", "基线 0.9574 / 纯 AGL 0.9383（−2.0%，不显著）/ 低层加权 0.8904（−7.0%）/ "
-                    "加法联合 0.8697（−9.2%）；切变 0.00885 → 0.00704（−20.5%）。三种子重复后："
-                    "切变 −13.7% ~ −20.5% 三种子一致显著、10 m 最低层一致改善，是稳健收益；"
-                    "池化主指标的改善为 −0.01% ~ −9.2%（均值 −4.9%），对种子敏感，单种子的 −9.2% 不能单独引用〔3〕。"
-                    "效应分解：总增益 ≈ 低层加权 76% + 空间对齐 24%。超分增益随高度单调衰减："
-                    "10 m +29.9% → 500 m +18.1% → 1000 m +14.2%〔3f〕。")
-    progress("100%", "0%", PART, "主指标种子敏感")
-
-    H2("4.4　本章小结：最终配置与一处尚未闭合的口子")
-    field("写什么", "给出 M* + S* + V* + L* 的最终组合；并交代一个尚未闭合的地方——这是本章必须写进去的自我"
-                   "批评。")
-    field("现有证据", "按主指标排序，回归 + 模式层监督的 0.8277 为目前最优；联合监督的收益主要在切变（−20.5%）"
-                    "与低层。但联合监督是在扩散/SI 框架上验证的，回归是在另一条训练器上——"
-                    "“回归 + 联合监督”这个组合没有任何配置，从未跑过。这是检查点 C 之前唯一值得补的关键臂，"
-                    "单臂约 35 min GPU〔3c〕〔配置〕。")
-    progress("85%", "0%", PART, "关键组合未测")
-
-    # ---------------------------- 第 5 章 ----------------------------
-    H1("第 5 章　跨分辨率与时间维降尺度")
-    lead("本章回答“跨度变大怎么办”和“时间上怎么加密”，是第二篇期刊论文的主体。")
-
-    H2("5.1　27/9/3 km → 1 km 的技巧退化规律与有效分辨率解释")
-    field("写什么", "三个分辨率档位（外加一个合成稀释探针）的绝对误差与相对插值增益；用 WRF 有效分辨率理论解释"
-                   "“增益为何不随跨度衰减”；并明确写出样本量带来的置信区间限制。")
-    field("现有证据", "绝对 RMSE 0.4748 / 0.8277 / 1.0909（3× / 9× / 27×）；插值基线 0.6433 / 1.1161 / 1.5168；"
-                    "相对增益 26.2% / 25.8% / 28.1%（极差 2.2 个百分点）。54 km 合成点（由 d01 隔点抽样构造）"
-                    "1.2008 / 1.7041 / 29.5%。硬限制：test 只有 6 个 24 h 块，增益置信区间宽约 ±11 个百分点，"
-                    "因此只能说“看不出随跨度衰减”〔4c〕。")
-    progress("100%", "0%", DONE)
-
-    H2("5.2　辅助变量价值随降尺度跨度的变化")
-    field("写什么", "在 27→1 上复做缩减版消融，检验两个假设：辅助变量的边际价值是否随跨度增大而增大；"
-                   "粗端 W 的价值是否随输入分辨率变化。同时要交代一次中途修正——T4.3 曾出现离群读数，"
-                   "复核后确认是训练器与评估口径错配，统一口径后重训。")
-    field("现有证据", "统一回归口径后：aux 1.0835（Δ −0.0074，不显著）、w 1.0923（Δ +0.0014，不显著）；"
-                    "3→1 加 W 为 0.4696（Δ −0.0053，显著）。多档联合（T4.2）：multi9 0.4730（Δ −0.0018，不显著）、"
-                    "multi27 0.4703（Δ −0.0045，CI [−0.0101, −0.0008]，显著但小于 0.0100 的实用性门槛），"
-                    "按事先冻结的判据只计为边际增量〔4b〕〔4d〕。")
-    progress("100%", "0%", DONE, "含一次口径错配的更正")
-
-    H2("5.3　逐时 → 逐 10 分钟时间增强：方法、基线与变率评估")
-    field("写什么", "由两端整点帧重建中间 5 帧的窗口任务；线性时间插值（LI）基线；评估以 10 分钟变率的分布"
-                   "与增量误差为主——不以逐点 RMSE 定胜负，否则“压平变率”就能骗到好分数。")
-    field("现有证据", "u/v RMSE 0.4769 → 0.4437 m/s（−6.96%），合并 5 个时效的配对块 bootstrap +7.53%"
-                    "（CI [+6.28, +10.25]）；w −12.80%，10 m 风 −9.10%。10 分钟增量量级 0.904 × 真值"
-                    "（LI 为 0.937 ×），增量误差 0.3504 → 0.3103（−11.45%），即收益不是靠压平变率换来的〔5a〕。")
-    progress("70%", "0%", PART, "时间谱与 rank 直方图未做")
-
-    H2("5.4　本章小结")
-    field("写什么", "两条结论（增益平台的存在、时间维存在可测技巧）+ 一条限制（置信区间宽度来自样本量）+ "
-                   "与第二篇文章的关系。")
-    progress("90%", "0%", PART, "待 5.3 补齐谱与 rank")
-
-    # ---------------------------- 第 6 章 ----------------------------
-    H1("第 6 章　泛化能力、鲁棒性与观测锚定检验")
-    lead("本章检验“模型学到的是物理映射，还是这份数据的指纹”。目前完成一半：模型侧做完了，观测侧还没接。")
-
-    H2("6.1　跨参数化配置泛化")
-    field("写什么", "配置 1 训练 → 配置 2 测试及反向，回答模型学到的是参数化的指纹还是物理映射；"
-                   "四个迁移臂的对称性检验。")
-    field("现有证据", "四臂相对插值增益（种子均值）：myj→myj 27.81%、ysu→ysu 29.15%、myj→ysu 26.11%、"
-                    "ysu→myj 23.86%。可迁移但不对称：正向掉 1.7 个百分点、反向掉 5.3 个百分点，两臂种子范围"
-                    "不重叠；反向均值贴在预登记的 24% 线上，因此只写“贴线、略偏单向”，不写“证明对称”〔6b〕。")
-    progress("100%", "0%", DONE)
-
-    H2("6.2　粗端垂直层配置不匹配的鲁棒性与输入适配")
-    field("写什么", "粗端 eta 与训练时不一致时的性能损失；以及输入适配方法 adapt_coarse_input() 的设计"
-                   "（按真实高度定位源坐标 → 插值到训练时的静态层高序列 → 范围检查与日志）。")
-    field("现有证据", "以“评估期把粗端前 23 层按 2×/4× 抽稀再线性插回”作近似：2× 1.0915（Δ +0.0006，不显著）、"
-                    "4× 1.1211（Δ +0.0302，+2.8%，显著）；相对插值增益不降反升（28.1% → 28.6% → 29.0%）〔6a〕。"
-                    "这是扰动近似，不是换 eta 重跑；adapt_coarse_input() 本身尚未实现。")
-    progress("60%", "0%", PART, "抽稀近似，非重跑")
-
-    H2("6.3　地面站 10 m 检验")
-    field("写什么", "产品与 d04 分别对观测的误差并列报告——要回答的是“产品与真值共同离真实大气有多远”，"
-                   "而不是“产品离真值有多远”；须注明 WRF U10 为瞬时量、观测为 10 分钟平均的定义差异。")
-    field("现有证据", "暂无。数据部分可得：GHCNh 域内仅香港 2 站（45039 / 45045），时间分辨率 3 小时；"
-                    "深圳本地站（59493）不在该数据集中〔可行性〕。")
-    progress("0%", "0%", TODO, "需先接入 2 站")
-
-    H2("6.4　垂直廓线检验")
-    field("写什么", "GPS 探空按 AGL 目标层分箱平均后与产品对比；限定过渡时段（气球升速稳定）、"
-                   "给 bootstrap 置信区间、说明气球漂移带来的代表性误差。若后续取得雷达资料，"
-                   "增加连续廓线并单列一节。")
-    field("现有证据", "暂无。数据已确认可得：IGRA 九龙站（45004，22.31°N / 114.17°E，距域中心约 35 km，"
-                    "1949–2026 共 8.8 万条记录），不依赖外部资源，属纯工作量〔可行性〕。")
-    progress("0%", "0%", TODO, "数据可得，未接入")
-
-    H2("6.5　典型天气过程个例分析")
-    field("写什么", "强风 / 大切变过程、晴天日循环、夜间稳定边界层（低空急流）三类共 2–3 个个例的场结构对比图。")
-    field("现有证据", "已有素材：07-31 强风日与同协议确定性基线打平（+0.011），其余四天赢 0.16–0.23、"
-                    "07-30 赢 0.051；日变化曲线呈“清晨难、傍晚易”，幅度 1.63×〔3e〕。夜间低空急流个例尚未挑选。")
-    progress("50%", "0%", PART, "个例未挑")
-
-    H2("6.6　面向低空保障应用的能力与局限")
-    field("写什么", "把前面各章的数字翻译成应用语言——哪些高度、哪些天气条件下可用，误差多大，什么情况下不能用。"
-                   "这一节是全文与“低空经济”这个立项理由之间的兑现环节。")
-    progress("—", "0%", TODO, "依赖 6.3/6.4 结果")
-
-    # ---------------------------- 第 7 章 ----------------------------
-    H1("第 7 章　总结与展望")
-    lead("本章不产生新结果，全部内容由前六章支撑。")
-
-    H2("7.1　主要结论")
-    field("写什么", "五条结论，分别对应第 4、5、6 章：① 输入集与损失的收敛过程及其机理；② 监督空间选择的收益"
-                   "与效应分解；③ 技巧随跨度不衰减（含样本量限制）；④ 时间维的可测技巧；⑤ 跨参数化可迁移"
-                   "但不对称。")
-    progress("100%", "0%", DONE, "素材齐")
-
-    H2("7.2　创新点")
-    field("写什么", "大纲列出五条。按现有证据逐条核对后，其中四条有直接支撑，一条需要调整表述："
-                   "① 模式层三维目标与监督空间选择的正面研究（支撑充分）；"
-                   "② 可微插值层双空间联合监督（切变 −20.5% 三种子稳健，主指标种子敏感）；"
-                   "③ 原生网格自洽的物理约束——⚠ 四项约束实验全部负收益，建议改成“定标方法 + 负结果发现”；"
-                   "④ 跨档位技巧退化规律（四个点、增益极差 2.2 个百分点，样本量受限）；"
-                   "⑤ 两层评估体系与输入适配机制（内部层完成，观测层与适配函数待补）。")
-    progress("100%", "0%", NEG, "第③条需定口径")
-
-    H2("7.3　局限与展望")
-    field("写什么", "局限：仅一个月的模拟、天气型覆盖有限；垂直观测密度不足；跨档位结果共用 6 天测试集。"
-                   "展望：生成式时间降尺度、与微尺度模式衔接、观测锚定层的完整闭环。")
-    progress("100%", "0%", DONE)
-
-    # ---------------------------- §3 ----------------------------
-    doc.add_page_break()
-    H1("§3　任务清单与完成状态")
-    body("下表逐项对应导师大纲的 35 项任务。状态判定只看“该任务所需实验是否完成、有无可引用读数”，"
-         "不看正文是否成文（成文进度统一记在 §1.1 的写作列）。")
-
-    rows = [
-        ["T0.1", "数据管线与四档一致性核对", DONE, "744 = 744 逐时对齐，逐点偏差 0", "d01–d03 已供阶段 4 使用"],
-        ["T0.2", "训练空间与标准化", DONE, "23 层、146 通道，σ 仅训练块统计", "—"],
-        ["T0.3", "AGL 评估空间与插值算子", DONE, "11 层，往返误差 0.15 m/s", "—"],
-        ["T0.4", "插值误差定标", DONE, "约为信号量级的 11%", "—"],
-        ["T0.5", "真值诊断四项", DONE, "7Δx 变陡、无系统位移、配置差 1.39 m/s", "—"],
-        ["T0.6", "数据划分", DONE, "10 块，528/72/144 h", "6 天 test 是全篇 CI 宽的根因"],
-        ["T0.7", "评估协议（两层）", PART, "内部层全部实现，含相对 PBLH 分层", "观测锚定层未接入"],
-        ["T0.8", "风廓线雷达资料", TODO, "—", "共享数据中无，需老师协调"],
-        ["T1.1", "基线", DONE, "y0 1.1161 / 双三次 1.1617", "—"],
-        ["T1.2", "几何通道消融", DONE, "z_agl 差场 +0.034、地形差 +0.116", "均显著变差"],
-        ["T1.3", "增量消融（W/MOST/强度组/θ/PH）", DONE, "无一改善，最差 +0.243", "—"],
-        ["T1.4", "太阳强迫编码", DONE, "cos SZA 0.9601 对四通道 0.9634", "按最简原则取 cos SZA"],
-        ["T1.5", "下垫面三级消融", DONE, "z0 有效；urban/水植 +0.079/+0.081", "热力通道无增量"],
-        ["T1.6", "输出形式", DONE, "残差输出 −27%", "第一杠杆"],
-        ["T1.7", "坐标泄漏对照", DONE, "+0.083 m/s（显著变差）", "反例成立"],
-        ["T2.1", "损失对比", NEG, "谱 +5.2%、L2 +6.1%", "负结果"],
-        ["T2.2", "极值损失", NEG, "+15.7%，退化到基线水平", "负结果，显著有害"],
-        ["T2.3", "连续方程约束", NEG, "+8.6%；散度 −34%、超阈值 −58%", "机制成立、精度无增量"],
-        ["T2.4", "涡度结构匹配", NEG, "+4.2%", "负结果"],
-        ["T3.1–3.3", "架构对比（3 项）", DONE, "回归 0.8277 / EDM 0.8715 / SwinIR 0.9984", "—"],
-        ["T3.4", "消融复核", DONE, "tenc Δ−0.0002、z0 Δ+0.0046", "V* 不动"],
-        ["T3.5", "监督空间对比", PART, "联合 0.8697（−9.2%），切变 −20.5%", "主指标种子敏感；与回归未合测"],
-        ["T4.1", "27→1 与 3→1", DONE, "1.0909 / 0.4748（增益 28.1% / 26.2%）", "—"],
-        ["T4.2", "多档联合", DONE, "multi27 Δ−0.0045 < 0.0100 门槛", "显著但未过实用门槛"],
-        ["T4.3", "缩减消融复做", DONE, "统一口径后 aux Δ−0.0074、w Δ+0.0014", "口径错配已结案"],
-        ["T5.1", "时间增强模块", DONE, "0.4769 → 0.4437 m/s（−6.96%）", "—"],
-        ["T5.2", "LI 基线", DONE, "0.4769 m/s", "—"],
-        ["T5.3", "变率/谱/rank 评估", PART, "变率与增量误差已做", "时间谱、rank 直方图未做"],
-        ["T6.1", "跨参数化泛化", DONE, "27.8/29.2/26.1/23.9%", "可迁移但不对称"],
-        ["T6.2", "eta 不匹配与输入适配", PART, "2× 无损失、4× +2.8%", "抽稀近似；adapt 函数未实现"],
-        ["T6.3", "地面站 10 m 检验", TODO, "—", "香港 2 站（3 小时）可得，未接入"],
-        ["T6.4", "探空廓线检验", TODO, "—", "IGRA 九龙站可得，纯工作量"],
-        ["T6.5", "典型过程个例分析", PART, "07-31 强风日、日循环曲线", "低空急流个例未挑"],
-    ]
-    build_table(doc, ["编号", "任务", "状态", "主要证据 / 产物", "缺口与备注"], rows,
-                [1.8, 4.5, 1.8, 4.5, 3.4], font_size=8.5, status_col=2)
-    add_caption(doc, "表 2　35 项任务状态一览（T3.1–3.3 三项架构对比合并为一行，按 3 项计）。"
-                     "计数：已完成 27（含负结果 4）、部分完成 5、未开始 3，合计 35。"
-                     "证据列的数字均可在附录 A 对应文件中找到原始表格。")
-
-    # ---------------------------- §4 ----------------------------
-    H1("§4　自建项与口径偏离声明")
-
-    body("以下各项不是导师提供的现成数据或既定口径，而是项目自行重建、自行选定或与大纲字面存在偏差的实现。"
-         "按项目规则，凡涉及这些内容，正文必须显式标注来源与重建依据——这一节就是那份清单，"
-         "写作时会照此逐条加注。")
-
-    rows = [
-        ["1", "粗端 log z0", "自建",
-         "大纲表 1 列为必须输入，但老师未提供数据。由服务器共享的 WPS 静态地理数据（MODIS 下垫面 + "
-         "月植被覆盖度），按 WRF 自带 Noah Z0BRD 公式（查 VEGPARM.TBL）离线重建；水面按大纲规定取月均表值"
-         "（wrfout 不输出 ZNT，协议冻结 §3 已记录）。",
-         "“按 WRF Noah 公式由 WPS 静态地理数据重建”"],
-        ["2", "逐层 z_agl（几何通道）", "自算",
-         "由 wrfout 的 PHB 导出（PHB/g − HGT，不用 PH）。算法为大纲明确规定，非自选口径。",
-         "“自 wrfout PHB 计算，算法见大纲 §2”"],
-        ["3", "cos(SZA)", "自算",
-         "由时间与经纬度计算的天文量。已与 WRF 输出 COSZEN 逐点核验，最大偏差 0.007。",
-         "“天文公式计算，与 COSZEN 核验偏差 0.007”"],
-        ["4", "54 km 粗端点", "自建合成",
-         "非第四级嵌套，由 d01（27 km）隔点抽样构造的稀释探针，仅用于“跨度继续增大”的趋势外推。",
-         "图注写明“合成稀释点，非独立模拟”"],
-        ["5", "T6.2 的层不匹配扰动", "近似方法",
-         "评估期把粗端前 23 层按 2×/4× 抽稀再线性插回，是扰动近似，不是换 eta 重跑。",
-         "“抽稀扰动近似，非换 eta 重跑”"],
-        ["6", "EDM 两步法实现", "自实现",
-         "Karras 预条件 + Heun 采样，自行实现，非 PhysicsNeMo 官方实现；与原文的超参对齐情况需在正文说明。",
-         "“依据 Karras 等（2022）自行实现”"],
-        ["7", "四折 CV 的标准化统计量", "已知局限",
-         "沿用基座训练集的 σ，对测试日存在轻微统计泄漏；判据已冻结，读数时须一并报告该局限。",
-         "“σ 沿用基座，存在轻微泄漏”"],
-        ["8", "训练层数 23 层", "口径待确认",
-         "大纲括注“2 km 以下所有层”字面约为 40 层；实际取 23 层（模式层索引 3–25），"
-         "理由是 2 km 以上不进入评估。需在组会确认是否需改。",
-         "正文注明“取 2 km 以下 23 层”"],
-    ]
-    build_table(doc, ["#", "项目", "性质", "来源与重建依据", "正文标注方式"], rows,
-                [0.9, 3.1, 1.9, 6.5, 3.6], font_size=8.5)
-    add_caption(doc, "表 3　自建项与口径偏离清单。第 1、2 项是此前汇报中被质疑过的两处，正文会按此格式加注。")
-
-    # ---------------------------- §5 ----------------------------
-    H1("§5　下一步安排")
-    body("按里程碑，检查点 C（方法定稿 + 首篇投稿 + 专利）尚未达成，D（全部冻结）未到。"
-         "以下排期以“实验收尾 + 写作启动”并行推进为原则。")
-
-    rows = [
-        ["11 月下旬", "补“回归 + 联合监督”臂，定稿检查点 C 的方法口径",
-         "1 臂约 35 min GPU；结果直接决定 4.4 与 7.2 怎么写"],
-        ["11 月下旬", "四折按日 CV 出读数，收窄第 5 章置信区间",
-         "代码已提交，约 2.5 GPU 时；判据已冻结"],
-        ["11 月下旬 – 12 月上旬", "撰写第 2、3、4 章正文",
-         "第 2 章基本是誊写；第 3、4 章需补图"],
-        ["12 月", "接入 IGRA 探空（6.4）与香港 2 站（6.3）",
-         "纯工作量，无外部依赖；T0.8 雷达需老师协调"],
-        ["12 月", "撰写第 5、6 章正文", "依赖上两项读数"],
-        ["1 月", "个例分析（6.5）、全文合稿、专利交底书",
-         "专利须在首篇投稿前递交"],
-    ]
-    build_table(doc, ["时间", "事项", "依赖 / 成本"], rows,
-                [3.4, 7.4, 5.2], font_size=9)
-    add_caption(doc, "表 4　至检查点 D 的排期。")
-
-    # ---------------------------- 附录 ----------------------------
-    H1("附录 A　数字出处索引")
-    body("正文中〔标记〕与文件路径的对应关系如下。表中路径均相对于项目根目录；"
-         "每个文件内的原始表格即为该数字的唯一来源，复核时按“摘要数与明细数同源”的规则整表重跑。"
-         "本文件由 docs/论文框架/build_outline_docx.py 生成，数字均取自上述文件，未做二次加工。")
-
-    rows = [
-        ["〔0〕", "docs/阶段报告/阶段0_数据工程与协议冻结.md", "数据规模、对齐、划分、插值定标、真值诊断"],
-        ["〔冻结〕", "docs/大纲阶段0_协议冻结.md", "协议条款与判据（含 eta 与 ZNT 处理）"],
-        ["〔1〕", "docs/阶段报告/阶段1_输入变量消融.md", "V* 收敛全过程与全部对照臂读数"],
-        ["〔2〕", "docs/阶段报告/阶段2_损失函数与物理约束.md", "L* 对比与散度约束机制分析"],
-        ["〔3〕", "docs/阶段报告/阶段3_监督空间对比.md", "联合监督四臂、三种子重复、效应分解"],
-        ["〔3c〕", "docs/阶段报告/阶段3c_架构对比_终评.md", "主指标、置信区间、切变、SwinIR"],
-        ["〔3e〕", "docs/阶段报告/阶段3e_日变化与逐日稳健性.md", "日变化幅度、逐日结果、分层掩码"],
-        ["〔3f〕", "docs/阶段报告/阶段3f_垂直增益剖面.md", "增益随高度衰减"],
-        ["〔3g〕", "docs/阶段报告/阶段3g_EDM两步法与概率评估.md", "CRPS、spread、秩直方图"],
-        ["〔3h〕", "docs/阶段报告/阶段3h_容量对照与种子稳健性.md", "容量对照、种子范围"],
-        ["〔3i〕", "docs/阶段报告/阶段3i_T3.4_输入消融复核.md", "T3.4 复核两臂"],
-        ["〔4a〕〔4b〕〔4c〕〔4d〕", "docs/阶段报告/阶段4*.md", "跨档位、T4.3 复核、技巧跨度曲线、多档联合"],
-        ["〔5a〕", "docs/阶段报告/阶段5a_T5.1_时间降尺度.md", "时间增强全部读数"],
-        ["〔6a〕", "docs/阶段报告/阶段6a_T6.2_粗端层抽稀.md", "2×/4× 抽稀结果"],
-        ["〔6b〕", "docs/阶段报告/阶段6b_T6.1_跨参数化零样本.md", "四个迁移臂"],
-        ["〔噪声〕", "docs/阶段3_多种子重复_噪声地板.md", "种子噪声地板 0.0082"],
-        ["〔可行性〕", "docs/大纲可行性分析.md", "观测资料可得性（GHCNh / IGRA / 雷达）"],
-        ["〔4e〕", "docs/阶段4e_四折CV_方案.md", "四折按日 CV 方案与冻结判据"],
-        ["〔文献〕", "docs/论文总结/", "8 篇核心文献的逐篇总结与异同对照"],
-        ["〔配置〕", "configs/深圳/phase3_arch、configs/深圳/phase4", "各实验臂的完整配置（含未建的联合监督回归臂）"],
-    ]
-    build_table(doc, ["标记", "文件路径", "内容"], rows,
-                [3.3, 7.4, 5.3], font_size=8.0, pad=30)
-
-
-
-
-def add_h1(doc, text):
-    p = doc.add_paragraph()
-    set_para_format(p, before=16, after=8, line=1.3, size=16, keep_with_next=True)
-    p.paragraph_format.page_break_before = False
-    run = p.add_run(text)
-    set_font(run, cn=FONT_CN_HEAD, size=16, bold=True, color=RGBColor(0x1A, 0x1A, 0x1A))
-    # 章标题下加一条细分隔线
-    pPr = p._p.get_or_add_pPr()
-    pbdr = OxmlElement("w:pBdr")
-    bottom = OxmlElement("w:bottom")
-    bottom.set(qn("w:val"), "single")
-    bottom.set(qn("w:sz"), "8")
-    bottom.set(qn("w:space"), "4")
-    bottom.set(qn("w:color"), "999999")
-    pbdr.append(bottom)
-    pPr.append(pbdr)
+    fmt(p, before=3, after=10, line=1.3, size=9, indent=0, align=WD_ALIGN_PARAGRAPH.LEFT)
+    set_font(p.add_run(text), size=9)
     return p
 
 
-def add_h2(doc, text):
+def add_page_number(paragraph):
+    run = paragraph.add_run()
+    set_font(run, size=9)
+    b = OxmlElement("w:fldChar")
+    b.set(qn("w:fldCharType"), "begin")
+    it = OxmlElement("w:instrText")
+    it.set(qn("xml:space"), "preserve")
+    it.text = "PAGE"
+    e = OxmlElement("w:fldChar")
+    e.set(qn("w:fldCharType"), "end")
+    run._r.append(b)
+    run._r.append(it)
+    run._r.append(e)
+
+
+# --------------------------------------------------------------------------
+def build(doc):
     p = doc.add_paragraph()
-    set_para_format(p, before=9, after=3, line=1.35, size=12, keep_with_next=True)
-    run = p.add_run(text)
-    set_font(run, cn=FONT_CN_HEAD, size=12, bold=True, color=RGBColor(0x22, 0x22, 0x22))
-    return p
+    fmt(p, before=6, after=6, line=1.3, size=20, indent=0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    set_font(p.add_run("硕士学位论文框架与完成进度"), cn=HEI, size=20, bold=True)
+
+    p = doc.add_paragraph()
+    fmt(p, before=0, after=4, line=1.4, size=12, indent=0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    set_font(p.add_run("基于深度学习的低空三维风场时空降尺度研究"), size=12)
+
+    p = doc.add_paragraph()
+    fmt(p, before=0, after=20, line=1.4, size=10.5, indent=0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    set_font(p.add_run("唐子晴　2026 年 11 月"), size=10.5)
+
+    # ------------------------------------------------------------------
+    h1(doc, "一、总体情况")
+
+    body(doc, "论文题目暂定为《基于深度学习的低空三维风场时空降尺度研究》。研究对象是深圳 2020 年 7 月的 WRF "
+              "四重嵌套模拟，用 9 km 的粗端场降尺度到 1 km 的模式层三维风场，再插值到 10 至 1000 m 共 11 个"
+              "高度上做评估。模型只接收粗端的风场、温度和几何信息，细端提供地形和静态场，逐时刻的量一律不作"
+              "输入，这一点决定了后面所有实验的口径。")
+
+    body(doc, "实验从 8 月做到 10 月底，主体部分已经结束。按大纲列的 35 项任务统计，完成 27 项，其中 4 项结果"
+              "不理想但实验本身做完了；5 项做了一部分，3 项还没开始。写作进度为零，所以这次先把框架定下来，"
+              "逐节说明打算写什么、现在手上有什么。")
+
+    table(doc, ["章", "主要内容", "实验", "写作", "说明"],
+          [["第 1 章", "研究背景、国内外进展、研究内容与结构", "材料齐", "未写", "—"],
+           ["第 2 章", "数据与变量体系、两个空间、标准化、真值诊断、评估协议", "基本完成", "未写", "观测对比层未接"],
+           ["第 3 章", "网络结构、分组消融、下垫面、太阳编码、损失设计", "完成", "未写", "含若干负结果"],
+           ["第 4 章", "方法对比、分布类指标、监督空间选择、最终配置", "大部分完成", "未写", "一组关键组合未跑"],
+           ["第 5 章", "技巧随跨度的变化、多档联合、时间维增强", "基本完成", "未写", "时间谱待补"],
+           ["第 6 章", "跨参数化、粗端层不匹配、观测检验、个例分析", "一半", "未写", "观测数据未接入"],
+           ["第 7 章", "主要结论、创新点、局限与展望", "待写", "未写", "依赖前六章"]],
+          [1.9, 7.2, 2.2, 1.7, 3.0])
+    caption(doc, "表 1　分章进度。实验一列看这一章需要的数值实验有没有跑完、有没有可用的读数；写作一列看正文有没有成文。")
+
+    body(doc, "七章里，第 2 到第 5 章可以直接动笔，材料都够；第 6 章模型侧做完了，观测侧还没接；第 3 章和第 4 章"
+              "各有一处结论需要先定口径，放在第四部分说。")
+
+    # ------------------------------------------------------------------
+    h1(doc, "二、各章内容与进度")
+
+    # ---------------- 第 1 章 ----------------
+    chapter(doc, "第 1 章　绪论")
+
+    h2(doc, "1.1　研究背景与意义")
+    body(doc, "这一节写低空经济对 1 km 以下三维风场的需求，以及业务模式现在的水平。业务上能拿到的数值模式产品"
+              "分辨率在 3 到 9 km，和低空飞行保障需要的百米级有明显差距；动力降尺度每提高一档分辨率，算力代价"
+              "要涨好几倍，这是想用数据驱动方法做这件事的动机。")
+    body(doc, "这一节不涉及本文实验，产业和政策方面的材料已经齐了。")
+    progress(doc, "材料齐，正文未写。")
+
+    h2(doc, "1.2　国内外研究进展")
+    body(doc, "分统计降尺度和动力降尺度两条传统路线写；深度学习部分按回归型、生成对抗型、扩散型三类梳理，物理"
+              "约束单独作为一条线索。最后落到问题：现有工作的降尺度目标大多是单层风速，或者是已经插值到等压面、"
+              "固定高度的产品，模式层三维风场的降尺度中，精度损失到底在哪个空间计算，这件事还没有被正面研究过，"
+              "这是本文的切入点。")
+    body(doc, "8 篇核心文献已经逐篇读完并各写了一份总结，与本文的异同也整理成了表。")
+    progress(doc, "文献完成，正文未写。")
+
+    h2(doc, "1.3　研究内容与论文结构")
+    body(doc, "写三项研究内容：监督空间怎么选、降尺度技巧随跨度怎么变、时间维增强与跨配置泛化；配一张七章结构图。"
+              "三项分别对应第 4、5、6 章，实验都已有结果。")
+    progress(doc, "材料齐，正文未写。")
+
+    # ---------------- 第 2 章 ----------------
+    chapter(doc, "第 2 章　数据、变量体系与评估框架")
+
+    h2(doc, "2.1　模拟数据、参数化配置与观测资料")
+    body(doc, "交代深圳 case01 的四重嵌套设置，2020 年 7 月，d01 到 d04 分别是 27、9、3、1 km，粗端和细端各跑 "
+              "myj 和 ysu 两套边界层参数化；说明两端数据的规模、抽样方式和逐时对齐；最后用半页交代观测资料的"
+              "可得性。")
+    body(doc, "数据已经整理完：细端按逐 10 分钟抽取 8928 个样本，粗端 1488 个整点样本，两端 744 对 744 逐时对齐，"
+              "抽查过和原始 wrfout 的逐点偏差为 0。观测资料方面，IGRA 九龙站的探空可以用，地面站落到域内的只有"
+              "香港两个站、3 小时一次，风廓线雷达在共享数据里没有找到。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "2.2　变量体系")
+    body(doc, "写动力核心、几何通道、下垫面、时间与太阳强迫四类输入。几何通道由 PHB 导出逐层高度，要专门讨论它"
+              "在业务系统里是否可得；再写为什么不输入地理坐标，并用一个对照实验支撑。")
+    body(doc, "最终输入集是粗端 23 层 U/V、粗端逐层高度、月均 log z0、cos SZA 单通道和细端几何量，共 146 个通道。"
+              "把经纬度作为输入的那一臂，主指标变差 0.083 m/s，属于显著变差，反例成立。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "2.3　训练空间与评估空间")
+    body(doc, "定义两种监督方式的区别，唯一的差别是精度损失在哪个空间计算；给出 10 到 1000 m 共 11 层的评估空间"
+              "和 ln z 线性插值算子；10 m 高度由 U10/V10 诊断量承担；最后给插值算子本身的误差。")
+    body(doc, "插值往返误差 u 为 0.146、v 为 0.155 m/s，大约是信号量级的 11%，比任务本身的误差小一个量级，"
+              "不构成瓶颈。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "2.4　数据使用规范与标准化")
+    body(doc, "写防泄漏规则、标准化细则和元数据分发方式。细端逐时刻量只作监督目标，不作输入；风分量均值取 0，"
+              "只缩放不平移；逐层统计 σ；粗细端分开统计；eta 配置和统计量随权重一起分发。")
+    body(doc, "训练、验证、测试分别是 528、72、144 小时，占 71.0%、9.7%、19.4%，按天气过程切成 10 个连续块，"
+              "留出块 0、5、9 互不相邻，σ 只在训练块上算。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "2.5　真值场诊断")
+    body(doc, "写四项诊断：各档动能谱与有效分辨率、d04 原生 C 网格的散度残差、跨嵌套位置偏移、两套参数化之间的"
+              "差异。这四项分别回答降尺度目标定在哪、物理约束要定多严、粗端有没有系统位移、跨配置泛化有多难。")
+    body(doc, "谱分析显示各档在约 7Δx 之后一致变陡，d04 即 7 km；9 km 和 1 km 之间没有系统性位置偏移；myj 和 "
+              "ysu 的近地风速差 1.39 m/s，所以训练固定用 myj。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "2.6　两层评估体系与显著性检验")
+    body(doc, "写内部评估层和观测锚定层的分工。内部层以 d04 为裁判，统一在 AGL 空间算逐层误差、切变误差、能谱、"
+              "分位数和散度残差；观测层用地站 10 m 和探空分箱。再写分层维度和显著性检验的口径。")
+    body(doc, "内部层已经全部实现并在每个阶段使用，分层掩码有 pbl_low、pbl_ent、pbl_high 三档；显著性用配对"
+              "移动块 bootstrap，块长 24 h、重采样 2000 次。观测层还没接。")
+    progress(doc, "内部层完成，观测层未做，正文未写。")
+
+    # ---------------- 第 3 章 ----------------
+    chapter(doc, "第 3 章　模式层降尺度基准模型与输入条件分析")
+
+    h2(doc, "3.1　网络结构与训练配方")
+    body(doc, "写 79.26 M 参数 UNet 的三个结构要点：几何解读通道、高分辨率静态场的中部注入、残差学习；再写训练"
+              "配方。")
+    body(doc, "残差输出是最有效的一处改动，同一配置下误差从 1.311 降到 0.963 m/s，降 27%，而且改变了整张消融表的"
+              "排序：直接输出时，15 个配置里有 13 个打不过不学习的插值基线。学习率从 5e-4 调到 2e-4 之后，"
+              "训练早期的间歇性崩塌消失了。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "3.2　近地表参数的分组消融")
+    body(doc, "按边界层湍流混合强度这条物理通道组织变量，做分组增量消融：MOST 组、强度补充组、垂直层结组、"
+              "粗端 W、几何通道，分别看各组有没有增量。这样分组的好处是每组有物理含义，结果可以进入讨论，"
+              "而不只是排名。")
+    body(doc, "结果只有很少几项有用。相对残差基准，cos SZA 替代四通道时间编码是打平，加细端 log z0 也是打平；"
+              "θ 廓线加 0.009 m/s，显著但只有 0.9%；MOST 组不显著。剩下的逐层高度差场、城市分数、水面与植被、"
+              "经纬度、二维地形差、粗端 W、逐时 PH，从 0.034 到 0.143 m/s 依次变差。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "3.3　下垫面三级消融")
+    body(doc, "写 log z0、城市分数、水面与植被分数逐级加进去的增量，把动量粗糙度通道和热力反差通道分开看。")
+    body(doc, "只有 log z0 有效，打平，作为必须项保留；城市分数和水面植被分别变差 0.079 和 0.081 m/s。结论是"
+              "下垫面在这个设置下主要通过动量粗糙度起作用，热力反差没有带来增量。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "3.4　太阳强迫编码与坐标泄漏对照")
+    body(doc, "比较仅时间编码、仅 cos SZA、两者兼有三种组合，取最简且不劣的；坐标泄漏对照作为不输入坐标这一"
+              "设计的实证。")
+    body(doc, "cos SZA 单通道与四通道时间编码打平，按取最简选前者；在第 4 章胜出的架构上复核，四通道时间编码是 "
+              "0.8275，与基线相差 −0.0002，置信区间跨零，结论不变。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "3.5　损失设计")
+    body(doc, "写四类损失候选项和纯 L1 的对比，以及散度约束的离散口径和权重敏感性。")
+    body(doc, "这一节的结论是负的，L1 之外的项都没有带来精度。四项约束全部以精度为代价：涡度结构匹配多 4.2%，"
+              "谱损失多 5.2%，L2 多 6.1%，散度约束多 8.6%，极值项多 15.7%，最后一项已经退化到插值基线的水平。"
+              "散度约束确实把输出散度压低 34%，超阈值比例压低 58%，机制是成立的；但残差模型的输出散度本来就"
+              "贴着真值，P95 是 5.5e-4，真值是 4.9e-4，惩罚项主要在罚单步估计器的随机噪声。")
+    progress(doc, "实验完成，结果不理想，表述待定。")
+
+    h2(doc, "3.6　本章小结")
+    body(doc, "汇总最终输入集和损失函数，写两条工程结论：残差输出是第一杠杆，学习率决定训练稳不稳。物理约束"
+              "这一节按机制成立但没有精度增量来写，具体怎么表述想请老师定一下。")
+    progress(doc, "实验完成，正文未写。")
+
+    # ---------------- 第 4 章 ----------------
+    chapter(doc, "第 4 章　降尺度方法对比与监督空间选择")
+
+    h2(doc, "4.1　方法对比")
+    body(doc, "写四类方法的公平对比设计，容量匹配、种子重复、统一评估口径；并说明为什么确定性指标和分布类指标"
+              "要一起报。")
+    body(doc, "主指标是测试集上 10 到 500 m 的矢量 RMSE。未学习基线 1.1161，双三次插值 1.1617，扩散集合 0.9420，"
+              "回归 0.8277，降 12.1%，第二个种子 0.8215；EDM 两步法 0.8715，SwinIR 0.9984，同容量 UNet-small "
+              "1.0596。容量从 19.87 M 加到 79.26 M 只值 11.1%，而同容量档 SwinIR 比 UNet-small 好 5.8%，说明"
+              "结构比参数更重要。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "4.2　分布类指标")
+    body(doc, "写为什么不能只用 RMSE 排序；集合质量看 spread、CRPS 和秩直方图三项；再讨论平滑和准确之间怎么取舍。")
+    body(doc, "EDM 的 CRPS 是 0.3384，四个臂里最好，比扩散集合低 6.8%；spread 与 RMSE 的比值从 0.61 至 0.69 "
+              "修复到 0.87 至 0.91，秩直方图从 U 形翻成中间隆起，但 RMSE 输给纯回归。结论是想要条件均值选回归，"
+              "想要概率分布选 EDM。SwinIR 点误差更差但切变更平滑，属于拿抹平换差分平滑。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "4.3　监督空间的选择")
+    body(doc, "模式层监督和双空间联合监督的正面对决；附加消融把监督空间对齐与等效低层加权两种效应分开；"
+              "再论证直接学 AGL 层是被支配的方案。")
+    body(doc, "四种做法的主指标：基线 0.9574，纯 AGL 0.9383，低层加权 0.8904，加法联合 0.8697；切变从 0.00885 "
+              "降到 0.00704，降 20.5%。三种子重复后，切变的 −13.7% 到 −20.5% 三种子都显著，10 m 最低层也一致"
+              "改善，这部分是稳的；池化主指标的改善从 −0.01% 到 −9.2%，均值 −4.9%，对种子敏感，单种子的 "
+              "−9.2% 不能单独引用。效应分解下来，低层加权占 76%，空间对齐占 24%。增益随高度单调衰减，10 m 是 "
+              "29.9%，500 m 是 18.1%，1000 m 是 14.2%。")
+    progress(doc, "实验完成，主指标对种子敏感，正文未写。")
+
+    h2(doc, "4.4　本章小结")
+    body(doc, "给最终配置，并交代一处没有闭合的地方。")
+    body(doc, "按主指标排，回归加模式层监督的 0.8277 最优，联合监督的收益主要在切变和低层。但联合监督是在扩散"
+              "框架上验证的，回归是在另一条训练器上，两者合起来的回归加联合监督从来没有跑过。这一臂大约 35 "
+              "分钟 GPU，是第 4 章定稿前唯一值得补的。")
+    progress(doc, "关键组合未跑，正文未写。")
+
+    # ---------------- 第 5 章 ----------------
+    chapter(doc, "第 5 章　跨分辨率与时间维降尺度")
+
+    h2(doc, "5.1　技巧随跨度的变化")
+    body(doc, "写 27、9、3 km 三个档位到 1 km 的绝对误差和相对插值增益，再加一个合成稀释点看趋势；用有效分辨率"
+              "解释为什么增益不随跨度衰减。")
+    body(doc, "绝对 RMSE 分别是 0.4748、0.8277、1.0909，插值基线 0.6433、1.1161、1.5168，相对增益 26.2%、"
+              "25.8%、28.1%，极差 2.2 个百分点；54 km 合成点 1.2008，增益 29.5%。限制要说清楚：测试集只有 6 个 "
+              "24 小时的块，增益的置信区间宽约 ±11 个百分点，只能说看不出随跨度衰减。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "5.2　辅助变量的价值随跨度的变化")
+    body(doc, "在 27 到 1 km 上复做缩减版消融，检验两个假设：辅助变量的边际价值是否随跨度增大，粗端 W 的价值"
+              "是否随输入分辨率变化。这里还要交代一次中途修正：这一项一度出现 5.17 和 5.97 的离群读数，复核发现"
+              "是训练器和评估口径错配，统一口径重训之后才可比。")
+    body(doc, "统一口径后，辅助变量组 1.0835，差 −0.0074 不显著；粗端 W 1.0923，差 +0.0014 不显著；3 到 1 km "
+              "加 W 是 0.4696，差 −0.0053，显著。多档联合 multi9 是 0.4730 不显著，multi27 是 0.4703，显著但"
+              "小于 0.0100 的实用门槛，按事先定好的判据只算边际增量。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "5.3　逐时到逐 10 分钟的时间增强")
+    body(doc, "写由两端整点帧重建中间 5 帧的窗口任务，线性时间插值作基线，评估以 10 分钟变率的分布和增量误差"
+              "为主，不看逐点 RMSE，否则压平变率就能骗到好分数。")
+    body(doc, "u/v 的 RMSE 从 0.4769 降到 0.4437 m/s，降 6.96%，合并 5 个时效做配对块 bootstrap 是 7.53%，区间 "
+              "6.28 到 10.25；w 降 12.80%，10 m 风降 9.10%。10 分钟增量量级是真值的 0.904 倍，线性插值是 "
+              "0.937 倍；增量误差从 0.3504 降到 0.3103，降 11.45%，收益不是靠压平变率换来的。")
+    progress(doc, "实验完成七成，时间谱和 rank 直方图还没做，正文未写。")
+
+    h2(doc, "5.4　本章小结")
+    body(doc, "写两条结论和一条限制：增益存在平台、时间维有可测技巧、置信区间宽度受样本量限制。")
+
+    # ---------------- 第 6 章 ----------------
+    chapter(doc, "第 6 章　泛化能力、鲁棒性与观测检验")
+
+    h2(doc, "6.1　跨参数化配置泛化")
+    body(doc, "配置一训练、配置二测试再反向，看模型学到的是物理映射还是特定参数化的指纹。")
+    body(doc, "四个臂相对插值的增益：myj 到 myj 27.81%，ysu 到 ysu 29.15%，myj 到 ysu 26.11%，ysu 到 myj "
+              "23.86%。能迁移，但不对称：正向掉 1.7 个百分点，反向掉 5.3 个，两臂的种子范围不重叠。反向均值"
+              "贴在预登记的 24% 线上，所以只写贴线、略偏单向，不写证明对称。")
+    progress(doc, "实验完成，正文未写。")
+
+    h2(doc, "6.2　粗端垂直层配置不匹配")
+    body(doc, "写粗端 eta 和训练时不一致时的性能损失，以及输入适配函数的做法：按真实高度定位源坐标，插值到训练"
+              "时的静态层高序列，再做范围检查和日志。")
+    body(doc, "目前用评估期把粗端前 23 层按 2 倍、4 倍抽稀再线性插回来近似：2 倍是 1.0915，差 +0.0006 不显著；"
+              "4 倍是 1.1211，差 +0.0302，显著 2.8%；相对增益不降反升，从 28.1% 到 28.6% 再到 29.0%。这是扰动"
+              "近似，不是换 eta 重跑；输入适配函数本身还没实现。")
+    progress(doc, "做了一部分，正文未写。")
+
+    h2(doc, "6.3　地面站 10 m 检验")
+    body(doc, "产品和 d04 分别对观测算误差，并列报告，回答产品离真实大气多远，而不只是产品离真值多远；要注明 "
+              "WRF 的 U10 是瞬时量，观测是 10 分钟平均。")
+    body(doc, "还没做。数据部分可得：GHCNh 落进域内的只有香港两个站，3 小时一次，深圳本地站不在这个数据集里。")
+    progress(doc, "未开始。")
+
+    h2(doc, "6.4　垂直廓线检验")
+    body(doc, "探空按 AGL 目标层分箱平均后和产品比；限定气球升速稳定的时段，给 bootstrap 区间，说明气球漂移"
+              "带来的代表性误差。如果后面拿到雷达资料，再加连续廓线单列一节。")
+    body(doc, "还没做，但数据是够的：IGRA 九龙站 45004，22.31°N、114.17°E，离域中心约 35 km，1949 年到现在共 "
+              "8.8 万条记录，不用协调外部资源，属于纯工作量。")
+    progress(doc, "未开始。")
+
+    h2(doc, "6.5　典型天气过程个例")
+    body(doc, "挑强风和大切变过程、晴天日循环、夜间稳定边界层即低空急流，两到三个个例，做场结构对比图。")
+    body(doc, "已有素材：7 月 31 日强风日和同协议确定性基线打平，多 0.011；其余四天赢 0.16 到 0.23，7 月 30 日"
+              "赢 0.051。日变化呈清晨难、傍晚易，幅度 1.63 倍。夜间低空急流的个例还没挑。")
+    progress(doc, "做了一半，正文未写。")
+
+    h2(doc, "6.6　面向低空保障的应用能力与局限")
+    body(doc, "把前面的数字翻译成应用语言：哪些高度、哪些天气条件下能用，误差多大，什么情况下不能用。这一节"
+              "把全文和低空经济这个立项理由对上。")
+    progress(doc, "依赖 6.3 和 6.4 的结果，暂未开始。")
+
+    # ---------------- 第 7 章 ----------------
+    chapter(doc, "第 7 章　总结与展望")
+
+    h2(doc, "7.1　主要结论")
+    body(doc, "五条，分别对应第 4、5、6 章：输入集与损失是怎么收敛的、监督空间选择的收益与效应分解、技巧随跨度"
+              "不衰减、时间维有可测技巧、跨参数化可迁移但不对称。")
+    progress(doc, "材料齐，正文未写。")
+
+    h2(doc, "7.2　创新点")
+    body(doc, "大纲列了五条，按现在的证据核对，四条有直接支撑，第三条要调整表述。")
+    item(doc, "一是模式层三维目标与监督空间选择的正面研究，支撑充分。")
+    item(doc, "二是可微插值层上的双空间联合监督，切变降 20.5% 且三种子稳健，主指标对种子敏感。")
+    item(doc, "三是原生网格自洽的物理约束，四项实验全是负收益，建议改成定标方法加负结果发现。")
+    item(doc, "四是跨档位的技巧退化规律，四个点，增益极差 2.2 个百分点，但样本量有限。")
+    item(doc, "五是两层评估体系与输入适配机制，内部层完成，观测层和适配函数还要补。")
+    progress(doc, "实验完成，第三条表述待定。")
+
+    h2(doc, "7.3　局限与展望")
+    body(doc, "局限写三条：只有一个月的模拟，天气型覆盖有限；垂直观测密度不足；跨档位结果共用 6 天测试集。"
+              "展望写生成式时间降尺度、与微尺度模式衔接、观测层的完整闭环。")
+    progress(doc, "材料齐，正文未写。")
+
+    # ------------------------------------------------------------------
+    doc.add_page_break()
+    h1(doc, "三、任务完成情况")
+    body(doc, "下表按大纲的 35 项任务逐条列，状态只看这一项需要的实验有没有做完、有没有可用的读数，不看正文"
+              "有没有写。")
+
+    rows = [
+        ["T0.1", "数据管线与四档一致性核对", "已完成", "744 对 744 逐时对齐，逐点偏差 0", ""],
+        ["T0.2", "训练空间与标准化", "已完成", "23 层、146 通道，σ 只在训练块算", ""],
+        ["T0.3", "AGL 评估空间与插值算子", "已完成", "11 层，往返误差 0.15 m/s", ""],
+        ["T0.4", "插值误差定标", "已完成", "约为信号量级的 11%", ""],
+        ["T0.5", "真值诊断四项", "已完成", "7Δx 变陡、无系统位移、配置差 1.39 m/s", ""],
+        ["T0.6", "数据划分", "已完成", "10 块，528、72、144 小时", "6 天测试集是置信区间宽的根子"],
+        ["T0.7", "评估协议两层", "部分完成", "内部层全部实现，含相对 PBLH 分层", "观测层未接"],
+        ["T0.8", "风廓线雷达资料", "未做", "", "共享数据里没有，需要协调"],
+        ["T1.1", "基线", "已完成", "未学习 1.1161，双三次 1.1617", ""],
+        ["T1.2", "几何通道消融", "已完成", "高度差场多 0.034，地形差多 0.116", "都变差"],
+        ["T1.3", "增量消融", "已完成", "无一改善，最差多 0.243", ""],
+        ["T1.4", "太阳强迫编码", "已完成", "cos SZA 与四通道打平", "按最简取 cos SZA"],
+        ["T1.5", "下垫面三级消融", "已完成", "z0 有效，城市与水面植被多 0.079 和 0.081", "热力通道无增量"],
+        ["T1.6", "输出形式", "已完成", "残差输出降 27%", "第一杠杆"],
+        ["T1.7", "坐标泄漏对照", "已完成", "多 0.083 m/s，显著变差", "反例成立"],
+        ["T2.1", "损失对比", "结果不理想", "谱损失多 5.2%，L2 多 6.1%", ""],
+        ["T2.2", "极值损失", "结果不理想", "多 15.7%，退化到基线水平", ""],
+        ["T2.3", "连续方程约束", "结果不理想", "多 8.6%；散度压低 34%，超阈值压低 58%", "机制成立，精度无增量"],
+        ["T2.4", "涡度结构匹配", "结果不理想", "多 4.2%", ""],
+        ["T3.1-3.3", "架构对比三项", "已完成", "回归 0.8277，EDM 0.8715，SwinIR 0.9984", ""],
+        ["T3.4", "消融复核", "已完成", "时间编码差 −0.0002，log z0 差 +0.0046", "输入集不动"],
+        ["T3.5", "监督空间对比", "部分完成", "加法联合 0.8697，切变降 20.5%", "主指标对种子敏感，与回归没合测"],
+        ["T4.1", "27 到 1 与 3 到 1", "已完成", "1.0909 和 0.4748，增益 28.1% 和 26.2%", ""],
+        ["T4.2", "多档联合", "已完成", "multi27 差 −0.0045，小于 0.0100 门槛", "显著但没过实用门槛"],
+        ["T4.3", "缩减消融复做", "已完成", "统一口径后辅助组差 −0.0074，W 差 +0.0014", "口径错配已结案"],
+        ["T5.1", "时间增强模块", "已完成", "0.4769 降到 0.4437 m/s", ""],
+        ["T5.2", "线性插值基线", "已完成", "0.4769 m/s", ""],
+        ["T5.3", "变率、谱与 rank 评估", "部分完成", "变率和增量误差已经做完", "时间谱、rank 直方图未做"],
+        ["T6.1", "跨参数化泛化", "已完成", "27.8、29.2、26.1、23.9%", "可迁移但不对称"],
+        ["T6.2", "粗端层不匹配与输入适配", "部分完成", "2 倍无损失，4 倍多 2.8%", "抽稀近似，适配函数未实现"],
+        ["T6.3", "地面站 10 m 检验", "未做", "", "香港两个站可得，未接入"],
+        ["T6.4", "探空廓线检验", "未做", "", "IGRA 九龙站可得，纯工作量"],
+        ["T6.5", "典型过程个例", "部分完成", "7 月 31 日强风日、日变化曲线", "低空急流个例未挑"],
+    ]
+    table(doc, ["编号", "任务", "状态", "主要结果", "备注"], rows,
+          [1.8, 4.3, 1.8, 4.9, 3.7], size=8.5)
+    caption(doc, "表 2　35 项任务。T3.1 到 T3.3 三项架构对比合并成一行，按三项计；合计已完成 27 项，其中 4 项"
+                 "结果不理想，部分完成 5 项，未做 3 项。")
+
+    # ------------------------------------------------------------------
+    h1(doc, "四、几个需要说明的问题")
+
+    h2(doc, "4.1　自建量和非现成数据")
+    body(doc, "有些量不是现成的，或者和当初的设想有出入。这部分写作时会在正文里加注，先把清单列在这里。")
+
+    rows = [
+        ["粗端 log z0", "自建", "大纲表 1 列为必须输入，但没有给数据。用服务器共享的 WPS 静态地理数据，包括 "
+         "MODIS 下垫面和月植被覆盖度，按 WRF 自带的 Noah 粗糙度公式查 VEGPARM.TBL 离线重建；水面按大纲规定取"
+         "月均表值。wrfout 不输出 ZNT，这一点协议冻结时记录过。"],
+        ["逐层 z_agl", "自算", "由 wrfout 的 PHB 用 PHB/g 减 HGT 导出，不用 PH。算法是大纲明确规定的，不是"
+         "自选口径。"],
+        ["cos SZA", "自算", "由时间和经纬度算的天文量，和 WRF 输出的 COSZEN 逐点核过，最大偏差 0.007。"],
+        ["54 km 粗端点", "自建合成", "不是第四级嵌套，由 d01 隔点抽样构造的稀释探针，只用来看跨度继续增大时的"
+         "趋势，图注里会写明是合成点。"],
+        ["T6.2 的层不匹配", "近似", "评估期把粗端前 23 层按 2 倍、4 倍抽稀再线性插回，是扰动近似，不是换 eta "
+         "重跑。"],
+        ["EDM 两步法", "自实现", "Karras 预条件加 Heun 采样，自己写的，不是官方实现，和原文的超参对齐情况要在"
+         "正文说明。"],
+        ["四折 CV 的 σ", "已知局限", "沿用基座训练集的统计量，对测试日有轻微泄漏，读数时要一并报告。"],
+        ["训练层数 23 层", "口径待定", "大纲括注写的是 2 km 以下所有层，字面约 40 层；实际取 23 层，因为 2 km "
+         "以上不进入评估。这一点需要确认。"],
+    ]
+    table(doc, ["项目", "性质", "说明"], rows, [2.9, 1.9, 11.2], size=8.5)
+    caption(doc, "表 3　自建量与口径偏离。粗端 log z0 和逐层 z_agl 这两项此前汇报时被问过来源，正文会按上面的"
+                 "说法加注。")
+
+    h2(doc, "4.2　需要定的三处")
+    body(doc, "一是物理约束怎么写。第 3.5 节四项约束全部以精度为代价，但散度约束的机制是成立的，是写成机理成立"
+              "但精度无增量的定标方法与负结果，还是调整第 7 章创新点的表述。")
+    body(doc, "二是监督空间的最终形态。联合监督的切变收益三种子都显著，主指标改善对种子敏感，而且联合监督是在"
+              "扩散框架上做的，和回归架构没有合测。是先补这一臂再定第 4 章，还是按现有结果定稿。")
+    body(doc, "三是测试集只有 6 天。所有跨档位结果共用这 6 个 24 小时的块，置信区间都在 ±11 个百分点量级。"
+              "四折按日交叉验证的方案已经写定、代码也交了，目的是把测试样本从 6 天扩到 28 天，但还没有读数。"
+              "第 5 章是否等它出来再写。")
+    body(doc, "另外训练层数取 23 层这件事，想顺带确认一下。")
+
+    # ------------------------------------------------------------------
+    h1(doc, "五、下一步安排")
+
+    body(doc, "按现在的进度，11 月下旬主要补实验和起笔，12 月接观测资料并写第 5、6 章。")
+
+    rows = [
+        ["11 月下旬", "补回归加联合监督这一臂，把第 4 章的口径定下来", "一条臂约 35 分钟 GPU，结果决定 4.4 和 7.2 怎么写"],
+        ["11 月下旬", "四折按日交叉验证出读数，收窄第 5 章的置信区间", "代码已交，约 2.5 GPU 时"],
+        ["11 月下旬至 12 月上旬", "写第 2、3、4 章正文", "第 2 章基本是誊写，第 3、4 章要补图"],
+        ["12 月", "接入 IGRA 探空和第 6.3 节的地面站", "纯工作量，不用协调外部资源"],
+        ["12 月", "写第 5、6 章正文", "依赖上面两项的读数"],
+        ["1 月", "个例分析、全文合稿", ""],
+    ]
+    table(doc, ["时间", "事项", "说明"], rows, [3.4, 7.0, 5.6], size=9)
+    caption(doc, "表 4　到年底的排期。")
+
+    # ------------------------------------------------------------------
+    h1(doc, "附录　数字出处")
+    body(doc, "正文里的数字都出自下面这些文件，按章节列出。复核时直接从对应文件取原始表，本文件由 "
+              "docs/论文框架/build_outline_docx.py 生成，数字没有二次加工。")
+
+    rows = [
+        ["第 1 章", "8 篇文献的逐篇总结与异同对照", "docs/论文总结/"],
+        ["第 2 章", "数据规模、对齐、划分、插值定标、真值诊断", "docs/阶段报告/阶段0_数据工程与协议冻结.md"],
+        ["第 2、6 章", "协议条款与判据，含 eta 与 ZNT 的处理", "docs/大纲阶段0_协议冻结.md"],
+        ["第 3 章", "输入消融的全部读数", "docs/阶段报告/阶段1_输入变量消融.md"],
+        ["第 3 章", "损失对比与散度约束的机制分析", "docs/阶段报告/阶段2_损失函数与物理约束.md"],
+        ["第 4 章", "监督空间四臂、三种子重复、效应分解", "docs/阶段报告/阶段3_监督空间对比.md"],
+        ["第 4 章", "主指标、置信区间、切变、SwinIR", "docs/阶段报告/阶段3c_架构对比_终评.md"],
+        ["第 4 章", "CRPS、spread、秩直方图", "docs/阶段报告/阶段3g_EDM两步法与概率评估.md"],
+        ["第 4 章", "容量对照与种子范围", "docs/阶段报告/阶段3h_容量对照与种子稳健性.md"],
+        ["第 3 章", "T3.4 输入消融复核", "docs/阶段报告/阶段3i_T3.4_输入消融复核.md"],
+        ["第 4 章", "增益随高度衰减", "docs/阶段报告/阶段3f_垂直增益剖面.md"],
+        ["第 4、6 章", "日变化幅度与逐日结果", "docs/阶段报告/阶段3e_日变化与逐日稳健性.md"],
+        ["第 5 章", "跨档位、T4.3 复核、技巧跨度曲线、多档联合", "docs/阶段报告/阶段4a 至 4d"],
+        ["第 5 章", "四折按日交叉验证的方案与判据", "docs/阶段4e_四折CV_方案.md"],
+        ["第 5 章", "时间增强的全部读数", "docs/阶段报告/阶段5a_T5.1_时间降尺度.md"],
+        ["第 6 章", "粗端层抽稀", "docs/阶段报告/阶段6a_T6.2_粗端层抽稀.md"],
+        ["第 6 章", "跨参数化四个臂", "docs/阶段报告/阶段6b_T6.1_跨参数化零样本.md"],
+        ["第 6 章", "观测资料可得性，含 GHCNh 与 IGRA", "docs/大纲可行性分析.md"],
+        ["全篇", "种子噪声地板 0.0082", "docs/阶段3_多种子重复_噪声地板.md"],
+        ["全篇", "各实验臂的完整配置", "configs/深圳/phase3_arch、configs/深圳/phase4"],
+    ]
+    table(doc, ["章", "内容", "文件"], rows, [2.9, 7.4, 5.7], size=8.0, pad=26)
 
 
-# --------------------------------------------------------------------------
-# 主流程
-# --------------------------------------------------------------------------
 def main():
     doc = Document()
-
-    # 页面设置
     sec = doc.sections[0]
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
@@ -872,37 +615,22 @@ def main():
     sec.bottom_margin = Cm(2.4)
     sec.left_margin = Cm(2.5)
     sec.right_margin = Cm(2.5)
-    sec.header_distance = Cm(1.4)
-    sec.footer_distance = Cm(1.4)
+    sec.footer_distance = Cm(1.5)
 
-    # 正文样式
     normal = doc.styles["Normal"]
-    normal.font.name = FONT_EN
+    normal.font.name = TIMES
     normal.font.size = Pt(10.5)
-    normal.element.rPr.rFonts.set(qn("w:eastAsia"), FONT_CN_BODY)
+    normal.element.rPr.rFonts.set(qn("w:eastAsia"), SONG)
 
-    # 页眉
-    sec.different_first_page_header_footer = True
-    hp = sec.header.paragraphs[0]
-    set_para_format(hp, after=0, line=1.0, align=WD_ALIGN_PARAGRAPH.RIGHT)
-    set_font(hp.add_run("硕士学位论文框架与完成进度　|　2026 年 11 月"), size=8.5,
-             color=RGBColor(0x88, 0x88, 0x88))
-
-    # 页脚页码
     fp = sec.footer.paragraphs[0]
-    set_para_format(fp, after=0, line=1.0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    fmt(fp, after=0, line=1.0, indent=0, align=WD_ALIGN_PARAGRAPH.CENTER)
     set_font(fp.add_run("— "), size=9)
-    add_field(fp, "PAGE")
+    add_page_number(fp)
     set_font(fp.add_run(" —"), size=9)
 
-    build_cover(doc)
-    sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
-    sec2.different_first_page_header_footer = False
-    build_body(doc)
-
+    build(doc)
     doc.save(OUT)
-    print("saved:", OUT)
-    print("size:", os.path.getsize(OUT), "bytes")
+    print("saved:", OUT, os.path.getsize(OUT), "bytes")
 
 
 if __name__ == "__main__":
