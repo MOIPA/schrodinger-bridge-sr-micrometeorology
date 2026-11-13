@@ -52,7 +52,7 @@ def main():
     fig.suptitle("two sources of spread: training randomness vs test-week choice", fontsize=10.5)
     fig.text(0.5, -0.03,
              "same model family (27->1, V*, 167 ch); gain = 1 - RMSE / y0(1.5168); "
-             "seed spread is 14x smaller than week spread", ha="center", fontsize=7.2, color="#444")
+             "seed spread is ~29x smaller than week spread (0.54 vs 15.49 pp)", ha="center", fontsize=7.2, color="#444")
     fig.tight_layout()
     fig.savefig(args.out, bbox_inches="tight")
     print("图已保存:", args.out)
