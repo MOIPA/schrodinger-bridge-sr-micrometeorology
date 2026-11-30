@@ -31,7 +31,7 @@ from src.dl_data.wind_canvas_statics import (
 from src.utils.random_crop import RandomCrop2D
 
 INPUT_GROUPS = [
-    'coarse_wind_uv', 'coarse_w', 'coarse_zagl', 'coarse_logz0',
+    'coarse_wind_uv', 'coarse_wind10', 'coarse_w', 'coarse_zagl', 'coarse_logz0',
     'coarse_most', 'coarse_flux', 'coarse_theta', 'coarse_ph',
     'time_enc', 'coszen',
     'fine_geom', 'fine_logz0', 'fine_urban', 'fine_waterveg',
@@ -56,6 +56,9 @@ def build_input_channel_names(groups, L, include_w):
     names = []
     if 'coarse_wind_uv' in groups:
         names += ['c_u_{:02d}'.format(k) for k in L] + ['c_v_{:02d}'.format(k) for k in L]
+    if 'coarse_wind10' in groups:
+        # 单层 10 m 风代理:粗端最低层 U/V 去交错到质量点(共 2 通道)
+        names += ['c_u10_sub', 'c_v10_sub']
     if 'coarse_w' in groups:
         names += ['c_w_{:02d}'.format(k) for k in WL]
     if 'coarse_zagl' in groups:
@@ -316,6 +319,18 @@ class DatasetWindCanvas(Dataset):
         if 'coarse_wind_uv' in g:
             add('c_u', self.stat.regrid_field(self._std_coarse_wind(co['c_u'], 'u'), 'u'))
             add('c_v', self.stat.regrid_field(self._std_coarse_wind(co['c_v'], 'v'), 'v'))
+        if 'coarse_wind10' in g:
+            # 外部对照臂 A:只给单层 10 m 风。粗端未输出 U10/V10,取最低层 U/V
+            # 去交错到质量点(与 _y0 的代理公式一致),标准化用**粗端** σ 的底层,
+            # 与 coarse_wind_uv 同处一套粗端统计量,便于把两条臂的差别只归因于“给了几层”。
+            su = np.asarray(self.cn['u']['sigma'], dtype=np.float32)
+            sv = np.asarray(self.cn['v']['sigma'], dtype=np.float32)
+            u0 = np.asarray(co['c_u'], dtype=np.float32)[0] / float(su[0])
+            v0 = np.asarray(co['c_v'], dtype=np.float32)[0] / float(sv[0])
+            u10 = 0.5 * (u0[:, :-1] + u0[:, 1:])
+            v10 = 0.5 * (v0[:-1, :] + v0[1:, :])
+            add('c_u10_sub', self.stat.regrid_field(u10[None], 'mass'))
+            add('c_v10_sub', self.stat.regrid_field(v10[None], 'mass'))
         if 'coarse_w' in g:
             sig = np.asarray(self.cn['w']['sigma'], dtype=np.float32)[self.WL]
             w = np.asarray(co['c_w'], dtype=np.float32)[self.WL] / sig[:, None, None]
