@@ -21,12 +21,13 @@ DRY_RUN="${DRY_RUN:-0}"
 DEP_JOB="${DEP_JOB:-}"
 TAG="${TAG:-p4_27to1_edm}"
 REG_TAG="${REG_TAG:-p4_27to1_reg}"
-CFG="configs/深圳/phase4/config_wind_canvas_${TAG}.yml"
+PHASE="${PHASE:-phase4}"
+CFG="configs/深圳/${PHASE}/config_wind_canvas_${TAG}.yml"
 TRAINER=scripts/train_edm_correction.py
 EXP=ExperimentSchrodingerBridgeWindCanvas
 REG_CK="data/DL_result/${EXP}/config_wind_canvas_${REG_TAG}/checkpoint.pth"
 CKPTDIR="data/DL_result/${EXP}/config_wind_canvas_${TAG}"
-OUTDIR="results/phase4"
+OUTDIR="results/${PHASE}"
 say() { echo "[edm] $*"; }
 
 [ -f "$CFG" ] || { say "[失败] 缺配置 $CFG"; exit 1; }
