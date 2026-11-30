@@ -41,6 +41,12 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
+# 共享内存 unlink 偶发崩溃(/dev/shm 未满但 fd 竞态)的规避:
+# 默认用 fd 策略,长时间多 worker 训练偶发 "could not unlink the shared memory file";
+# 置 TORCH_SHM_FILE_SYSTEM=1 改用文件系统策略(更慢一点,但不会撞 fd 竞态)。
+if os.environ.get("TORCH_SHM_FILE_SYSTEM", "0") == "1":
+    torch.multiprocessing.set_sharing_strategy("file_system")
+
 from src.dl_config.config_loader import load_config
 from src.dl_data.dataloader import make_dataloaders_and_samplers
 from src.dl_model.model_maker import make_model

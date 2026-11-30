@@ -309,6 +309,7 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     hours = []
     accs, accs_y0, accs_sh = [], [], []
     spread_vec_f, spread_w_f, ss_f, ss_edges_f, rank_f, crps_f = [], [], [], [], [], []
+    mae_speed_f = []   # 确定性等价 CRPS(风速 MAE),任何 N 都算
     done, cursor = 0, 0
 
     for bi, batch in enumerate(loader):
@@ -368,6 +369,12 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
             accs_y0.append(acc_h_y0)
             accs_sh.append(acc_h_sh)
 
+            # 确定性等价 CRPS:单成员预报的 CRPS 退化为风速 MAE。
+            # 与 crps_sample(fair) 同一物理量(m/s),让"确定性 vs 生成式"可同轴比较。
+            _sp_mean = np.sqrt(mean[0] ** 2 + mean[1] ** 2)
+            _sp_true = np.sqrt(fields['truth'][0] ** 2 + fields['truth'][1] ** 2)
+            mae_speed_f.append(np.abs(_sp_mean - _sp_true).mean(axis=(1, 2)))
+
             # ---- 分布类指标(N>1)----
             if n_s > 1:
                 su = np.stack([sample_agl[i][0] for i in range(n_s)])   # (N,11,99,120)
@@ -421,10 +428,14 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     stem = "{}{}".format(tag, out_suffix)
     npz_path = os.path.join(out_dir, "{}_perhour.npz".format(stem))
     npz_payload = dict(hours=np.array(hours), acc_agl=acc, acc_y0=acc_y0, acc_sh=acc_sh)
+    # 逐小时的确定性等价 CRPS(风速 MAE);用于对该指标做配对块 bootstrap
+    if mae_speed_f:
+        npz_payload['acc_maespeed'] = np.stack(mae_speed_f)        # (T,11)
     if n_ensemble > 1:
         npz_payload['acc_spread_vec'] = np.stack(spread_vec_f)     # (T,11) 池化 spread 之和
         npz_payload['acc_spread_w'] = np.stack(spread_w_f)
         npz_payload['acc_ss'] = np.stack(ss_f)                     # (T,4,3):n/se2/spread_sum
+        npz_payload['acc_crps'] = np.stack(crps_f)                 # (T,11) 逐小时风速 CRPS
     np.savez_compressed(npz_path, **npz_payload)
 
     out = {
@@ -440,6 +451,9 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
         'rmse_vec_all_per_level': metrics['rmse_vec'][:, STRATA.index('all')].tolist(),
         'rmse_w_all_per_level': metrics['rmse_w'][:, STRATA.index('all')].tolist(),
         'mae_vec_all_per_level': metrics['mae_vec'][:, STRATA.index('all')].tolist(),
+        'mae_speed_main': float(np.stack(mae_speed_f).mean(axis=0)[main_idx].mean()),
+        'mae_speed_note': '风速 MAE,主指标层池化;单成员预报的 CRPS 即等于它,'
+                          '故可与 ensemble.json 的 crps_speed_main(N>1, fair)同轴比较',
         'speed_bias_all_per_level': metrics['speed_bias'][:, STRATA.index('all')].tolist(),
         'dir_err_all_per_level': metrics['dir_err_deg'][:, STRATA.index('all')].tolist(),
         'by_stratum_main': {s: pooled_rmse(acc_tot, s, mask_idx)[0] for s in STRATA},
