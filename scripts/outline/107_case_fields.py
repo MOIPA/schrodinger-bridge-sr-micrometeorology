@@ -54,11 +54,13 @@ def load_truth(root, stamp, levels):
             z["f_u10"], z["f_v10"])
 
 
-def load_model(root, stamp):
-    p = os.path.join(root, "results/phase4/case_dump", "d_{}.npz".format(stamp))
+def load_model(root, stamp, sub="case_dump", member=False):
+    p = os.path.join(root, "results/phase4", sub, "d_{}.npz".format(stamp))
     if not os.path.exists(p):
         raise SystemExit("FAIL 模型回写缺失: " + p)
     z = np.load(p)
+    if member and "u_m0" in z:
+        return z["u_m0"], z["v_m0"], z["w_m0"], z["u10_m0"], z["v10_m0"]
     return z["u"], z["v"], z["w"], z["u10"], z["v10"]
 
 
@@ -75,6 +77,8 @@ def main():
     ap.add_argument("--root", default="/data/users/tangziqing/sbr")
     ap.add_argument("--statics", default="prepare_npz_outline_static_d01")
     ap.add_argument("--cases", nargs="+", default=["20200731T060000", "20200717T060000"])
+    ap.add_argument("--edm_dump", default="case_dump_edm",
+                    help="EDM 回写目录(相对 results/phase4);传空串则不画 EDM 列")
     ap.add_argument("--out", default="docs/阶段4_个例风场.png")
     args = ap.parse_args()
 
@@ -86,39 +90,65 @@ def main():
     emax_all = 0.0
     for stamp in args.cases:
         t = load_truth(args.root, stamp, LEVELS)
-        m = load_model(args.root, stamp)
         st = speed_at_agl(t, tables, LEVEL_PICK)
-        sm = speed_at_agl(m, tables, LEVEL_PICK)
-        err = np.abs(sm - st)
-        panels.append((stamp, st, sm, err))
-        vmax_all = max(vmax_all, float(np.percentile(np.r_[st.ravel(), sm.ravel()], 99.5)))
-        emax_all = max(emax_all, float(np.percentile(err, 99.5)))
+        cols = [("truth", st)]
+        try:
+            m = load_model(args.root, stamp, "case_dump")
+            sm = speed_at_agl(m, tables, LEVEL_PICK)
+            cols.append(("deterministic", sm))
+            cols.append(("|det - truth|", np.abs(sm - st)))
+        except SystemExit:
+            pass
+        if args.edm_dump:
+            try:
+                e = load_model(args.root, stamp, args.edm_dump)
+                se = speed_at_agl(e, tables, LEVEL_PICK)
+                cols.append(("EDM mean (N=16)", se))
+                cols.append(("|EDM mean - truth|", np.abs(se - st)))
+                try:
+                    e1 = load_model(args.root, stamp, args.edm_dump, member=True)
+                    s1 = speed_at_agl(e1, tables, LEVEL_PICK)
+                    cols.append(("EDM single member", s1))
+                    cols.append(("|member - truth|", np.abs(s1 - st)))
+                except SystemExit:
+                    pass
+            except SystemExit:
+                pass
+        panels.append((stamp, cols))
+        for _, arr in cols:
+            if arr.shape == st.shape:
+                if "|" in _:
+                    emax_all = max(emax_all, float(np.percentile(arr, 99.5)))
+                else:
+                    vmax_all = max(vmax_all, float(np.percentile(arr, 99.5)))
     emax_all = max(emax_all, 0.5)
 
-    fig, axes = plt.subplots(len(panels), 3, figsize=(13.5, 3.9 * len(panels)),
+    ncol = max(len(c) for _, c in panels)
+    fig, axes = plt.subplots(len(panels), ncol, figsize=(3.4 * ncol, 3.5 * len(panels)),
                              constrained_layout=True)
     if len(panels) == 1:
         axes = np.asarray([axes])
-    for i, (stamp, st, sm, err) in enumerate(panels):
+    for i, (stamp, cols) in enumerate(panels):
         day = "{}-{}-{} {}:00 UTC".format(stamp[:4], stamp[4:6], stamp[6:8], stamp[9:11])
-        for j, (arr, title, kw) in enumerate([
-                (st, "truth  AGL {} m".format(LEVEL_PICK), dict(vmin=0, vmax=vmax_all, cmap="viridis")),
-                (sm, "model  AGL {} m".format(LEVEL_PICK), dict(vmin=0, vmax=vmax_all, cmap="viridis")),
-                (err, "|model - truth|", dict(vmin=0, vmax=emax_all, cmap="magma"))]):
+        for j, (title, arr) in enumerate(cols):
+            is_err = "|" in title
+            kw = dict(vmin=0, vmax=(emax_all if is_err else vmax_all),
+                      cmap=("magma" if is_err else "viridis"))
             im = axes[i, j].imshow(arr, origin="lower", **kw)
             axes[i, j].set_xticks([]); axes[i, j].set_yticks([])
             if i == 0:
-                axes[i, j].set_title(title, fontsize=9)
+                axes[i, j].set_title(title, fontsize=8.5)
             cb = fig.colorbar(im, ax=axes[i, j], fraction=0.046, pad=0.02)
-            cb.ax.tick_params(labelsize=7)
-            cb.set_label("m/s", fontsize=7)
-        axes[i, 0].set_ylabel(day, fontsize=8.5)
-        rmse = float(np.sqrt(np.mean(err ** 2)))
-        axes[i, 2].text(0.02, 0.03, "hour RMSE {:.3f} m/s".format(rmse),
-                        transform=axes[i, 2].transAxes, fontsize=7.5, color="white")
-    fig.suptitle("27 km -> 1 km: individual cases at AGL {} m "
-                 "(test 2020-07; all panels share the same colour scale)".format(LEVEL_PICK),
-                 fontsize=10)
+            cb.ax.tick_params(labelsize=6.5)
+            cb.set_label("m/s", fontsize=6.5)
+            if is_err:
+                rmse = float(np.sqrt(np.mean(arr ** 2)))
+                axes[i, j].text(0.03, 0.04, "{:.3f}".format(rmse),
+                                transform=axes[i, j].transAxes, fontsize=7,
+                                color="white")
+        axes[i, 0].set_ylabel(day, fontsize=8)
+    fig.suptitle("27 km -> 1 km at AGL {} m: deterministic vs generative (EDM) "
+                 "(test 2020-07; white number = hour RMSE)".format(LEVEL_PICK), fontsize=10)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     fig.savefig(args.out, dpi=200)
     print("图已保存:", args.out)

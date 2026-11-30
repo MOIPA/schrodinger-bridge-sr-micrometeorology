@@ -273,8 +273,7 @@ def dump_frame(dump_dir, stamp, samples_k, sigma, levels, mass_shape):
     ny, nx = int(mass_shape[0]), int(mass_shape[1])
     nL = len(levels)
     wl = list(range(levels[0], levels[-1] + 2))
-    np.savez_compressed(
-        d,
+    out = dict(
         u=u.numpy()[:, :ny, :nx + 1].astype(np.float32),
         v=v.numpy()[:, :ny + 1, :nx].astype(np.float32),
         w=w.numpy()[:len(wl), :ny, :nx].astype(np.float32),
@@ -282,6 +281,17 @@ def dump_frame(dump_dir, stamp, samples_k, sigma, levels, mass_shape):
         v10=v10.numpy().astype(np.float32),
         levels=np.asarray(levels, dtype=np.int32),
         wl=np.asarray(wl, dtype=np.int32))
+    # 集合成员 0:生成式的"纹理"只在成员里,集合均值与确定性一样平滑,
+    # 画图必须能单独看到成员(N=1 时与均值相同,存了也无害)。
+    u1, v1, w1, u101, v101 = EV90.split_denorm(
+        torch.from_numpy(np.asarray(samples_k[0])), levels, sigma)
+    out.update(
+        u_m0=u1.numpy()[:, :ny, :nx + 1].astype(np.float32),
+        v_m0=v1.numpy()[:, :ny + 1, :nx].astype(np.float32),
+        w_m0=w1.numpy()[:len(wl), :ny, :nx].astype(np.float32),
+        u10_m0=u101.numpy().astype(np.float32),
+        v10_m0=v101.numpy().astype(np.float32))
+    np.savez_compressed(d, **out)
 
 
 def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suffix,
@@ -609,6 +619,9 @@ def main():
     ap.add_argument("--cfg_root", default="configs/深圳")
     ap.add_argument("--ck_root", default=None)
     ap.add_argument("--max_frames", type=int, default=0, help="0 = 全部")
+    ap.add_argument("--only_stamps", default=None,
+                    help="逗号分隔的时刻子串(如 20200731T060000,20200717T060000):"
+                         "只对该子集求值,用于个例场图(省时,不用于正式指标)")
     ap.add_argument("--dump_fields", default=None,
                     help="把该 tag 的预测场(u/v/w 物理量、原生交错网格)逐时存到此目录,供级联实验用")
     args = ap.parse_args()
@@ -648,6 +661,17 @@ def main():
         config = load_dataset_config(cfg_path)
         set_seeds(config.train.seed)
         loader = build_loader(config, args.split)
+        if args.only_stamps:
+            keys = [k.strip() for k in args.only_stamps.split(",") if k.strip()]
+            ds = loader.dataset
+            keep = [i for i, pth in enumerate(ds.ps)
+                    if any(k in os.path.basename(pth) for k in keys)]
+            if not keep:
+                print("[跳过] {} 无匹配时刻 {}".format(tag, keys))
+                continue
+            ds.ps = [ds.ps[i] for i in keep]
+            from torch.utils.data import DataLoader as _DL
+            loader = _DL(ds, batch_size=1, shuffle=False, num_workers=0)
         static_ctx = build_static_ctx(config, device)
         predictor = build_predictor(
             args.mode, config, device, ck_path, args.weights, n_eff,
