@@ -47,6 +47,7 @@ sub_train() {
         echo "cd ${REPO} || exit 1"
         echo "# 共享内存 fd 竞态规避(训练脚本内按该环境变量切到 file_system 策略)"
         echo "export TORCH_SHM_FILE_SYSTEM=1"
+        echo "export DL_PIN_MEMORY=0"
         echo "python -u ${trainer} --config_path ${cfg} \\"
         echo "    --experiment_name ExperimentSchrodingerBridgeWindCanvas --device cuda:0"
     } >"$sb"

@@ -24,6 +24,11 @@ from src.utils.random_seed_helper import get_torch_generator, seed_worker
 
 logger = getLogger()
 
+# 该节点上 torch 的 pin_memory 线程与多 worker 偶发崩
+# ("Pin memory thread exited unexpectedly"),置 DL_PIN_MEMORY=0 关闭;
+# 默认开启,已有实验行为不变。
+_PIN_MEMORY = __import__("os").environ.get("DL_PIN_MEMORY", "1") == "1"
+
 
 def make_dataloaders_and_samplers(
     *,
@@ -201,7 +206,7 @@ def _make_dataloaders_and_samplers(
                 batch_size=loader_config.batch_size,
                 drop_last=(True if kind == "train" else False),
                 shuffle=(True if kind == "train" else False),
-                pin_memory=True,
+                pin_memory=_PIN_MEMORY,
                 num_workers=loader_config.num_workers,
                 worker_init_fn=seed_worker,
                 generator=get_torch_generator(),
@@ -224,7 +229,7 @@ def _make_dataloaders_and_samplers(
                 dataset,
                 sampler=dict_samplers[kind],
                 batch_size=loader_config.batch_size // world_size,
-                pin_memory=True,
+                pin_memory=_PIN_MEMORY,
                 num_workers=loader_config.num_workers,
                 worker_init_fn=seed_worker,
                 generator=get_torch_generator(),
