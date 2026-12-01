@@ -1,0 +1,28 @@
+{
+ "det_npz": "results/phase4/p4_27to1_reg_detcrps_perhour.npz",
+ "edm_npz": "results/phase4/p4_27to1_edm_crps_perhour.npz",
+ "n_hours": 144,
+ "n_day_blocks": 6,
+ "days": [
+  "2020-07-16",
+  "2020-07-17",
+  "2020-07-18",
+  "2020-07-19",
+  "2020-07-30",
+  "2020-07-31"
+ ],
+ "metric": "AGL 10-500 m 逐层算术平均（与 summary 的 *_main 同定义）",
+ "det_mae_speed": 0.5706458607067665,
+ "edm_crps_speed": 0.42361057253494017,
+ "delta": 0.14703528817182623,
+ "delta_ci95": [
+  0.12755945401130728,
+  0.16655468054140557
+ ],
+ "delta_pct_of_det": 25.76646889013047,
+ "significant": true,
+ "block": 24,
+ "n_boot": 2000,
+ "seed": 0,
+ "note": "Δ = det − edm，正数表示 EDM 的 CRPS 更低；块 = 自然日。"
+}
