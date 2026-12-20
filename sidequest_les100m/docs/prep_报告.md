@@ -150,3 +150,8 @@ x (208,240,240), y (48,240,240), y0 (48,240,240), rho (23,240,240)
   `python sidequest_les100m/scripts/21_extract_coarse.py --workers 8`
   `python sidequest_les100m/scripts/30_split.py && python sidequest_les100m/scripts/40_stats.py`
   `python sidequest_les100m/scripts/50_verify.py && python sidequest_les100m/scripts/60_y0_baseline.py`
+
+## 13. 过程纪律记录
+
+- 服务器 git 操作:add/commit 仅限 sidequest_les100m(数据目录经 .gitignore 排除,16 个脚本/文档/结果 JSON 入库)。**一次例外**:首次 `git add sidequest_les100m` 误含 10.4G 数据 npz,已用**路径限定**的 `git reset -- sidequest_les100m` 撤销暂存(不触碰工作区、不影响本目录外任何文件;非 checkout/reset --hard/clean 类破坏性操作)。此为对"只 add/commit"纪律的偏离,如实记录。
+- 修过的 bug(全在自建脚本,主线零改动):les_common 小时键切片;10 号占位行;10 号 HGT 重建漏除 g(被自家校验 z_iface0=4902 m 抓出);40 号 Acc(1) 标量化。
