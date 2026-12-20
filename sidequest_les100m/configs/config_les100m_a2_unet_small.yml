@@ -1,0 +1,73 @@
+# les100m A2 从头训小 UNet — 以主线 p3_arch_unet_small 架构为底(inner 32, 19.87M)
+# 变更(逐项,报告记录):
+#   model.inner_channel 32 保持;channel_mults [1,2,4,8,8] -> [1,1,2,4,4]
+#     (参数量 19.87M -> 5.39M ≤ ~5M 目标;深度层级不变,5 级下采样到 ds=16,
+#      attention 仍作用于 ds=16 处(128 通道 / 16 每头 = 8 头);
+#      inner 16 不可行:UNet ResBlock GroupNorm32 要求各级通道 % 32 == 0,
+#      mults[0]=1 时最小通道 = inner,故 inner 下限 32 —— 冒烟实测发现并记录)
+#     in/out 布局与 A1 / 主线一致: in 167 / out 72
+#   其余 model 键(attn_res/channels_each_head/res_blocks/dropout/…)与 A1、主线同款
+#   data/loader: 与 A1 相同(lesmyj / 252×252 / 裁 240×240 / workers 0)
+#   train: learning_rate 用主线量级 2e-4(从头训);epochs 100 / ES 20 / batch 2 /
+#     L1 / seed 78269
+data:
+  scheme: lesmyj
+  coarse_dir: /data/users/tangziqing/sbr/sidequest_les100m/prepare_npz_les100m/coarse
+  statics_dir: /data/users/tangziqing/sbr/sidequest_les100m/prepare_npz_les100m/static
+  normalize_json: null
+  split_manifest: /data/users/tangziqing/sbr/sidequest_les100m/prepare_npz_les100m/static/split.json
+  target_levels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+                  20, 21, 22]
+  input_groups:
+  - coarse_wind_uv
+  - coarse_zagl
+  - coarse_logz0
+  - fine_geom
+  - coszen
+  include_w: true
+  hr_data_shape: [252, 252]
+  hr_cropped_shape: [240, 240]
+  is_clipped: false
+  min_clipped_value: null
+  max_clipped_value: null
+  missing_value: 0.0
+  dtype: float32
+  day_night_filter: all
+loader:
+  batch_size: 2
+  dl_data_ver: les100m_canvas
+  num_workers: 0
+  seed: 42
+  train_valid_test_ratios: [0.7, 0.1, 0.2]
+model:
+  attn_res: [16]
+  channel_mults: [1, 1, 2, 4, 4]
+  channels_each_head: 16
+  dropout: 0.2
+  in_channel: 167
+  inner_channel: 32
+  max_period: 10.0
+  out_channel: 72
+  res_blocks: 1
+  resblock_updown: true
+si:
+  eps: 0.2
+  formula: quadratic
+  loss_type: L1
+  n_timestep: 10
+  channel_weights: null
+  divergence_weight: 0.0
+  vorticity_weight: 0.0
+  residual_output: true
+  state_layout: canvas
+train:
+  early_stopping_patience: 20
+  ema_decay: null
+  epochs: 100
+  learning_rate: 0.0002
+  loss:
+    loss_name: L1
+  optim_name: AdamW
+  save_interval: 10
+  seed: 78269
+  use_amp: false
