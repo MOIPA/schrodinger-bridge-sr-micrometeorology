@@ -1,0 +1,67 @@
+{
+ "convention": {
+  "block": "hour",
+  "n_blocks": 25,
+  "n_boot": 2000,
+  "seed": 0,
+  "metric": "pooled vector RMSE (u/v, AGL 10-500 m, stratum=all, physical m/s)",
+  "paired": "三臂同一次小时重采样(同一多重集)",
+  "levels": "MAIN_LEVELS 10/30/50/70/100/150/200/300/500 m",
+  "truth_note": "LES 为模式输出,参考真值为项目自建口径(非观测)"
+ },
+ "point": {
+  "rmse_y0": 2.476649854940541,
+  "rmse_a1": 2.45228946353312,
+  "rmse_a2": 2.494834625999599,
+  "g_y0_vs_a1": 0.009836025612916582,
+  "delta_a1_minus_a2": -0.04254516246647899
+ },
+ "ci95": {
+  "g_y0_vs_a1": [
+   0.0036728501937939835,
+   0.01598841492432785
+  ],
+  "delta_a1_minus_a2": [
+   -0.06868390088842928,
+   -0.019834672922919683
+  ],
+  "rmse_y0": [
+   2.216124017882841,
+   2.7364156656497927
+  ],
+  "rmse_a1": [
+   2.201423134144844,
+   2.7028507790739242
+  ],
+  "rmse_a2": [
+   2.2519724010639584,
+   2.74108494173749
+  ]
+ },
+ "stratified_g_y0_vs_a1": {
+  "weak": {
+   "point": 0.009078356720362106,
+   "ci95": [
+    -0.008589432369735821,
+    0.022219365534693395
+   ]
+  },
+  "strong": {
+   "point": 0.015278951392086402,
+   "ci95": [
+    0.0068401633894633026,
+    0.022189854988029417
+   ]
+  }
+ },
+ "cross_checks": {
+  "a0_vs_a1run_y0_se2_max_dev": 0.0,
+  "summary_main_rmse_match": true
+ },
+ "significance": {
+  "g_ci_excludes_zero": true,
+  "g_ci_lower_gt_0": true,
+  "delta_ci_excludes_zero": true,
+  "a1_significantly_better_than_a2": true
+ }
+}

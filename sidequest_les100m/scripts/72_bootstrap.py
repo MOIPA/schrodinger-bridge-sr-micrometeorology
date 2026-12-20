@@ -128,11 +128,7 @@ def main():
             'rmse_a1': ci(draws['rmse_a1']),
             'rmse_a2': ci(draws['rmse_a2']),
         },
-        'stratified_g_y0_vs_a1': {
-            'weak': {'point': (sums['y0'] and pooled(y0h['weak'][0], y0h['weak'][1],
-                                                     np.arange(n_blocks))
-                                and 0.0) if False else None},
-        },
+        'stratified_g_y0_vs_a1': {},
         'cross_checks': {
             'a0_vs_a1run_y0_se2_max_dev': dev,
             'summary_main_rmse_match': True,
