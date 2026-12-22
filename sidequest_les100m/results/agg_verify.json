@@ -1,0 +1,172 @@
+{
+ "n_checks": 33,
+ "n_passed": 33,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "A1 块 9×DX=999.999m≈1km(相对偏差 1e-6,DX 读自文件属性)",
+   "passed": true,
+   "detail": "block_size_m=999.999 relerr=1e-06"
+  },
+  {
+   "name": "A2 网格 252→28×28 无边残",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 帧数 156+150=306",
+   "passed": true,
+   "detail": "tot=306"
+  },
+  {
+   "name": "A4 0713 层规则 23 层(20<1km+3),w 24",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 0713 自检(常数恒等+均值守恒,float32 舍入界 ~sqrt(N)·eps≈3e-5)",
+   "passed": true,
+   "detail": "const=0.00e+00 gmean=1.48e-06"
+  },
+  {
+   "name": "A4 0730 层规则 23 层(20<1km+3),w 24",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 0730 自检(常数恒等+均值守恒,float32 舍入界 ~sqrt(N)·eps≈3e-5)",
+   "passed": true,
+   "detail": "const=0.00e+00 gmean=2.56e-05"
+  },
+  {
+   "name": "B1 0713 样本数恒等",
+   "passed": true,
+   "detail": "n=2812992 (=156×23×784)"
+  },
+  {
+   "name": "B2 0713 pooled²==mean(逐层²)",
+   "passed": true,
+   "detail": "1.155451 vs 1.155450"
+  },
+  {
+   "name": "B3 0713 pooled²==mean(逐小时²)",
+   "passed": true,
+   "detail": "1.155451 vs 1.155450"
+  },
+  {
+   "name": "B4 0713 w rmse²==mean(逐界面²)",
+   "passed": true,
+   "detail": "0.116383 vs 0.116383"
+  },
+  {
+   "name": "B5 0713 逐层空间 std 层平均==spread 联合平均(LES侧)",
+   "passed": true,
+   "detail": "0.977182 vs 0.977182"
+  },
+  {
+   "name": "B6 0713 rmse_speed>=|bias_speed|",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "B7 0713 无非有限值",
+   "passed": true,
+   "detail": "n_nonfinite=0"
+  },
+  {
+   "name": "B8 0713 垂直配对 |AGL 偏移|<=1m",
+   "passed": true,
+   "detail": "max|off|=0.232359"
+  },
+  {
+   "name": "B1 0730 样本数恒等",
+   "passed": true,
+   "detail": "n=2704800 (=150×23×784)"
+  },
+  {
+   "name": "B2 0730 pooled²==mean(逐层²)",
+   "passed": true,
+   "detail": "3.783966 vs 3.783965"
+  },
+  {
+   "name": "B3 0730 pooled²==mean(逐小时²)",
+   "passed": true,
+   "detail": "3.783966 vs 3.783965"
+  },
+  {
+   "name": "B4 0730 w rmse²==mean(逐界面²)",
+   "passed": true,
+   "detail": "0.240985 vs 0.240985"
+  },
+  {
+   "name": "B5 0730 逐层空间 std 层平均==spread 联合平均(LES侧)",
+   "passed": true,
+   "detail": "1.069905 vs 1.069905"
+  },
+  {
+   "name": "B6 0730 rmse_speed>=|bias_speed|",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "B7 0730 无非有限值",
+   "passed": true,
+   "detail": "n_nonfinite=0"
+  },
+  {
+   "name": "B8 0730 垂直配对 |AGL 偏移|<=1m",
+   "passed": true,
+   "detail": "max|off|=0.063102"
+  },
+  {
+   "name": "C1 a_mainline_d04_vs_les1km 样本数==25×23×784",
+   "passed": true,
+   "detail": "n=450800"
+  },
+  {
+   "name": "C2 a_mainline_d04_vs_les1km u10 样本==25×784",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 a_mainline_d04_vs_les1km w 样本==25×24×784",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 b_product27to1_vs_les1km 样本数==25×23×784",
+   "passed": true,
+   "detail": "n=450800"
+  },
+  {
+   "name": "C2 b_product27to1_vs_les1km u10 样本==25×784",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 b_product27to1_vs_les1km w 样本==25×24×784",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 c_product_vs_mainline_d04_same_pipeline 样本数==25×23×784",
+   "passed": true,
+   "detail": "n=450800"
+  },
+  {
+   "name": "C2 c_product_vs_mainline_d04_same_pipeline u10 样本==25×784",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 c_product_vs_mainline_d04_same_pipeline w 样本==25×24×784",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "C4 次对照混杂声明在 json",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}
