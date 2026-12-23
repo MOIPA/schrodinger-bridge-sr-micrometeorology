@@ -1,0 +1,117 @@
+{
+ "arm": "a3b_temp",
+ "split": "valid",
+ "n_frames": 30,
+ "n_ensemble": 16,
+ "seed_protocol": "seed = 1000 + 100003*batch_idx(局部 generator,a3_summary.json 同款)",
+ "grid": [
+  1.0,
+  1.2,
+  1.4,
+  1.7,
+  2.0,
+  2.4
+ ],
+ "pre_registration": "sidequest_les100m/docs/预登记_A3_离散校准.md(§2 网格 / §3 选择 / §4 守门)",
+ "sweep": [
+  {
+   "alpha": 1.0,
+   "spread_rmse_ratio": 0.738599458714089,
+   "crps_speed_main": 0.5034659578293639,
+   "main_rmse_vec": 1.4022121278387356,
+   "det_main_rmse_vec": 1.356120077492267,
+   "spread_vec_mean_main": 1.0356731186240211,
+   "rank_mean_main": 7.484472835773541,
+   "n_frames": 30
+  },
+  {
+   "alpha": 1.2,
+   "spread_rmse_ratio": 0.8643658043514812,
+   "crps_speed_main": 0.5020927656579437,
+   "main_rmse_vec": 1.4067476373010182,
+   "det_main_rmse_vec": 1.356120077492267,
+   "spread_vec_mean_main": 1.2159445530352404,
+   "rank_mean_main": 7.351512882244805,
+   "n_frames": 30
+  },
+  {
+   "alpha": 1.4,
+   "spread_rmse_ratio": 1.0061094482092452,
+   "crps_speed_main": 0.5078000685587458,
+   "main_rmse_vec": 1.4159741567690423,
+   "det_main_rmse_vec": 1.356120077492267,
+   "spread_vec_mean_main": 1.4246249775454523,
+   "rank_mean_main": 7.177134657017814,
+   "n_frames": 30
+  },
+  {
+   "alpha": 1.7,
+   "spread_rmse_ratio": 1.2386217976503306,
+   "crps_speed_main": 0.5325728965184863,
+   "main_rmse_vec": 1.4388024889936426,
+   "det_main_rmse_vec": 1.356120077492267,
+   "spread_vec_mean_main": 1.7821321253810756,
+   "rank_mean_main": 6.849200108712895,
+   "n_frames": 30
+  },
+  {
+   "alpha": 2.0,
+   "spread_rmse_ratio": 1.4832325437905587,
+   "crps_speed_main": 0.5780991371064734,
+   "main_rmse_vec": 1.4719570216805673,
+   "det_main_rmse_vec": 1.356120077492267,
+   "spread_vec_mean_main": 2.1832545576176425,
+   "rank_mean_main": 6.466881118016479,
+   "n_frames": 30
+  },
+  {
+   "alpha": 2.4,
+   "spread_rmse_ratio": 1.8005897232481993,
+   "crps_speed_main": 0.6691369702234502,
+   "main_rmse_vec": 1.5301640688342186,
+   "det_main_rmse_vec": 1.356120077492267,
+   "spread_vec_mean_main": 2.7551976972265444,
+   "rank_mean_main": 5.9257469345763,
+   "n_frames": 30
+  }
+ ],
+ "baseline_alpha_1.0": {
+  "spread_rmse_ratio": 0.738599458714089,
+  "crps_speed_main": 0.5034659578293639,
+  "main_rmse_vec": 1.4022121278387356
+ },
+ "det_arm_consistent_across_alphas": true,
+ "det_valid_rmse_vec": 1.356120077492267,
+ "det_valid_note": "A1 同切分 valid 读数(75 号同一循环 det 臂,det_main_rmse_vec);门 B 基准(预登记 §4)",
+ "reference_a1_test": {
+  "det_main_rmse_vec_test": 2.45228946353312,
+  "line_1p10": 2.697518409886432,
+  "note": "参照读数(非门):A1 test 读数 2.4523(a3_summary.json det_main_rmse_vec)与其 1.10 线;委托消息原文引用,跨切分不可作门"
+ },
+ "selection_rule": "argmin |spread_rmse_ratio − 1|,并列取较小 α(预登记 §3)",
+ "alpha_star": 1.4,
+ "alpha_star_abs_dev": 0.006109448209245194,
+ "alpha_star_valid": {
+  "spread_rmse_ratio": 1.0061094482092452,
+  "crps_speed_main": 0.5078000685587458,
+  "main_rmse_vec": 1.4159741567690423
+ },
+ "gates": {
+  "gate_a_crps": {
+   "rule": "crps_speed_main(α*) ≤ 1.05 × crps_speed_main(α=1.0)",
+   "alpha_star_crps": 0.5078000685587458,
+   "baseline_crps": 0.5034659578293639,
+   "line": 0.5286392557208321,
+   "pass": true
+  },
+  "gate_b_rmse": {
+   "rule": "main_rmse_vec(α*) ≤ 1.1 × A1 同切分 det_main_rmse_vec(valid)",
+   "alpha_star_rmse": 1.4159741567690423,
+   "a1_valid_rmse": 1.356120077492267,
+   "line": 1.491732085241494,
+   "pass": true
+  }
+ },
+ "verdict": "PASS:守门通过,执行预登记 §5(test 单次 α*)",
+ "gate_pass": true
+}

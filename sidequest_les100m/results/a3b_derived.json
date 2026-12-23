@@ -1,0 +1,92 @@
+{
+ "note": "A3b 报告派生数字;全部由脚本计算,主数字源键见各段 source 字段;报告抄本文件键(数字红线:可复现表达式)",
+ "alpha_star": 1.4,
+ "gate_pass": true,
+ "valid": {
+  "source": "a3b_temp_sweep.json(sweep / gates)",
+  "alpha_star_ratio": 1.0061094482092452,
+  "alpha_star_abs_dev": 0.006109448209245194,
+  "baseline_ratio_alpha1": 0.738599458714089,
+  "crps_pct_alpha_star_vs_alpha1": 0.8608547731941973,
+  "rmse_pct_alpha_star_vs_a1_valid": 4.413626807108195,
+  "gate_a_line": 0.5286392557208321,
+  "gate_a_pass": true,
+  "gate_b_line": 1.491732085241494,
+  "gate_b_pass": true,
+  "det_arm_consistent": true,
+  "a1_test_reference_line_1p10": 2.697518409886432
+ },
+ "test": {
+  "source": "a3b_summary.json / a3_summary.json / a3b_crps_bootstrap.json / a3_crps_bootstrap.json",
+  "rmse_pct_vs_a1": 1.708187909487724,
+  "rmse_pct_vs_a3_alpha1": -0.912144399098902,
+  "rmse_line_1p10_of_a1": 2.697518409886432,
+  "crps_pct_vs_det_a1": -27.461158833671117,
+  "crps_pct_vs_a3_alpha1": -5.748676103465389,
+  "spread_ratio_gain_factor": 1.3340567182036471,
+  "spread_vec_pct_vs_a3_alpha1": 32.188819456774986,
+  "rank_a3b": {
+   "bin0_multiple": 1.7249028116047518,
+   "bin1_multiple": 1.0019506966023721,
+   "bin_last_multiple": 3.061510024448737,
+   "bin_secondlast_multiple": 1.3016438509560204,
+   "mid_bins_mean_multiple": 0.6914332348851749,
+   "mid_bins_range": [
+    6,
+    10
+   ]
+  },
+  "rank_a3_alpha1": {
+   "bin0_multiple": 2.581729549844629,
+   "bin1_multiple": 1.0135460583410318,
+   "bin_last_multiple": 4.333337485885987,
+   "bin_secondlast_multiple": 1.2372418535315362,
+   "mid_bins_mean_multiple": 0.5168477179623564,
+   "mid_bins_range": [
+    6,
+    10
+   ]
+  },
+  "boot_delta_pct_a3b": 27.46115571310145,
+  "boot_delta_pct_a3_alpha1": 23.036790054504884,
+  "boot_delta_gain": 0.057327825176452574,
+  "mae_ens_pct_vs_det": 0.40486179521297405,
+  "spread_skill_a3b": [
+   [
+    2.373643456330114,
+    1.1766761786985056
+   ],
+   [
+    2.443897122906888,
+    1.3738121432628594
+   ],
+   [
+    2.5170997694148194,
+    1.5311485333623758
+   ],
+   [
+    2.634598904342257,
+    1.793166224202716
+   ]
+  ],
+  "spread_skill_a3_alpha1": [
+   [
+    2.312027428866944,
+    0.8371843612899103
+   ],
+   [
+    2.40412492627039,
+    1.0055680817903065
+   ],
+   [
+    2.5292944845810124,
+    1.15836890622369
+   ],
+   [
+    2.7966657465443263,
+    1.4431297633610993
+   ]
+  ]
+ },
+ "truth_note": "LES 为模式输出,参考真值为项目自建口径(非观测)"
+}

@@ -4,6 +4,10 @@
 
 主线 scripts/outline/84_ensemble_eval.py --mode two_step 的 sidequest 版,
 CRPS / 秩直方图 / spread 估计器直接 importlib 复用 84 号函数(逐行一致,主线 6c 同源);
+A3b(2026-12-23):加 --temp α(采样温度,默认 1.0 = 复现现状)。读码结论:
+EDMCorrector 采样为确定性 ODE(Karras Heun 24 步,无逐步注噪),随机性唯一来源 =
+初值噪声 r_init = σ_max·ε;温度只把初值噪声乘 α(r_init = α·σ_max·ε),
+权重 / σ_d / 步数 / 评估链路全部不变(预登记_A3_离散校准.md §1)。
 同一遍循环同时评 A1 确定性臂(det = y1_reg,骨干同一次前向)与 A3 集合臂:
 - A3 集合:N=16,EDMCorrector Heun 采样,seed = base_seed + 100003*batch_idx
   (局部 generator,主线 84 同款,不扰动全局 RNG);
@@ -119,6 +123,45 @@ def fields_from_canvas(canvas, levels, sigma, tables):
     return agl_fields(m[0], m[1], m[2], m[3], m[4], tables)
 
 
+def sample_edm_with_temp(corrector, y0, y1_reg, y_cond, n_samples=1, steps=24,
+                         seed=None, temp=1.0):
+    """EDMCorrector.sample() 的温度版(A3b,预登记_A3_离散校准.md §1 干预唯一实现点)。
+
+    与主线 src/dl_model/edm_correction.py: EDMCorrector.sample 逐行对应,
+    唯一改动:初值噪声乘 temp(r_init = temp·σ_max·ε)。采样为确定性 ODE
+    (Karras Heun,无逐步注噪),除初值噪声外无其它随机注入可乘温度;
+    temp = 1.0 且同 seed 时与主线 sample() 逐位一致(main() 首 batch 自检)。
+    ODE 积分本体直接调用主线 corrector._heun_sample 与 karras_sigma_schedule
+    (不改主线 src/,积分实现零分叉)。
+    """
+    from src.dl_model.edm_correction import karras_sigma_schedule
+    device, dtype = corrector._device_dtype()
+    y0 = y0.to(device=device, dtype=dtype)
+    y1_reg = y1_reg.to(device=device, dtype=dtype)
+    y_cond = y_cond.to(device=device, dtype=dtype)
+    assert y0.shape == y1_reg.shape, "y0 与 y1_reg 形状必须一致"
+    assert y_cond.dim() == 4 and y_cond.shape[0] == y0.shape[0]
+    ctx = torch.cat([y1_reg, y0, y_cond], dim=1)
+    if ctx.shape[1] != corrector.c.ctx_channel:
+        raise ValueError(
+            f"ctx 通道 {ctx.shape[1]} != config.ctx_channel {corrector.c.ctx_channel}")
+
+    sigmas = karras_sigma_schedule(
+        steps, corrector.c.sigma_min, corrector.c.sigma_max, corrector.c.rho,
+        device=device, dtype=dtype)
+    generator = None
+    if seed is not None:
+        generator = torch.Generator(device="cpu")
+        generator.manual_seed(int(seed))
+    outs = []
+    for _ in range(int(n_samples)):
+        r = torch.randn(y0.shape, generator=generator, dtype=torch.float32)
+        r = r.to(device=device, dtype=dtype) * corrector.c.sigma_max * float(temp)
+        r = corrector._heun_sample(r, ctx, sigmas)
+        outs.append(y1_reg + r)
+    return torch.stack(outs, dim=0)
+
+
 def main():
     ap = argparse.ArgumentParser(description="les100m A3 两步法集合评估(N=16)")
     ap.add_argument("--config_path", required=True,
@@ -129,6 +172,9 @@ def main():
     ap.add_argument("--n_ensemble", type=int, default=16)
     ap.add_argument("--seed", type=int, default=1000,
                     help="采样基础 seed;逐 batch 加 100003(84 号同款)")
+    ap.add_argument("--temp", type=float, default=1.0,
+                    help="A3b 采样温度 α:初值噪声 ×α(确定性 ODE,无逐步注噪;"
+                         "默认 1.0 = 复现现状;预登记_A3_离散校准.md §1)")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--out_dir", default=str(SQ_ROOT / "results"))
     ap.add_argument("--limit_frames", type=int, default=0,
@@ -157,9 +203,9 @@ def main():
                      num_workers=0, pin_memory=False)
         # ds 保持原始数据集(71 号同款):ds.ps 按原序索引,与 Subset 前 N 索引一一对应
     ds = base_ds
-    print("评估 {} A3 两步法: {} 帧, N={}".format(
+    print("评估 {} A3 两步法: {} 帧, N={}, temp={}".format(
         args.split, args.limit_frames if args.limit_frames > 0 else len(ds),
-        args.n_ensemble))
+        args.n_ensemble, args.temp))
 
     levels = list(config.data.target_levels)
     statics = CanvasStatics(config.data.statics_dir)
@@ -213,10 +259,25 @@ def main():
         y0_dev = y0.to(device)
         with torch.no_grad():
             y1_reg, _ = reg.sample_y1_bare_diffusion(y0=pad16(y0_dev), y_cond=pad16(x))
-            samples = corrector.sample(
-                y0=pad16(y0_dev), y1_reg=y1_reg, y_cond=pad16(x),
+            if bi == 0:
+                # A3b 自检:temp=1.0 温度路径 vs 主线 sample() 逐位一致(α=1 复现现状)
+                ref = corrector.sample(
+                    y0=pad16(y0_dev), y1_reg=y1_reg, y_cond=pad16(x),
+                    n_samples=1, steps=edm_cfg.steps, seed=args.seed)
+                chk = sample_edm_with_temp(
+                    corrector, pad16(y0_dev), y1_reg, pad16(x),
+                    n_samples=1, steps=edm_cfg.steps, seed=args.seed, temp=1.0)
+                if torch.equal(ref, chk):
+                    print("temp 自检:temp=1.0 与主线 EDMCorrector.sample 逐位一致")
+                else:
+                    d = float((ref - chk).abs().max())
+                    assert d < 1e-5, "temp 自检失败: max|diff|={:.3e}".format(d)
+                    print("temp 自检:与主线 sample() 数值一致(max|diff|={:.2e},"
+                          "非逐位,设备非确定)".format(d))
+            samples = sample_edm_with_temp(
+                corrector, y0=pad16(y0_dev), y1_reg=y1_reg, y_cond=pad16(x),
                 n_samples=N, steps=edm_cfg.steps,
-                seed=args.seed + 100003 * bi)
+                seed=args.seed + 100003 * bi, temp=args.temp)
         y1_reg_np = y1_reg[:, :, :253, :253].detach().cpu().numpy()
         samples_np = samples[:, :, :, :253, :253].detach().cpu().numpy()
 
@@ -332,9 +393,12 @@ def main():
     out = {
         'tag': args.tag, 'mode': 'two_step', 'arm': 'a3_edm',
         'split': args.split, 'n_frames': T, 'n_ensemble': N,
-        'sample_seed': args.seed, 'sample_protocol':
-            'EDM Heun 采样,seed = {} + 100003*batch_idx(局部 generator,主线 84 同款)'
-            .format(args.seed),
+        'sample_seed': args.seed, 'sample_temp': float(args.temp),
+        'sample_protocol':
+            'EDM Heun 采样(确定性 ODE,无逐步注噪),seed = {} + 100003*batch_idx'
+            '(局部 generator,主线 84 同款);温度 α={}:初值噪声 ×α'
+            '(r_init = α·σ_max·ε,预登记_A3_离散校准.md §1)'
+            .format(args.seed, args.temp),
         'steps': int(edm_cfg.steps), 'sigma_data': float(corrector.sigma_d),
         'backbone_checkpoint': reg_ckpt_path, 'edm_checkpoint': args.checkpoint,
         'config_path': args.config_path,
