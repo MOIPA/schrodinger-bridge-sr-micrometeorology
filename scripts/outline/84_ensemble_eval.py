@@ -53,7 +53,8 @@ sys.path.insert(0, ROOT)
 from agl_eval_common import (SHEAR_PAIRS, STRATA, TARGET_AGL, acc_metrics,  # noqa: E402
                              accum_hour, accum_hour_shear, agl_fields, build_masks,
                              destagger_canvas, load_norm_sigma, load_tables,
-                             main_levels_idx, new_acc, new_acc_shear, pooled_rmse)
+                             main_levels_idx, new_acc, new_acc_shear, pooled_rmse,
+                             split_denorm_y0)
 from src.dl_config.config_loader import load_config  # noqa: E402
 from src.dl_data.wind_canvas_statics import CanvasStatics  # noqa: E402
 from src.dl_model.edm_correction import EDMCorrector, EDMCorrectorConfig  # noqa: E402
@@ -349,9 +350,16 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
                 np.asarray(co['c_pblh'], dtype=np.float32)[None], 'mass')[0]
 
             # 真值 / y0 / 各样本 -> 物理 -> 原生质量点 -> AGL
+            # y0 的 u10/v10 代理在数据集侧按 σ_u[0]/σ_v[0] 归一化(粗端最低层风,
+            # dataset_wind_canvas._y0),反归一化必须用同一组 σ,否则 10 m 层被
+            # 缩放 σ_u10/σ_u[0](≈0.879)——2026-12-23 勘误,详见
+            # docs/勘误_y0_10m_归一化.md 与 111_y0_quirk_probe.py 的量化。
             fields = {}
             for name, tensor in (('truth', y[k]), ('y0', y0u[k])):
-                u, v, w, u10, v10 = EV90.split_denorm(tensor, levels, sigma)
+                if name == 'y0':
+                    u, v, w, u10, v10 = split_denorm_y0(tensor, levels, sigma)
+                else:
+                    u, v, w, u10, v10 = EV90.split_denorm(tensor, levels, sigma)
                 m = destagger_canvas(u.numpy(), v.numpy(), w.numpy(),
                                      u10.numpy(), v10.numpy(), mass_shape=mass_shape)
                 fields[name] = agl_fields(m[0], m[1], m[2], m[3], m[4], tables)

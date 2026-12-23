@@ -24,6 +24,24 @@ SHEAR_DZ = np.diff(np.asarray(MAIN_LEVELS, dtype=np.float64))   # 各对间距 �
 N_ACC = 6                 # 每 (层, 分层) 存 6 个累加量:n, se2, se1, dspeed, dir_abs, we2
 
 
+def split_denorm_y0(t, levels, sigma):
+    """y0(粗端重网格)专用反标准化:最后两通道(u10/v10 代理)按 σ_u[0]/σ_v[0]。
+
+    数据集侧 `dataset_wind_canvas._y0` 的 10 m 代理 = 粗端最低层风 ÷ σ_u[0]/σ_v[0],
+    不是真 U10 通道(粗端 npz 无 U10);若按 90 的 split_denorm(×σ_u10/σ_v10)
+    反算,10 m 层会被缩放 σ_u10/σ_u[0](≈0.879)。2026-12-23 勘误引入本函数,
+    量化见 docs/勘误_y0_10m_归一化.md 与 scripts/outline/111_y0_quirk_probe.py。
+    真值/模型输出仍用 90 的 split_denorm(它们的 u10/v10 确为 σ_u10 归一化)。
+    """
+    n = len(levels)
+    u = t[0:n] * sigma['u']
+    v = t[n:2 * n] * sigma['v']
+    w = t[2 * n:2 * n + sigma['w'].shape[0]] * sigma['w']
+    u10 = t[-2] * float(np.asarray(sigma['u']).reshape(-1)[0])
+    v10 = t[-1] * float(np.asarray(sigma['v']).reshape(-1)[0])
+    return u, v, w, u10, v10
+
+
 def _load_agl_interp():
     """60_agl_operator.py 文件名以数字开头,用 importlib 载入,保证算子唯一来源。"""
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '60_agl_operator.py')

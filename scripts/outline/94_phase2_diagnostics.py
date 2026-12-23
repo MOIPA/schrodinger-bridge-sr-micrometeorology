@@ -33,7 +33,7 @@ import torch
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from agl_eval_common import load_norm_sigma  # noqa: E402
+from agl_eval_common import load_norm_sigma, split_denorm_y0  # noqa: E402
 from src.dl_config.config_loader import load_config  # noqa: E402
 from src.dl_data.dataloader import make_dataloaders_and_samplers  # noqa: E402
 from src.dl_model.si_follmer import physics_canvas as pc  # noqa: E402
@@ -158,7 +158,9 @@ def main():
 
         for s, t in (('pred', pred), ('truth', y), ('y0', y0u)):
             # split_denorm 只接受单帧 (C,H,W);逐样本拆再叠回 batch 维
-            parts = [EVAL90.split_denorm(t[b], levels, sigma) for b in range(B)]
+            # y0 的 u10/v10 为粗端最低层代理,须按 σ_u[0] 反归一(2026-12-23 勘误)
+            denorm = split_denorm_y0 if s == 'y0' else EVAL90.split_denorm
+            parts = [denorm(t[b], levels, sigma) for b in range(B)]
             u, v, w, u10, v10 = [torch.stack(z).to(device) for z in zip(*parts)]
 
             # ① 散度残差 ∇·(ρu)(画布 C 网格,与训练损失同一算子)

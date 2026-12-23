@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from agl_eval_common import (TARGET_AGL, agl_fields, destagger_canvas,  # noqa: E402
-                             load_norm_sigma, load_tables)
+                             load_norm_sigma, load_tables, split_denorm_y0)
 from src.dl_config.config_loader import load_config  # noqa: E402
 from src.dl_data.dataloader import make_dataloaders_and_samplers  # noqa: E402
 from src.dl_data.wind_canvas_statics import CanvasStatics  # noqa: E402
@@ -78,6 +78,13 @@ def agl_indices(levels):
 def to_agl_fields(tensor_state, levels, sigma, tables):
     """标准化状态张量 (72,100,121) -> AGL 场 (u,v,w) 各 (11,99,120)。"""
     u, v, w, u10, v10 = EV90.split_denorm(tensor_state, levels, sigma)
+    m = destagger_canvas(u.numpy(), v.numpy(), w.numpy(), u10.numpy(), v10.numpy())
+    return agl_fields(m[0], m[1], m[2], m[3], m[4], tables)
+
+
+def y0_to_agl_fields(tensor_state, levels, sigma, tables):
+    """y0 专用:u10/v10 为粗端最低层代理,按 σ_u[0] 反归一(2026-12-23 勘误)。"""
+    u, v, w, u10, v10 = split_denorm_y0(tensor_state, levels, sigma)
     m = destagger_canvas(u.numpy(), v.numpy(), w.numpy(), u10.numpy(), v10.numpy())
     return agl_fields(m[0], m[1], m[2], m[3], m[4], tables)
 
@@ -140,7 +147,7 @@ def main():
         y0 = s["y0"].unsqueeze(0).to(device)
         y = s["y"]
         fields = {"truth": to_agl_fields(y, levels, sigma, tables),
-                  "y0": to_agl_fields(s["y0"], levels, sigma, tables)}
+                  "y0": y0_to_agl_fields(s["y0"], levels, sigma, tables)}
         for key in SRC_KEYS:
             with torch.no_grad():
                 pred, _ = models[key].sample_y1_bare_diffusion(

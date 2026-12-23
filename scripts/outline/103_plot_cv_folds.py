@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-BASE_GAIN = 28.1      # 单划分 p4_27to1_reg(6 天 test)
+BASE_GAIN = 29.1      # 单划分 p4_27to1_reg(6 天 test,修正口径 y0)
 MEAN_GAIN = 32.13     # 四折均值(与 json 对齐,脚本会覆盖)
 
 
@@ -39,7 +39,7 @@ def main():
         ax.annotate("{:.1f}%".format(g), (i, hi), textcoords="offset points",
                     xytext=(0, 4), ha="center", fontsize=8.6, fontweight="bold")
     ax.axhline(BASE_GAIN, ls="--", lw=1.2, color="#b03030", zorder=1)
-    ax.annotate("single split (6 test days) 28.1%", (len(rows) - 0.45, BASE_GAIN + 0.6),
+    ax.annotate("single split (6 test days) 29.1%", (len(rows) - 0.45, BASE_GAIN + 0.6),
                 fontsize=7.6, color="#b03030", ha="right")
     ax.axhline(mean, ls=":", lw=1.2, color="#444", zorder=1)
     ax.annotate("4-fold mean {:.1f}%".format(mean), (0.02, mean + 0.6),

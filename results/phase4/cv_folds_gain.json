@@ -4,49 +4,49 @@
    "tag": "p4_cv27to1_f1",
    "n_hours": 168,
    "rmse_model": 0.9991,
-   "rmse_y0": 1.5032,
-   "gain_pct": 33.54,
+   "rmse_y0": 1.532,
+   "gain_pct": 34.79,
    "gain_ci": [
-    29.22,
-    38.75
+    30.89,
+    39.61
    ]
   },
   {
    "tag": "p4_cv27to1_f2",
    "n_hours": 168,
    "rmse_model": 0.9344,
-   "rmse_y0": 1.5396,
-   "gain_pct": 39.31,
+   "rmse_y0": 1.5531,
+   "gain_pct": 39.84,
    "gain_ci": [
-    36.87,
-    41.5
+    37.16,
+    42.09
    ]
   },
   {
    "tag": "p4_cv27to1_f3",
    "n_hours": 168,
    "rmse_model": 1.0461,
-   "rmse_y0": 1.5354,
-   "gain_pct": 31.86,
+   "rmse_y0": 1.5451,
+   "gain_pct": 32.29,
    "gain_ci": [
-    26.07,
-    36.1
+    26.24,
+    36.8
    ]
   },
   {
    "tag": "p4_cv27to1_f4",
    "n_hours": 168,
    "rmse_model": 1.2275,
-   "rmse_y0": 1.6113,
-   "gain_pct": 23.82,
+   "rmse_y0": 1.6182,
+   "gain_pct": 24.14,
    "gain_ci": [
-    14.81,
-    33.02
+    15.27,
+    33.2
    ]
   }
  ],
- "mean": 32.13,
- "range_pp": 15.49,
+ "mean": 32.77,
+ "range_pp": 15.7,
  "criteria": {
   "baseline_gain": 28.1,
   "tol_mean_pp": 2.0,

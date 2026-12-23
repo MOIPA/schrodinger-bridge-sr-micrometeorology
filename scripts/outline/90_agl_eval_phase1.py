@@ -29,7 +29,8 @@ sys.path.insert(0, ROOT)
 from agl_eval_common import (SHEAR_PAIRS, STRATA, TARGET_AGL, accum_hour,  # noqa: E402
                              accum_hour_shear, acc_metrics, agl_fields, build_masks,
                              destagger_canvas, load_norm_sigma, load_tables,
-                             main_levels_idx, new_acc, new_acc_shear, pooled_rmse)
+                             main_levels_idx, new_acc, new_acc_shear, pooled_rmse,
+                             split_denorm_y0)
 from src.dl_config.config_loader import load_config  # noqa: E402
 from src.dl_data.dataloader import make_dataloaders_and_samplers  # noqa: E402
 from src.dl_data.wind_canvas_statics import CanvasStatics  # noqa: E402
@@ -144,7 +145,10 @@ def main():
             # 真值/预测/y0 -> 物理 -> 原生质量点 -> AGL
             fields = {}
             for name, tensor in (('truth', y[k]), ('pred', pred[k]), ('y0', y0u[k])):
-                u, v, w, u10, v10 = split_denorm(tensor, levels, sigma)
+                # y0 的 u10/v10 是粗端最低层代理(σ_u[0] 归一化),2026-12-23 勘误:
+                # 必须用 split_denorm_y0,否则 10 m 层被缩 σ_u10/σ_u[0](≈0.879)
+                u, v, w, u10, v10 = (split_denorm_y0 if name == 'y0' else split_denorm)(
+                    tensor, levels, sigma)
                 m = destagger_canvas(u.numpy(), v.numpy(), w.numpy(),
                                      u10.numpy(), v10.numpy())
                 fields[name] = (m, agl_fields(m[0], m[1], m[2], m[3], m[4], tables))

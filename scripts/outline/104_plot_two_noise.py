@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-Y0 = 1.5168
+Y0 = 1.5378   # 修正口径(勘误_y0_10m_归一化.md)
 SEEDS = [("78269", 1.0909), ("78270", 1.0991), ("78271", 1.0990), ("78272", 1.0940)]
 
 
@@ -52,7 +52,7 @@ def main():
     fig.suptitle("two sources of spread: training randomness vs test-week choice", fontsize=10.5)
     fig.text(0.5, -0.03,
              "same model family (27->1, V*, 167 ch); gain = 1 - RMSE / y0(1.5168); "
-             "seed spread is ~29x smaller than week spread (0.54 vs 15.49 pp)", ha="center", fontsize=7.2, color="#444")
+             "seed spread is ~29x smaller than week spread (0.59 vs 15.70 pp)", ha="center", fontsize=7.2, color="#444")
     fig.tight_layout()
     fig.savefig(args.out, bbox_inches="tight")
     print("图已保存:", args.out)
