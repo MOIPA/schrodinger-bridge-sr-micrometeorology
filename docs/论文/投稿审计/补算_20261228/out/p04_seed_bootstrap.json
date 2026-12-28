@@ -1,0 +1,43 @@
+{
+ "tags": [
+  "p3_arch_reg",
+  "p3_arch_reg_s2"
+ ],
+ "y0_mode": "fixed_pooled",
+ "y0_rmse": 1.154444429657262,
+ "y0_source": "results/phase4/y0_quirk_probe.json (p3_arch_reg.y0_pooled_fixed; 勘误后重算) 服务器侧修正副本 results/phase3_arch_y0fix/p3_arch_reg_perhour.npz",
+ "y0_erratum": "docs/勘误_y0_10m_归一化.md(2026-12-23):y0 10 m 通道旧口径 quirk=1.1161,修正=1.1544",
+ "n_seeds": 2,
+ "n_hours": 144,
+ "days": [
+  "2020-07-16",
+  "2020-07-17",
+  "2020-07-18",
+  "2020-07-19",
+  "2020-07-30",
+  "2020-07-31"
+ ],
+ "n_boot": null,
+ "seed": 0,
+ "per_seed_rmse": {
+  "p3_arch_reg": 0.8276750662802086,
+  "p3_arch_reg_s2": 0.8215067487292464
+ },
+ "per_seed_gain_vs_y0": {
+  "p3_arch_reg": 0.2830533501504846,
+  "p3_arch_reg_s2": 0.2883964549310182
+ },
+ "seed_mean_rmse": 0.8245909075047275,
+ "seed_sd_rmse": 0.004361659168797329,
+ "seed_note": "n_seed=2(<5)的临时读数:sd 估计极不稳定,只作方法验证与量级参考",
+ "ci_method": null,
+ "ci_blocked_reason": "fixed_pooled 模式没有逐小时修正 y0(服务器不可达,quirk acc_y0 无法换算成 fixed:AGL 10 m 层是 u10 通道与第一模式层的插值混合,误差场非纯缩放,见 docs/勘误_y0_10m_归一化.md §1)。逐 seed 增益为精确点估计;CI 待服务器恢复后 --y0_mode npz。",
+ "rmse_mean_ci": null,
+ "gain_mean_ci": null,
+ "gain_mean_point": 0.28572490254075134,
+ "per_seed_rmse_ci": null,
+ "sources": [
+  "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/results/phase3_arch/p3_arch_reg_perhour.npz",
+  "/Users/rui/Documents/schrodinger-bridge-sr-micrometeorology/results/phase3_arch/p3_arch_reg_s2_perhour.npz"
+ ]
+}
