@@ -99,12 +99,13 @@ def analyze_tag(tag, mode, edm_tag, n_ens, device, split, out_dir, seed,
             for k in range(samples.shape[1]):
                 stamp = _stamp.search(os.path.basename(
                     ds.ps[cursor + k])).group(1)
-                # 真值风速(AGL 物理空间)
+                # 真值风速(AGL 物理空间);destagger_canvas/agl_fields 是
+                # 84 命名空间从 agl_eval_common 导入的名字(与 evaluate 同链)
                 u, v, w, u10, v10 = EV90.split_denorm(y[k], levels, sigma)
-                m = EV90.destagger_canvas(u.numpy(), v.numpy(), w.numpy(),
+                m = ev84.destagger_canvas(u.numpy(), v.numpy(), w.numpy(),
                                           u10.numpy(), v10.numpy(),
                                           mass_shape=mass_shape)
-                tu, tv = EV90.agl_fields(m[0], m[1], m[2], m[3], m[4],
+                tu, tv = ev84.agl_fields(m[0], m[1], m[2], m[3], m[4],
                                          tables)[:2]
                 sp_true = np.sqrt(tu ** 2 + tv ** 2)          # (11,99,120)
                 su = np.empty((n_s,) + sp_true.shape, dtype=np.float64)
@@ -112,19 +113,18 @@ def analyze_tag(tag, mode, edm_tag, n_ens, device, split, out_dir, seed,
                 for i in range(n_s):
                     t = torch.from_numpy(samples[i, k])
                     u, v, w, u10, v10 = EV90.split_denorm(t, levels, sigma)
-                    m = EV90.destagger_canvas(u.numpy(), v.numpy(), w.numpy(),
+                    m = ev84.destagger_canvas(u.numpy(), v.numpy(), w.numpy(),
                                               u10.numpy(), v10.numpy(),
                                               mass_shape=mass_shape)
-                    au, av = EV90.agl_fields(m[0], m[1], m[2], m[3], m[4],
+                    au, av = ev84.agl_fields(m[0], m[1], m[2], m[3], m[4],
                                              tables)[:2]
                     su[i], sv[i] = au, av
                 sp_s = np.sqrt(su ** 2 + sv ** 2)            # (N,11,99,120)
-                # 秩 + PIT
+                # 秩 + PIT(秩用 84 的 rank_histogram 口径,可与旧
+                # {tag}_ensemble.json 的 rank_hist_main_pooled 逐箱交叉校验)
                 rk = ev84.rank_of_truth(sp_s, sp_true)        # (11,99,120)
-                for l in range(n_lev):
-                    rank_hist[l] += np.bincount(
-                        rk[l].astype(np.int64).ravel(),
-                        minlength=N_ENS + 1)
+                rh = ev84.rank_histogram(rk, n_ens, n_lev)    # (11,17)
+                rank_hist += rh.astype(np.int64)
                 pit = (rk + 0.5) / (N_ENS + 1.0)
                 for l in range(n_lev):
                     pit_hist[l] += np.histogram(
