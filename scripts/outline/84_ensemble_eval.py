@@ -314,7 +314,7 @@ def _p10_profile_metric(pred, true):
 
 def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suffix,
              n_ensemble, split, weights, max_frames=0, meta=None, verbose=True,
-             dump_dir=None, budget_dir=None):
+             dump_dir=None, budget_dir=None, diag_dir=None):
     """跑一个 tag:集合预测 -> 均值 -> 与 90 同链的逐时累加 + 分布类指标 -> 写产物。
 
     predictor(batch_idx, y0_pad, x_pad) -> (N, B, C, Hp, Wp) padding 空间样本。
@@ -501,6 +501,14 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
                 dump_frame(dump_dir, stamp, samples[:, k], sigma, levels, mass_shape)
 
             masks = build_masks(fields['truth'][0], fields['truth'][1], coszen, pblh, urban)
+            if diag_dir:
+                os.makedirs(diag_dir, exist_ok=True)
+                np.savez_compressed(
+                    os.path.join(diag_dir, "{}_{}.npz".format(tag, stamp)),
+                    truth_u=fields['truth'][0], truth_v=fields['truth'][1],
+                    y0_u=fields['y0'][0], y0_v=fields['y0'][1],
+                    mean_u=mean[0], mean_v=mean[1],
+                    masks=np.stack([masks[s] for s in STRATA]))
             acc_h = new_acc(n_lev_agl)
             accum_hour(acc_h, mean[0], mean[1], mean[2],
                        fields['truth'][0], fields['truth'][1], fields['truth'][2], masks)
@@ -787,6 +795,8 @@ def main():
                     help="把该 tag 的预测场(u/v/w 物理量、原生交错网格)逐时存到此目录,供级联实验用")
     ap.add_argument("--phase10_budget_dir", default=None,
                     help="阶段10 B2 可选导出:逐时逐层误差分解与廓线 CSV;默认关闭")
+    ap.add_argument("--phase10_validate_dir", default=None,
+                    help="阶段10 D0 可选导出:核对用 AGL U/V 场及掩码;默认关闭")
     args = ap.parse_args()
 
     tags = [t.strip() for t in args.tags.split(',') if t.strip()]
@@ -846,6 +856,7 @@ def main():
                  args.weights, max_frames=args.max_frames,
                  dump_dir=args.dump_fields,
                  budget_dir=args.phase10_budget_dir,
+                 diag_dir=args.phase10_validate_dir,
                  meta={'config_path': cfg_path, 'checkpoint': ck_path,
                        'edm_tag': edm_tags[ti] if edm_tags else None})
 

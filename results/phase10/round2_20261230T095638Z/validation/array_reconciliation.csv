@@ -1,0 +1,9 @@
+km,tag,key,shape,n_cells,max_abs_diff,max_rel_diff,exact_equal,pass_tolerance
+9,p3_arch_reg,acc_agl,"(144, 11, 11, 6)",104544,0.0,0.0,True,True
+9,p3_arch_reg,acc_y0,"(144, 11, 11, 6)",104544,0.0,0.0,True,True
+9,p3_arch_reg,acc_sh,"(144, 8, 11, 6)",76032,0.0,0.0,True,True
+9,p3_arch_reg,acc_sh_vs_acc_sh_y0_counts,"(144, 8, 11, 6)",12672,0.0,0.0,True,True
+27,p4_27to1_reg,acc_agl,"(144, 11, 11, 6)",104544,0.0,0.0,True,True
+27,p4_27to1_reg,acc_y0,"(144, 11, 11, 6)",104544,0.0,0.0,True,True
+27,p4_27to1_reg,acc_sh,"(144, 8, 11, 6)",76032,0.0,0.0,True,True
+27,p4_27to1_reg,acc_sh_vs_acc_sh_y0_counts,"(144, 8, 11, 6)",12672,0.0,0.0,True,True

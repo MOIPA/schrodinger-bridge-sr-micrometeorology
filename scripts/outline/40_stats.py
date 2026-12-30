@@ -204,6 +204,7 @@ def main():
         _, sig_v10 = fine10['v10'].result()
         sig_uv10 = np.sqrt((fine10['u10'].q / fine10['u10'].n
                             + fine10['v10'].q / fine10['v10'].n) / 2.0)
+        sig_uv10 = float(np.asarray(sig_uv10).reshape(-1)[0])  # numpy 2.x scalar
 
         cu_sig = co_acc['u']
         cv_sig = co_acc['v']

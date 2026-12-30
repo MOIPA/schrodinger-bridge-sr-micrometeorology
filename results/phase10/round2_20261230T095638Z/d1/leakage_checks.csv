@@ -1,0 +1,5 @@
+fold,n_hours,n_used,n_excluded,capacity,all_used_hours_accounted,min_gap_gt_24h
+1,744,696,48,1.0,True,True
+2,744,672,72,1.0,True,True
+3,744,672,72,1.0,True,True
+4,744,696,48,1.0,True,True

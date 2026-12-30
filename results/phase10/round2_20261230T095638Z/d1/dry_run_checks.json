@@ -1,0 +1,505 @@
+{
+  "all_fold_role_sums_744": true,
+  "d01_d02_role_counts_identical": true,
+  "role_counts_per_source": {
+    "fold1_excluded": 48,
+    "fold1_test": 168,
+    "fold1_train": 480,
+    "fold1_valid": 48,
+    "fold2_excluded": 72,
+    "fold2_test": 168,
+    "fold2_train": 432,
+    "fold2_valid": 72,
+    "fold3_excluded": 72,
+    "fold3_test": 168,
+    "fold3_train": 432,
+    "fold3_valid": 72,
+    "fold4_excluded": 48,
+    "fold4_test": 168,
+    "fold4_train": 456,
+    "fold4_valid": 72
+  },
+  "test_hours_each_fold": {
+    "1": 168,
+    "2": 168,
+    "3": 168,
+    "4": 168
+  },
+  "test_sets_disjoint": true,
+  "test_union_hours": 672,
+  "test_range": [
+    "2020-07-04 00:00:00",
+    "2020-07-31 23:00:00"
+  ],
+  "min_time_gaps_hours": {
+    "train-valid": 25.0,
+    "train-test": 25.0,
+    "valid-test": 25.0
+  },
+  "all_gaps_gt_24h": true,
+  "min_gaps_recomputed": [
+    {
+      "fold": 1,
+      "train-valid": 217,
+      "train-test": 25,
+      "valid-test": 25
+    },
+    {
+      "fold": 2,
+      "train-valid": 25,
+      "train-test": 25,
+      "valid-test": 169
+    },
+    {
+      "fold": 3,
+      "train-valid": 25,
+      "train-test": 25,
+      "valid-test": 337
+    },
+    {
+      "fold": 4,
+      "train-valid": 25,
+      "train-test": 25,
+      "valid-test": 505
+    }
+  ],
+  "thresholds_rows": 8,
+  "threshold_columns": [
+    "fold",
+    "source",
+    "n",
+    "n_valid_R",
+    "n_weak",
+    "n_missing_block",
+    "n_train_valid",
+    "threshold_deg",
+    "train_V100_median",
+    "group_usual",
+    "group_high",
+    "group_NA"
+  ],
+  "fold_threshold_summary": [
+    {
+      "fold": 1,
+      "source": "d02_myj",
+      "n_valid_R": 699,
+      "n_train_valid": 450,
+      "threshold_deg": 12.073323783352931,
+      "train_V100_median": 6.869056317149855
+    },
+    {
+      "fold": 1,
+      "source": "d01_myj",
+      "n_valid_R": 694,
+      "n_train_valid": 445,
+      "threshold_deg": 11.861080764901494,
+      "train_V100_median": 6.711335917369805
+    },
+    {
+      "fold": 2,
+      "source": "d02_myj",
+      "n_valid_R": 693,
+      "n_train_valid": 399,
+      "threshold_deg": 11.25584891850314,
+      "train_V100_median": 7.454963439408317
+    },
+    {
+      "fold": 2,
+      "source": "d01_myj",
+      "n_valid_R": 688,
+      "n_train_valid": 394,
+      "threshold_deg": 10.996314724156097,
+      "train_V100_median": 7.305092659894604
+    },
+    {
+      "fold": 3,
+      "source": "d02_myj",
+      "n_valid_R": 693,
+      "n_train_valid": 417,
+      "threshold_deg": 10.34598537509746,
+      "train_V100_median": 8.172668520669095
+    },
+    {
+      "fold": 3,
+      "source": "d01_myj",
+      "n_valid_R": 688,
+      "n_train_valid": 417,
+      "threshold_deg": 10.1715118210822,
+      "train_V100_median": 8.011855089612162
+    },
+    {
+      "fold": 4,
+      "source": "d02_myj",
+      "n_valid_R": 702,
+      "n_train_valid": 442,
+      "threshold_deg": 8.442937139585492,
+      "train_V100_median": 8.505541017366497
+    },
+    {
+      "fold": 4,
+      "source": "d01_myj",
+      "n_valid_R": 697,
+      "n_train_valid": 437,
+      "threshold_deg": 8.299741488169357,
+      "train_V100_median": 8.333501424344242
+    }
+  ],
+  "normalization": {
+    "1": {
+      "fine_n": 480,
+      "coarse_n": 480
+    },
+    "2": {
+      "fine_n": 432,
+      "coarse_n": 432
+    },
+    "3": {
+      "fine_n": 432,
+      "coarse_n": 432
+    },
+    "4": {
+      "fine_n": 456,
+      "coarse_n": 456
+    }
+  },
+  "normalization_changed_vs_old_528h_max_rel_sigma": {
+    "fine": [
+      0.14783735392916558,
+      0.05085837766789363,
+      0.13168375854319855,
+      0.12822293857471995
+    ],
+    "coarse": [
+      0.04835285654141825,
+      0.028649269430957563,
+      0.020256097411778123,
+      0.03640686796613086
+    ]
+  },
+  "old_normalize_n": 528,
+  "match_rows": 398,
+  "matched_rows": 237,
+  "matches_by_source": {
+    "d01_myj": {
+      "size": 214,
+      "sum": 123
+    },
+    "d02_myj": {
+      "size": 184,
+      "sum": 114
+    }
+  },
+  "scope_rows": {
+    "day": 199,
+    "fold": 199
+  },
+  "configs": [
+    {
+      "fold": 1,
+      "file": "configs/深圳/phase10_round2/fold1/config_wind_canvas_p4_27to1_reg_p10r2_fold1.yml",
+      "sha256": "3721f7855b4aa80da659f64df2f02295ad11fc6de3f7b34caf2a52f840825dfb",
+      "statics_dir": "/data/users/tangziqing/sbr/phase10_round2/folds/fold1/static",
+      "unique_stem": "config_wind_canvas_p4_27to1_reg_p10r2_fold1"
+    },
+    {
+      "fold": 2,
+      "file": "configs/深圳/phase10_round2/fold2/config_wind_canvas_p4_27to1_reg_p10r2_fold2.yml",
+      "sha256": "be7b3d7fbaeeb78c312574081878fcb95065ce075c48c9a87790ac58bfa38937",
+      "statics_dir": "/data/users/tangziqing/sbr/phase10_round2/folds/fold2/static",
+      "unique_stem": "config_wind_canvas_p4_27to1_reg_p10r2_fold2"
+    },
+    {
+      "fold": 3,
+      "file": "configs/深圳/phase10_round2/fold3/config_wind_canvas_p4_27to1_reg_p10r2_fold3.yml",
+      "sha256": "6c68db1ceadce2b1ef51a843c8d7f0138a8351f99f447eab0074274f155881d7",
+      "statics_dir": "/data/users/tangziqing/sbr/phase10_round2/folds/fold3/static",
+      "unique_stem": "config_wind_canvas_p4_27to1_reg_p10r2_fold3"
+    },
+    {
+      "fold": 4,
+      "file": "configs/深圳/phase10_round2/fold4/config_wind_canvas_p4_27to1_reg_p10r2_fold4.yml",
+      "sha256": "8f3155e6c05be7ef97ecb01056d43af4c43a752bd078d3763232919a654e9804",
+      "statics_dir": "/data/users/tangziqing/sbr/phase10_round2/folds/fold4/static",
+      "unique_stem": "config_wind_canvas_p4_27to1_reg_p10r2_fold4"
+    }
+  ],
+  "input_hashes": {
+    "p3_arch_reg_checkpoint_sha256": "b3aaa701eee151db25a9c37960497374d783be8046660789e0344d7fd9b234d0",
+    "p4_27to1_reg_checkpoint_sha256": "6279dc67299ae866214a97a1a96896e549f4ec927e20b532e7c78e8b989d2419",
+    "statics_npz_sha256": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+    "base_config_sha256": "d20362e30b34e66702117daf3a8a79b0c76d5b710a2b1fab30d8424a47868134"
+  },
+  "fold_file_hashes_file": "fold_file_hashes.csv",
+  "array_shapes": {
+    "f_myj_20200701T000000.npz": {
+      "f_u": [
+        40,
+        99,
+        121
+      ],
+      "f_v": [
+        40,
+        100,
+        120
+      ],
+      "f_w": [
+        41,
+        99,
+        120
+      ],
+      "f_u10": [
+        99,
+        120
+      ],
+      "f_v10": [
+        99,
+        120
+      ]
+    },
+    "c_myj_20200701T000000.npz": {
+      "c_u": [
+        40,
+        150,
+        181
+      ],
+      "c_v": [
+        40,
+        151,
+        180
+      ],
+      "c_w": [
+        41,
+        150,
+        180
+      ],
+      "c_theta": [
+        40,
+        150,
+        180
+      ],
+      "c_ph": [
+        41,
+        150,
+        180
+      ],
+      "c_coszen": [
+        150,
+        180
+      ],
+      "c_rmol": [
+        150,
+        180
+      ],
+      "c_ust": [
+        150,
+        180
+      ],
+      "c_pblh": [
+        150,
+        180
+      ],
+      "c_hfx": [
+        150,
+        180
+      ],
+      "c_t2": [
+        150,
+        180
+      ],
+      "c_psfc": [
+        150,
+        180
+      ],
+      "c_coszen_wrf": [
+        150,
+        180
+      ]
+    },
+    "statics.npz": {
+      "regrid_idx_mass": [
+        11880,
+        4
+      ],
+      "regrid_w_mass": [
+        11880,
+        4
+      ],
+      "regrid_valid_mass": [
+        11880
+      ],
+      "regrid_shape_mass": [
+        2
+      ],
+      "regrid_idx_u": [
+        11979,
+        4
+      ],
+      "regrid_w_u": [
+        11979,
+        4
+      ],
+      "regrid_valid_u": [
+        11979
+      ],
+      "regrid_shape_u": [
+        2
+      ],
+      "regrid_idx_v": [
+        12000,
+        4
+      ],
+      "regrid_w_v": [
+        12000,
+        4
+      ],
+      "regrid_valid_v": [
+        12000
+      ],
+      "regrid_shape_v": [
+        2
+      ],
+      "agl_targets": [
+        11
+      ],
+      "agl_idx_mass": [
+        11,
+        99,
+        120
+      ],
+      "agl_w_mass": [
+        11,
+        99,
+        120
+      ],
+      "agl_idx_iface": [
+        11,
+        99,
+        120
+      ],
+      "agl_w_iface": [
+        11,
+        99,
+        120
+      ],
+      "hgt_fine": [
+        99,
+        120
+      ],
+      "zagl_mass_fine": [
+        40,
+        99,
+        120
+      ],
+      "zagl_iface_fine": [
+        41,
+        99,
+        120
+      ],
+      "xlat_fine": [
+        99,
+        120
+      ],
+      "xlong_fine": [
+        99,
+        120
+      ],
+      "hgt_coarse": [
+        150,
+        180
+      ],
+      "zagl_mass_coarse": [
+        40,
+        150,
+        180
+      ],
+      "zagl_iface_coarse": [
+        41,
+        150,
+        180
+      ],
+      "xlat_coarse": [
+        150,
+        180
+      ],
+      "xlong_coarse": [
+        150,
+        180
+      ],
+      "znu_fine": [
+        61
+      ],
+      "znw_fine": [
+        62
+      ],
+      "znu_coarse": [
+        61
+      ],
+      "znw_coarse": [
+        62
+      ],
+      "frac_fine": [
+        21,
+        99,
+        120
+      ],
+      "frac_coarse": [
+        21,
+        150,
+        180
+      ],
+      "urban_fine": [
+        99,
+        120
+      ],
+      "water_fine": [
+        99,
+        120
+      ],
+      "vegfra_fine": [
+        99,
+        120
+      ],
+      "shdmin_fine": [
+        99,
+        120
+      ],
+      "shdmax_fine": [
+        99,
+        120
+      ],
+      "logz0_fine": [
+        99,
+        120
+      ],
+      "urban_coarse": [
+        150,
+        180
+      ],
+      "water_coarse": [
+        150,
+        180
+      ],
+      "vegfra_coarse": [
+        150,
+        180
+      ],
+      "shdmin_coarse": [
+        150,
+        180
+      ],
+      "shdmax_coarse": [
+        150,
+        180
+      ],
+      "logz0_coarse": [
+        150,
+        180
+      ]
+    }
+  },
+  "conclusion": {
+    "pass": true,
+    "d1_long_training_started": false,
+    "independent_months_found": 0
+  }
+}

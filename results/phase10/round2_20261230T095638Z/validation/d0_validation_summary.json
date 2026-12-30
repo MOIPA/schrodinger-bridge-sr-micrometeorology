@@ -1,0 +1,29 @@
+{
+  "array_reconciliation": {
+    "rows": 8,
+    "all_pass": true,
+    "max_abs_diff": 0.0,
+    "exact_equal": true
+  },
+  "single_frame": {
+    "rows": 88,
+    "all_pass": true,
+    "max_abs_sse_diff": 7.105427357601002e-15,
+    "max_rel_sse_diff": 3.3118179062663675e-16
+  },
+  "interior5": {
+    "rows": 6,
+    "all_sign_matched": true,
+    "delta_signs": {
+      "9/A": -0.06953706221688571,
+      "9/B": 0.05608265586268038,
+      "9/AB": 0.22381629726897856,
+      "27/A": -0.9996923861050211,
+      "27/B": -0.02852238368816723,
+      "27/AB": 0.11766516129631999
+    }
+  },
+  "shear": {
+    "rows": 12
+  }
+}
