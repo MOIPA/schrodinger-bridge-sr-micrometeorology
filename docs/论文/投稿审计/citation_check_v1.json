@@ -1,0 +1,228 @@
+{
+  "file": "docs/\u8bba\u6587/\u6295\u7a3f\u5ba1\u8ba1/references_v1.bib",
+  "checked_at": "2026-12-24T12:28:02Z",
+  "mode": "online",
+  "verdict": "PARTIAL-PASS",
+  "verdict_line": "PARTIAL-PASS: 17/17 verified, 0 errors, 0 warnings (0 checks skipped)",
+  "skipped_checks": [
+    "title fallback, citation counts & co-citation (Semantic Scholar)"
+  ],
+  "entries": [
+    {
+      "key": "ronneberger2015unet",
+      "type": "incollection",
+      "line": 1,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+        "doi": "10.1007/978-3-319-24574-4_28"
+      },
+      "flags": []
+    },
+    {
+      "key": "liang2021swinir",
+      "type": "inproceedings",
+      "line": 13,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1109/iccvw54120.2021.00210",
+        "doi": "10.1109/iccvw54120.2021.00210"
+      },
+      "flags": []
+    },
+    {
+      "key": "chen2001noah",
+      "type": "article",
+      "line": 22,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1175/1520-0493(2001)129<0569:caalsh>2.0.co;2",
+        "doi": "10.1175/1520-0493(2001)129<0569:caalsh>2.0.co;2"
+      },
+      "flags": []
+    },
+    {
+      "key": "janjic1994",
+      "type": "article",
+      "line": 33,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1175/1520-0493(1994)122<0927:tsmecm>2.0.co;2",
+        "doi": "10.1175/1520-0493(1994)122<0927:tsmecm>2.0.co;2"
+      },
+      "flags": []
+    },
+    {
+      "key": "hong2006myj",
+      "type": "article",
+      "line": 44,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1175/mwr3199.1",
+        "doi": "10.1175/mwr3199.1"
+      },
+      "flags": []
+    },
+    {
+      "key": "maraun2010",
+      "type": "article",
+      "line": 55,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1029/2009rg000314",
+        "doi": "10.1029/2009rg000314"
+      },
+      "flags": []
+    },
+    {
+      "key": "mardani2025",
+      "type": "article",
+      "line": 65,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1038/s43247-025-02042-5",
+        "doi": "10.1038/s43247-025-02042-5"
+      },
+      "flags": []
+    },
+    {
+      "key": "ericson2025",
+      "type": "article",
+      "line": 75,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1002/qj.5063",
+        "doi": "10.1002/qj.5063"
+      },
+      "flags": []
+    },
+    {
+      "key": "benton2025",
+      "type": "article",
+      "line": 85,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.3390/en18143769",
+        "doi": "10.3390/en18143769"
+      },
+      "flags": []
+    },
+    {
+      "key": "dettling2025",
+      "type": "article",
+      "line": 96,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "Crossref",
+        "url": "https://doi.org/10.1175/aies-d-24-0004.1",
+        "doi": "10.1175/aies-d-24-0004.1"
+      },
+      "flags": []
+    },
+    {
+      "key": "skamarock2008wrf",
+      "type": "techreport",
+      "line": 106,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "DataCite",
+        "url": "https://doi.org/10.5065/D68S4MVH",
+        "doi": "10.5065/D68S4MVH"
+      },
+      "flags": []
+    },
+    {
+      "key": "ho2020ddpm",
+      "type": "misc",
+      "line": 114,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2006.11239",
+        "doi": null
+      },
+      "flags": []
+    },
+    {
+      "key": "karras2022edm",
+      "type": "misc",
+      "line": 123,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2206.00364",
+        "doi": null
+      },
+      "flags": []
+    },
+    {
+      "key": "sun2026",
+      "type": "misc",
+      "line": 132,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2512.05377",
+        "doi": null
+      },
+      "flags": []
+    },
+    {
+      "key": "kurihana2023",
+      "type": "misc",
+      "line": 140,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2312.13212",
+        "doi": null
+      },
+      "flags": []
+    },
+    {
+      "key": "wu2025",
+      "type": "misc",
+      "line": 149,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2511.02604",
+        "doi": null
+      },
+      "flags": []
+    },
+    {
+      "key": "zhou2026u3dwind",
+      "type": "misc",
+      "line": 157,
+      "status": "VERIFIED",
+      "resolved": {
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2607.04495",
+        "doi": null
+      },
+      "flags": []
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "verified": 17,
+    "errors": 0,
+    "warnings_only": 0,
+    "warnings_by_flag": {},
+    "unresolved": 0,
+    "retracted": 0,
+    "canonical_instance": 0,
+    "low_relevance": 0,
+    "checks_skipped": 0
+  }
+}

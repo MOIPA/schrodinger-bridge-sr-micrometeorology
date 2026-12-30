@@ -1,0 +1,12 @@
+{
+  "issues": [],
+  "status": "pass",
+  "summary": {
+    "errors": 0,
+    "methods": 0,
+    "numeric_facts": 32,
+    "results": 0,
+    "warnings": 0
+  },
+  "tool": "check_consistency"
+}

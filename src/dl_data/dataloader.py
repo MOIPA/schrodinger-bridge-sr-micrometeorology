@@ -3,6 +3,7 @@ import typing
 from logging import getLogger
 
 import numpy as np
+import torch
 from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
@@ -28,6 +29,31 @@ logger = getLogger()
 # ("Pin memory thread exited unexpectedly"),置 DL_PIN_MEMORY=0 关闭;
 # 默认开启,已有实验行为不变。
 _PIN_MEMORY = __import__("os").environ.get("DL_PIN_MEMORY", "1") == "1"
+# 阶段8:每个 epoch 重建 worker 会触发 shm 句柄竞态(epoch 边界处 
+# "could not unlink / unable to open shared memory object");
+# 置 DL_PERSISTENT_WORKERS=1 让 worker 跨 epoch 常驻,默认关闭不改既有行为。
+_PERSISTENT_WORKERS = __import__("os").environ.get("DL_PERSISTENT_WORKERS", "0") == "1"
+# 阶段8 排查:/dev/shm 句柄在多 worker 下偶发丢失(详见 stage8 报告 §9)。
+# 置 DL_NUMPY_COLLATE=1 时,collate 后把 Tensor 转成 numpy,worker→main 走普通
+# pickle 管道,不再依赖 torch 的 shared-memory 文件;optimize_reg 收到 numpy
+# batch 时再 from_numpy 还原。数值、顺序、shape 与默认 collate 完全一致。
+_NUMPY_COLLATE = __import__("os").environ.get("DL_NUMPY_COLLATE", "0") == "1"
+
+
+def _to_numpy_collate(batch):
+    # 注意:不能用 default_collate 再转 numpy —— worker 里 torch.stack 的返回值
+    # 是 share_memory 的 storage(实测 is_shared()==True),仍会生成 /dev/shm
+    # 的 /torch_* 文件并触发同一种 unlink 崩溃。这里直接在 numpy 上 stack。
+    out = {}
+    for key in batch[0].keys():
+        vals = [b[key] for b in batch]
+        if all(isinstance(v, torch.Tensor) for v in vals):
+            out[key] = np.stack([v.numpy() for v in vals], axis=0)
+        else:
+            from torch.utils.data._utils.collate import default_collate
+
+            out[key] = default_collate(vals)
+    return out
 
 
 def make_dataloaders_and_samplers(
@@ -208,8 +234,10 @@ def _make_dataloaders_and_samplers(
                 shuffle=(True if kind == "train" else False),
                 pin_memory=_PIN_MEMORY,
                 num_workers=loader_config.num_workers,
+                persistent_workers=(_PERSISTENT_WORKERS and loader_config.num_workers > 0),
                 worker_init_fn=seed_worker,
                 generator=get_torch_generator(),
+                collate_fn=_to_numpy_collate if _NUMPY_COLLATE else None,
             )
             logger.info(
                 f"{kind}: dataset size = {len(dict_dataloaders[kind].dataset)}, batch num = {len(dict_dataloaders[kind])}\n"
@@ -231,9 +259,11 @@ def _make_dataloaders_and_samplers(
                 batch_size=loader_config.batch_size // world_size,
                 pin_memory=_PIN_MEMORY,
                 num_workers=loader_config.num_workers,
+                persistent_workers=(_PERSISTENT_WORKERS and loader_config.num_workers > 0),
                 worker_init_fn=seed_worker,
                 generator=get_torch_generator(),
                 drop_last=(True if kind == "train" else False),
+                collate_fn=_to_numpy_collate if _NUMPY_COLLATE else None,
             )
 
             if rank == 0:

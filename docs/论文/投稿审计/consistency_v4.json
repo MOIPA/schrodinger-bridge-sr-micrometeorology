@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-28",
+  "status": "post-round2-v2.2",
+  "chinese_abstract_tokens": 111,
+  "chinese_unique": 77,
+  "missing_from_body": [],
+  "english_unique_simple_tokens": 76,
+  "english_equals_chinese_after_punctuation_normalization": true,
+  "cjk_body": 12223,
+  "cjk_abstract": 637,
+  "cjk_body_plus_abstract": 12860,
+  "cjk_all": 17422,
+  "bib_entries": 18,
+  "citation_verdict": "PARTIAL-PASS: 18/18 verified, 0 errors, 0 warnings (0 checks skipped)",
+  "note": "v1.5 audited after second-round review (v2.2); counts use the same reproducible CJK rule as v1.4; v1.4 counts (105/72; 12032/617/12649/17044) are historical."
+}

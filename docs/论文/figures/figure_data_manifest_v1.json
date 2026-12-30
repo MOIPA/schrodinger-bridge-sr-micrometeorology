@@ -1,0 +1,170 @@
+{
+ "generated_by": "scripts/outline/112_regen_y0fix_figures.py",
+ "y0_caliber": "corrected y0 (10 m proxy back-normalised with sigma_u0/sigma_v0)",
+ "figures": {
+  "阶段4_技能跨度曲线.png": {
+   "chapter": "第05章 图 5-1",
+   "source": "results/phase4/skill_span_curve.json (y0fix recompute, 2026-12-23)",
+   "values": {
+    "spans_km": [
+     3.0,
+     9.0,
+     27.0,
+     54.0
+    ],
+    "rmse": [
+     0.47482958613455317,
+     0.8276750662802086,
+     1.0909035838835517,
+     1.200779082000293
+    ],
+    "y0_rmse": [
+     0.7115309221271858,
+     1.154444429657262,
+     1.537844793442483,
+     1.714682960391409
+    ],
+    "gain_pct": [
+     33.266486196410504,
+     28.30533501504846,
+     29.06282945227836,
+     29.97078120341312
+    ],
+    "gain_ci": [
+     [
+      24.03821179025107,
+      47.18045626623194
+     ],
+     [
+      19.411871284037403,
+      40.38851958905253
+     ],
+     [
+      17.5962046575329,
+      42.02540921261788
+     ],
+     [
+      19.41044876264557,
+      42.22140968602582
+     ]
+    ]
+   }
+  },
+  "阶段4_技能保持率_分层.png": {
+   "chapter": "第05章 图 5-2",
+   "source": "results/phase4/skill_span_strata.json (y0fix recompute, 2026-12-23)",
+   "values": {
+    "all": {
+     "sq3to1_reg": 33.266486196410504,
+     "p3_arch_reg": 28.30533501504846,
+     "p4_27to1_reg": 29.06282945227836,
+     "p4_54to1_reg": 29.97078120341312
+    },
+    "weak": {
+     "sq3to1_reg": 38.5122969966036,
+     "p3_arch_reg": 40.43074929714995,
+     "p4_27to1_reg": 33.56656848135413,
+     "p4_54to1_reg": 33.1341545732588
+    },
+    "mid": {
+     "sq3to1_reg": 37.262287083782795,
+     "p3_arch_reg": 28.786443525640237,
+     "p4_27to1_reg": 23.547107952432246,
+     "p4_54to1_reg": 22.63045078096483
+    },
+    "strong": {
+     "sq3to1_reg": 30.374338021097845,
+     "p3_arch_reg": 26.811288837869853,
+     "p4_27to1_reg": 30.593751880750897,
+     "p4_54to1_reg": 31.92209544363309
+    },
+    "pbl_low": {
+     "sq3to1_reg": 34.78099042085552,
+     "p3_arch_reg": 29.56332941011477,
+     "p4_27to1_reg": 30.256445791253594,
+     "p4_54to1_reg": 31.099665730969818
+    },
+    "pbl_ent": {
+     "sq3to1_reg": 21.857993407700583,
+     "p3_arch_reg": 21.381764162223604,
+     "p4_27to1_reg": 22.73042565503457,
+     "p4_54to1_reg": 22.98048658187062
+    },
+    "pbl_high": {
+     "sq3to1_reg": 19.448359986431996,
+     "p3_arch_reg": 15.960759919209922,
+     "p4_27to1_reg": 13.437887094175283,
+     "p4_54to1_reg": 14.617528086678178
+    }
+   }
+  },
+  "阶段6_T61_跨参数化.png": {
+   "chapter": "第06章 图 6-1",
+   "source": "corrected per-seed gains from 阶段6b §0 table; raw acc_agl/acc_y0 perhour + y0_quirk_probe fixed y0 cross-check",
+   "values": {
+    "arms": [
+     {
+      "label": "myj → myj (in-distribution)",
+      "corrected_seed_gain_pct": [
+       29.06,
+       28.53
+      ],
+      "mean_pct": 28.795,
+      "seed_span_pp": 0.5299999999999976,
+      "raw_crosscheck_seed_gain_pct": [
+       29.06282945227836,
+       28.531592029493126
+      ]
+     },
+     {
+      "label": "ysu → ysu (in-distribution)",
+      "corrected_seed_gain_pct": [
+       29.69,
+       29.68,
+       30.13
+      ],
+      "mean_pct": 29.833333333333332,
+      "seed_span_pp": 0.4499999999999993,
+      "raw_crosscheck_seed_gain_pct": [
+       29.689407783981903,
+       29.673760183660715,
+       30.13340290540748
+      ]
+     },
+     {
+      "label": "myj → ysu (forward, zero-shot)",
+      "corrected_seed_gain_pct": [
+       27.59,
+       26.03
+      ],
+      "mean_pct": 26.810000000000002,
+      "seed_span_pp": 1.5599999999999987,
+      "raw_crosscheck_seed_gain_pct": [
+       27.588997558117224,
+       26.046263375710975
+      ]
+     },
+     {
+      "label": "ysu → myj (reverse, zero-shot)",
+      "corrected_seed_gain_pct": [
+       25.1,
+       24.3,
+       25.32
+      ],
+      "mean_pct": 24.906666666666666,
+      "seed_span_pp": 1.0199999999999996,
+      "raw_crosscheck_seed_gain_pct": [
+       25.09524711718518,
+       24.291176819228287,
+       25.30250565272668
+      ]
+     }
+    ],
+    "fixed_y0": {
+     "myj": 1.537844793442483,
+     "ysu": 1.583437562561475
+    }
+   }
+  }
+ }
+}

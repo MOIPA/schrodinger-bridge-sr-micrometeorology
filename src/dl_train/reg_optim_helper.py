@@ -38,12 +38,24 @@ def optimize_reg(
     use_amp: bool,
     ema: EMA,
     ema_net: nn.Module,
+    loss_channels: typing.Optional[typing.Sequence[int]] = None,
 ) -> float:
     """跑一个 epoch(或一次 valid/test),返回平均损失。
 
     参数结构对齐 `optimize_si`:原 `si` 参数由裸 `net`(UNet)取代,
     其余同名同义(epoch 用于 `random.seed`/`np.random.seed` 复刻)。
+
+    `loss_channels`:可选通道索引(如 phase8 的 [70, 71] = u10/v10)。None 时
+    逐通道 L1,与历史行为完全一致;给定列表时训练与验证损失都只在这些通道上算。
     """
+    def _reg_l1(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        if loss_channels is not None:
+            idx = torch.as_tensor(list(loss_channels), device=pred.device,
+                                  dtype=torch.long)
+            pred = pred.index_select(1, idx)
+            target = target.index_select(1, idx)
+        return F.l1_loss(pred, target)
+
     loss_meter = AverageMeter()
 
     d = next(net.parameters()).device
@@ -62,6 +74,12 @@ def optimize_reg(
     device_type = "cuda" if "cuda" in device else "cpu"
     nan_skipped = 0
     for batch in dataloader:
+        if isinstance(batch["x"], np.ndarray):
+            # DL_NUMPY_COLLATE=1 时 worker 返回的是 numpy,这里还原为 Tensor
+            batch = {
+                k: torch.from_numpy(v) if isinstance(v, np.ndarray) else v
+                for k, v in batch.items()
+            }
         y0 = batch["y0"].to(device, non_blocking=True)
         y1 = batch["y"].to(device, non_blocking=True)
         y_cond = batch["x"].to(device, non_blocking=True)
@@ -75,7 +93,7 @@ def optimize_reg(
             if use_amp:
                 with torch.cuda.amp.autocast(enabled=True):
                     pred = net(yt=y0, y_cond=y_cond, gamma=gamma_fixed)
-                    loss = F.l1_loss(pred, y1 - y0)
+                    loss = _reg_l1(pred, y1 - y0)
 
                 # 检查 loss 是否 NaN/Inf，是则跳过这个 batch
                 if not torch.isfinite(loss):
@@ -91,7 +109,7 @@ def optimize_reg(
             else:
                 # Standard CPU training forward and backward pass
                 pred = net(yt=y0, y_cond=y_cond, gamma=gamma_fixed)
-                loss = F.l1_loss(pred, y1 - y0)
+                loss = _reg_l1(pred, y1 - y0)
 
                 # 检查 loss 是否 NaN/Inf，是则跳过这个 batch
                 if not torch.isfinite(loss):
@@ -111,7 +129,7 @@ def optimize_reg(
                 device_type=device_type, dtype=torch.float16, enabled=use_amp
             ):
                 pred = net(yt=y0, y_cond=y_cond, gamma=gamma_fixed)
-                loss = F.l1_loss(pred, y1 - y0)
+                loss = _reg_l1(pred, y1 - y0)
 
         loss_meter.update(loss.item(), n=batch["x"].shape[0])
     if nan_skipped > 0:

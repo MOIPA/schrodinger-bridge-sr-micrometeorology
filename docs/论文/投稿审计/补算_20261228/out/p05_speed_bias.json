@@ -1,0 +1,114 @@
+{
+ "p3_arch_edm": {
+  "display": "EDM 两步",
+  "n_hours": 144,
+  "main_levels": 9,
+  "block_hours": 24,
+  "n_boot": 2000,
+  "seed": 0,
+  "bias_pooled_mps": 0.09774783068899552,
+  "ci95_block_boot": [
+   0.07720239132518864,
+   0.11415900775835927
+  ],
+  "bias_per_level_mps": [
+   0.08117437302018211,
+   0.051095585526708266,
+   0.08395653624593476,
+   0.10538998010048829,
+   0.2103611936383688,
+   0.16873785833094032,
+   -0.02760637071843545,
+   0.14332014614840907,
+   0.06330117390836351,
+   -0.11192431382101839,
+   0.042925363155817034
+  ],
+  "n_positive_levels_main": 8,
+  "convention": "average speed bias = |pred|-|true|; positive = ensemble wind speed too fast; pool over 144 h, main 9 AGL levels, cells."
+ },
+ "p3_arch_swin": {
+  "display": "SwinIR",
+  "n_hours": 144,
+  "main_levels": 9,
+  "block_hours": 24,
+  "n_boot": 2000,
+  "seed": 0,
+  "bias_pooled_mps": -0.11937441108675924,
+  "ci95_block_boot": [
+   -0.17418973478469618,
+   -0.06922045709754436
+  ],
+  "bias_per_level_mps": [
+   -0.1054590774929305,
+   -0.20699483533945595,
+   -0.2238598469977873,
+   -0.2359310920435616,
+   -0.19421644790583767,
+   -0.11700083909523518,
+   -0.07774627914577667,
+   0.003632982426977675,
+   0.0832057358127741,
+   0.11690243028363528,
+   0.021897975648336985
+  ],
+  "n_positive_levels_main": 2,
+  "convention": "average speed bias = |pred|-|true|; positive = ensemble wind speed too fast; pool over 144 h, main 9 AGL levels, cells."
+ },
+ "p2_l1r2_lr2e4_ens16": {
+  "display": "SI(p2 基座)",
+  "n_hours": 144,
+  "main_levels": 9,
+  "block_hours": 24,
+  "n_boot": 2000,
+  "seed": 0,
+  "bias_pooled_mps": -0.07459320532129447,
+  "ci95_block_boot": [
+   -0.09854605164457081,
+   -0.04612986955051368
+  ],
+  "bias_per_level_mps": [
+   -0.09533985618166026,
+   -0.11934604078386324,
+   -0.12935984238586398,
+   -0.136809158111127,
+   -0.12200749597877676,
+   -0.07087841969146472,
+   -0.03147533467054099,
+   0.03509298542265673,
+   -0.0012156855110099956,
+   0.00029181651506270535,
+   -0.04416265067561842
+  ],
+  "n_positive_levels_main": 1,
+  "convention": "average speed bias = |pred|-|true|; positive = ensemble wind speed too fast; pool over 144 h, main 9 AGL levels, cells."
+ },
+ "p3_arch_unet_small": {
+  "display": "UNet-small",
+  "n_hours": 144,
+  "main_levels": 9,
+  "block_hours": 24,
+  "n_boot": 2000,
+  "seed": 0,
+  "bias_pooled_mps": -0.03866411237470496,
+  "ci95_block_boot": [
+   -0.05182330961623369,
+   -0.02937558826290298
+  ],
+  "bias_per_level_mps": [
+   -0.03394629798308321,
+   -0.05794155773401171,
+   -0.05115568954936583,
+   -0.04736245023682463,
+   -0.042250740545945714,
+   -0.0374926208334829,
+   -0.03867094621112451,
+   -0.026814512246742347,
+   -0.01234219603176381,
+   -0.014095495574892659,
+   -0.042419046830292545
+  ],
+  "n_positive_levels_main": 0,
+  "convention": "average speed bias = |pred|-|true|; positive = ensemble wind speed too fast; pool over 144 h, main 9 AGL levels, cells."
+ }
+}

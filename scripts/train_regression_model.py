@@ -202,6 +202,10 @@ if __name__ == "__main__":
                     use_amp=config.train.use_amp,
                     ema=ema,
                     ema_net=ema_net,
+                    # phase8 10 m-only 对照:config.train.loss.channels = [70, 71]。
+                    # 缺省 None -> 全部 72 通道,既有臂行为不变。
+                    loss_channels=getattr(getattr(config.train, "loss", None),
+                                          "channels", None),
                 )
                 losses[mode] = loss
             all_scores.append(losses)

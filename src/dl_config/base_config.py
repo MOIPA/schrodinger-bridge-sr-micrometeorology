@@ -64,6 +64,9 @@ class BaseDataloaderConfig(YamlConfig):
 @dataclasses.dataclass()
 class BaseLossConfig(YamlConfig):
     loss_name: str
+    # 可选:只在给定通道索引上计算损失(phase8 10 m-only 监督对照用)。
+    # None = 全部通道,与既有行为逐键一致。
+    channels: typing.Optional[typing.List[int]] = None
 
 
 @dataclasses.dataclass()

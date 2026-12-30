@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-28",
+  "status": "post-P0-v2.1",
+  "chinese_abstract_tokens": 105,
+  "chinese_unique": 72,
+  "missing_from_body": [],
+  "english_unique_simple_tokens": 72,
+  "english_equals_chinese_after_punctuation_normalization": true,
+  "cjk_body": 12032,
+  "cjk_abstract": 617,
+  "cjk_body_plus_abstract": 12649,
+  "cjk_all": 17044,
+  "bib_entries": 18,
+  "citation_verdict": "PARTIAL-PASS: 18/18 verified, 0 errors, 0 warnings (0 checks skipped)",
+  "note": "v1.4 audited after P0 integration; old count fields from consistency_v2 use a historical counting convention and are not directly comparable"
+}

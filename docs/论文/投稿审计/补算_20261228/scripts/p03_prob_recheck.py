@@ -4,7 +4,7 @@
 对 4 个集合臂(EDM 两步 / SwinIR / SI(p2 基座) / UNet-small)重算:
   1. 0-based 秩统计(真值在 N=16 个样本中的秩;理想均值 N/2 = 8.00);
   2. 秩直方图 / 离散 PIT(秩/N)主指标层(10-500 m,9 层)池化;
-  3. 全成员区间覆盖率:min-max 区间,名义覆盖率 N/(N+1) = 94.12%;
+  3. 全成员区间覆盖率:min-max 区间,名义覆盖率 (N−1)/(N+1) = 15/17 = 88.24%;
   4. spread/RMSE(逐层,主指标层)与 spread-skill(四分位分组,pool);
   5. 首末箱超额(不对称诊断:欠散应两尾对称超标,单尾超标=分布偏移);
   6. CRPS(fair,Hersbach 2000)主指标层(从 ensemble.json 原样引用,逐小时
@@ -78,7 +78,7 @@ def analyze(tag):
     exp_bin = total / (N_ENS + 1)
     dev = rh_main / exp_bin - 1.0                       # 每箱相对超额
     cov_full = 1.0 - (rh_main[0] + rh_main[-1]) / total  # min-max 区间覆盖
-    cov_nominal = N_ENS / (N_ENS + 1)
+    cov_nominal = (N_ENS - 1) / (N_ENS + 1)   # 2026-12-28: 16/17 是单侧越界概率,双侧全区间应是 15/17
     chi2 = float(((rh_main - exp_bin) ** 2 / exp_bin).sum())
     # 不对称指数:两尾超额之比(欠散 -> 两尾同号且量级相近)
     tail_lo = float(dev[0])
@@ -142,7 +142,7 @@ def analyze(tag):
             interval='成员 min-max 全区间',
             empirical=float(cov_full),
             nominal=float(cov_nominal),
-            note='名义覆盖 = N/(N+1) = 16/17 = 94.12%(等价分位区间 '
+            note='名义覆盖 = (N−1)/(N+1) = 15/17 = 88.24%(等价分位区间 '
                  '2.5/97.5% 需逐点成员重采样,服务器)'),
         pit=dict(
             definition='离散 PIT = 秩 / N(0..1,17 箱)',
@@ -215,7 +215,7 @@ def main():
              '',
              '## 主表(主指标层池化)',
              '',
-             '| 模型 | 平均秩(理想 8.00) | 全成员区间覆盖(名义 94.12%) |'
+             '| 模型 | 平均秩(理想 8.00) | 全成员区间覆盖(名义 88.24%) |'
              ' 首箱超额 | 末箱超额 | spread/RMSE(9 层) | 逐时 Spearman |'
              ' CRPS 主层 |',
              '|---|---|---|---|---|---|---|---|']

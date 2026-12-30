@@ -141,6 +141,8 @@ def tag_paths(tag, cfg_root="configs/深圳", ck_root=None):
         phase = "phase4"          # 阶段 4 跨分辨率:27->1 / 3->1 km
     elif tag.startswith("p5_"):
         phase = "phase5"          # 阶段 5 时间降尺度(T5.1)
+    elif tag.startswith("p8_"):
+        phase = "phase8"          # 阶段 8 单层 10 m 监督对照
     else:
         phase = "phase3_arch"
     if ck_root is None:

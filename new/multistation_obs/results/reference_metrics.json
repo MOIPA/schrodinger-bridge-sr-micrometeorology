@@ -1,0 +1,90 @@
+{
+ "note": "descriptive only, pre-registered reference metrics, not used for inference",
+ "sids": [
+  "45007099999",
+  "45011099999",
+  "59493099999"
+ ],
+ "per_station": {
+  "45007099999": {
+   "y0": {
+    "corr_u": 0.8569783966344758,
+    "corr_v": 0.823414355827008,
+    "mean_abs_direction_error_deg": 19.132401681680594,
+    "n": 143
+   },
+   "truth": {
+    "corr_u": 0.8064879994935683,
+    "corr_v": 0.676438355700814,
+    "mean_abs_direction_error_deg": 19.8424037313912,
+    "n": 143
+   },
+   "model": {
+    "corr_u": 0.8261228967750434,
+    "corr_v": 0.7260024736445333,
+    "mean_abs_direction_error_deg": 20.970465426789072,
+    "n": 143
+   }
+  },
+  "45011099999": {
+   "y0": {
+    "corr_u": 0.9133949413697959,
+    "corr_v": 0.8549262386039315,
+    "mean_abs_direction_error_deg": 17.096054838365752,
+    "n": 142
+   },
+   "truth": {
+    "corr_u": 0.9110143756194014,
+    "corr_v": 0.8283522719485332,
+    "mean_abs_direction_error_deg": 18.01654748745156,
+    "n": 142
+   },
+   "model": {
+    "corr_u": 0.9168636129642053,
+    "corr_v": 0.8382959692151685,
+    "mean_abs_direction_error_deg": 17.730206534685763,
+    "n": 142
+   }
+  },
+  "59493099999": {
+   "y0": {
+    "corr_u": 0.7464225645973328,
+    "corr_v": 0.6868876151271264,
+    "mean_abs_direction_error_deg": 28.525169516702896,
+    "n": 140
+   },
+   "truth": {
+    "corr_u": 0.518076016363399,
+    "corr_v": 0.7290164953013775,
+    "mean_abs_direction_error_deg": 32.944005863115976,
+    "n": 140
+   },
+   "model": {
+    "corr_u": 0.544541967424349,
+    "corr_v": 0.7684233393529276,
+    "mean_abs_direction_error_deg": 30.041259146894085,
+    "n": 140
+   }
+  }
+ },
+ "pooled": {
+  "y0": {
+   "corr_u": 0.8394560928455316,
+   "corr_v": 0.7504506999630698,
+   "mean_abs_direction_error_deg": 21.546110493803923,
+   "n": 425
+  },
+  "truth": {
+   "corr_u": 0.7855780989139732,
+   "corr_v": 0.7154112352961337,
+   "mean_abs_direction_error_deg": 23.548174817984236,
+   "n": 425
+  },
+  "model": {
+   "corr_u": 0.8105225841990045,
+   "corr_v": 0.7550228327181214,
+   "mean_abs_direction_error_deg": 22.87586391652091,
+   "n": 425
+  }
+ }
+}

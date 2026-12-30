@@ -1,0 +1,455 @@
+{
+  "schema_version": "1.0",
+  "numeric_facts": [
+    {
+      "fact_id": "N001",
+      "concept": "9km->1km model RMSE",
+      "section": "摘要;4.1;5.1;7",
+      "value": 0.8277,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, AGL 10-500 m pooled vector wind",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N002",
+      "concept": "9km->1km interpolation y0 RMSE",
+      "section": "摘要;4.1;5.1;7",
+      "value": 1.1544,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, AGL 10-500 m pooled vector wind",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N003",
+      "concept": "9km->1km gain over interpolation",
+      "section": "摘要;4.1;5.1;7",
+      "value": 28.3,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, AGL 10-500 m pooled vector wind",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N004",
+      "concept": "9km->1km gain lower 95% CI",
+      "section": "摘要;4.1;5.1",
+      "value": 19.4,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, AGL 10-500 m pooled vector wind",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N005",
+      "concept": "9km->1km gain upper 95% CI",
+      "section": "摘要;4.1;5.1",
+      "value": 40.4,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, AGL 10-500 m pooled vector wind",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N006",
+      "concept": "54km->1km gain over interpolation",
+      "section": "摘要;5.1;7",
+      "value": 30.0,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, AGL 10-500 m pooled vector wind",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N007",
+      "concept": "AGL 10 m gain at 3 km",
+      "section": "摘要;5.2;7",
+      "value": 55.3,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "starts at 3 km, height-stratified",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N008",
+      "concept": "AGL 10 m gain at 54 km",
+      "section": "摘要;5.2;7",
+      "value": 37.6,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "starts at 3 km, height-stratified",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N009",
+      "concept": "AGL 30-200 m gain at 3 km",
+      "section": "摘要;5.2;7",
+      "value": 24.6,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "starts at 3 km, height-stratified",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N010",
+      "concept": "AGL 30-200 m gain at 54 km",
+      "section": "摘要;5.2;7",
+      "value": 31.3,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "starts at 3 km, height-stratified",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N011",
+      "concept": "weak-wind gain at 3 km",
+      "section": "摘要;5.2;7",
+      "value": 38.5,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "wind-regime strata",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N012",
+      "concept": "weak-wind gain at 54 km",
+      "section": "摘要;5.2;7",
+      "value": 33.1,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "wind-regime strata",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N013",
+      "concept": "strong-wind gain at 3 km",
+      "section": "摘要;5.2;7",
+      "value": 30.4,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "wind-regime strata",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N014",
+      "concept": "strong-wind gain at 54 km",
+      "section": "摘要;5.2;7",
+      "value": 31.9,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "wind-regime strata",
+      "evidence_ids": [
+        "E001"
+      ]
+    },
+    {
+      "fact_id": "N015",
+      "concept": "9 km two-step EDM CRPS",
+      "section": "摘要;4.2;7",
+      "value": 0.3384,
+      "unit": "index",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, wind speed CRPS",
+      "evidence_ids": [
+        "E002"
+      ]
+    },
+    {
+      "fact_id": "N016",
+      "concept": "9 km SwinIR ensemble CRPS",
+      "section": "摘要;4.2;7",
+      "value": 0.3993,
+      "unit": "index",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, wind speed CRPS",
+      "evidence_ids": [
+        "E002"
+      ]
+    },
+    {
+      "fact_id": "N017",
+      "concept": "27->1 EDM CRPS relative improvement",
+      "section": "摘要;4.3;7",
+      "value": 25.8,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, main metric layers",
+      "evidence_ids": [
+        "E003"
+      ]
+    },
+    {
+      "fact_id": "N018",
+      "concept": "1h->10min EDM CRPS relative improvement",
+      "section": "摘要;4.3;7",
+      "value": 22.3,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 710,
+      "analysis_set": "test temporal windows",
+      "evidence_ids": [
+        "E003"
+      ]
+    },
+    {
+      "fact_id": "N019",
+      "concept": "27->1 EDM ensemble-mean RMSE penalty",
+      "section": "摘要;4.3;7",
+      "value": 3.5,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "test 2020-07-16..31, main metric layers",
+      "evidence_ids": [
+        "E003"
+      ]
+    },
+    {
+      "fact_id": "N020",
+      "concept": "1h->10min EDM ensemble-mean RMSE penalty",
+      "section": "摘要;4.3;7",
+      "value": 4.5,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 710,
+      "analysis_set": "test temporal windows",
+      "evidence_ids": [
+        "E003"
+      ]
+    },
+    {
+      "fact_id": "N021",
+      "concept": "baseline mode-layer main metric RMSE",
+      "section": "摘要;4.4;7",
+      "value": 0.9574,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "supervision ablation, seed 78269",
+      "evidence_ids": [
+        "E004"
+      ]
+    },
+    {
+      "fact_id": "N022",
+      "concept": "joint mode-layer + AGL main metric RMSE",
+      "section": "摘要;4.4;7",
+      "value": 0.8697,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "supervision ablation, seed 78269",
+      "evidence_ids": [
+        "E004"
+      ]
+    },
+    {
+      "fact_id": "N023",
+      "concept": "joint supervision shear-error improvement",
+      "section": "摘要;4.4;7",
+      "value": 20.5,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "supervision ablation, seed 78269",
+      "evidence_ids": [
+        "E004"
+      ]
+    },
+    {
+      "fact_id": "N024",
+      "concept": "cross-parameterization lower gain bound",
+      "section": "摘要;6.1;7",
+      "value": 24.91,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "zero-shot MYJ<->YSU transfer",
+      "evidence_ids": [
+        "E005"
+      ]
+    },
+    {
+      "fact_id": "N025",
+      "concept": "cross-parameterization upper gain bound",
+      "section": "摘要;6.1;7",
+      "value": 29.83,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 144,
+      "analysis_set": "in-distribution reference",
+      "evidence_ids": [
+        "E005"
+      ]
+    },
+    {
+      "fact_id": "N026",
+      "concept": "temporal downscaling improvement",
+      "section": "摘要;5.6;7",
+      "value": 7.53,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 710,
+      "analysis_set": "142 five-frame temporal test windows",
+      "evidence_ids": [
+        "E006"
+      ]
+    },
+    {
+      "fact_id": "N027",
+      "concept": "temporal improvement lower 95% CI",
+      "section": "摘要;5.6;7",
+      "value": 6.28,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 710,
+      "analysis_set": "142 five-frame temporal test windows",
+      "evidence_ids": [
+        "E006"
+      ]
+    },
+    {
+      "fact_id": "N028",
+      "concept": "temporal improvement upper 95% CI",
+      "section": "摘要;5.6;7",
+      "value": 10.25,
+      "unit": "percent",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 710,
+      "analysis_set": "142 five-frame temporal test windows",
+      "evidence_ids": [
+        "E006"
+      ]
+    },
+    {
+      "fact_id": "N029",
+      "concept": "airport station matched hours",
+      "section": "摘要;6.3;7",
+      "value": 143,
+      "unit": "hour",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 143,
+      "analysis_set": "Baoan airport station, test 6 days",
+      "evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "fact_id": "N030",
+      "concept": "airport model RMSE",
+      "section": "摘要;6.3;7",
+      "value": 4.614,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 143,
+      "analysis_set": "Baoan airport station, 143 h",
+      "evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "fact_id": "N031",
+      "concept": "airport WRF d04 RMSE",
+      "section": "摘要;6.3;7",
+      "value": 5.096,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 143,
+      "analysis_set": "Baoan airport station, 143 h",
+      "evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "fact_id": "N032",
+      "concept": "airport 27 km interpolation RMSE",
+      "section": "摘要;6.3;7",
+      "value": 4.493,
+      "unit": "m s-1",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 143,
+      "analysis_set": "Baoan airport station, 143 h",
+      "evidence_ids": [
+        "E007"
+      ]
+    }
+  ],
+  "methods": [],
+  "results": []
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-28",
+  "status": "post-review-v2",
+  "chinese_abstract_tokens": 102,
+  "chinese_unique": 70,
+  "missing_from_body": [],
+  "english_unique_simple_tokens": 69,
+  "cjk_body": 12567,
+  "cjk_body_plus_abstract": 13137,
+  "cjk_all": 16457,
+  "bib_entries": 18,
+  "citation_verdict": "PARTIAL-PASS: 18/18 verified, 0 errors, 0 warnings (0 checks skipped)"
+}

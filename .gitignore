@@ -135,3 +135,6 @@ data/DL_data/
 
 # 本地凭证(不入库)
 .secrets/
+
+# 文档渲染预览缓存(可由源 docx 重新生成)
+.dsh-office.*/
