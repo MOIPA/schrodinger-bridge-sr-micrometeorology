@@ -1,0 +1,6 @@
+{
+  "threshold_d02": 10.6220780331076,
+  "threshold_d01": 10.385146968363593,
+  "wind_median_train_d02": 7.454097468247011,
+  "note": "C1 contrasts are descriptive; no independent-process p-values"
+}

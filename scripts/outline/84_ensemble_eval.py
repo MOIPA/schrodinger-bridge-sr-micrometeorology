@@ -36,6 +36,7 @@ summary json;切变层对/分层掩码/主指标层完全一致)。差别只在"
       --edm_tags p3_arch_edm --n_ensemble 16 ...
 """
 import argparse
+import csv
 import importlib.util
 import tempfile
 import json
@@ -299,9 +300,21 @@ def dump_frame(dump_dir, stamp, samples_k, sigma, levels, mass_shape):
     np.savez_compressed(d, **out)
 
 
+def _p10_profile_metric(pred, true):
+    """One Phase10 profile row: pooled SSE plus spatial bias/std/correlation."""
+    p, t = np.asarray(pred, float), np.asarray(true, float)
+    n = int(p.size)
+    sse = float(np.sum((p - t) ** 2))
+    bias = float(p.mean() - t.mean())
+    sp, st = float(p.std()), float(t.std())
+    ratio = sp / st if st > 0 else float('nan')
+    corr = float(np.corrcoef(p.ravel(), t.ravel())[0, 1]) if sp > 0 and st > 0 else float('nan')
+    return n, sse, bias, ratio, corr
+
+
 def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suffix,
              n_ensemble, split, weights, max_frames=0, meta=None, verbose=True,
-             dump_dir=None):
+             dump_dir=None, budget_dir=None):
     """跑一个 tag:集合预测 -> 均值 -> 与 90 同链的逐时累加 + 分布类指标 -> 写产物。
 
     predictor(batch_idx, y0_pad, x_pad) -> (N, B, C, Hp, Wp) padding 空间样本。
@@ -325,6 +338,20 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     accs, accs_y0, accs_sh = [], [], []
     spread_vec_f, spread_w_f, ss_f, ss_edges_f, rank_f, crps_f = [], [], [], [], [], []
     mae_speed_f = []   # 确定性等价 CRPS(风速 MAE),任何 N 都算
+    budget_rows, region_rows, profile_rows = [], [], []
+    budget_closure = {'mse': 0.0, 'speed': 0.0, 'alignment': 0.0}
+    if budget_dir:
+        os.makedirs(budget_dir, exist_ok=True)
+        from wind_error_budget import error_budget
+        water = np.asarray(statics.d['water_fine'], dtype=np.float32) >= 0.5
+        urb = np.asarray(statics.d['urban_fine'], dtype=np.float32)
+        region_masks = {
+            'water': water,
+            'urban_land': (~water) & (urb > 0.3),
+            'rural_land': (~water) & (urb <= 0.3),
+        }
+        p10_km = 9 if str(tag).startswith('p3') else (27 if str(tag).startswith('p4') else -1)
+        p10_seed = int(config.train.seed)
     done, cursor = 0, 0
 
     for bi, batch in enumerate(loader):
@@ -374,6 +401,96 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
                 sample_agl.append(agl_fields(m[0], m[1], m[2], m[3], m[4], tables))
             mean = [np.stack([sample_agl[i][c] for i in range(n_s)]).mean(axis=0)
                     for c in range(3)]
+
+            if budget_dir:
+                hour_iso = datetime.strptime(stamp, '%Y%m%dT%H%M%S').strftime('%Y-%m-%dT%H:%M:%S')
+                for iz in range(1, 9):
+                    t, b, m = [np.stack((a[0][iz], a[1][iz]), axis=-1)
+                               for a in (fields['truth'], fields['y0'], mean)]
+                    eb = error_budget(t, b, m)
+                    budget_closure['mse'] = max(
+                        budget_closure['mse'],
+                        abs(eb['base_total'] - eb['base_uniform'] - eb['base_spatial']),
+                        abs(eb['model_total'] - eb['model_uniform'] - eb['model_spatial']),
+                        abs(eb['saved_total'] - eb['saved_uniform'] - eb['saved_spatial']))
+                    budget_closure['speed'] = max(
+                        budget_closure['speed'],
+                        abs(eb['base_total'] - eb['base_magnitude'] - eb['base_turning']),
+                        abs(eb['model_total'] - eb['model_magnitude'] - eb['model_turning']))
+                    budget_closure['alignment'] = max(
+                        budget_closure['alignment'],
+                        abs(eb['saved_total'] - eb['alignment'] + eb['cost']))
+                    budget_rows.append({'utc': hour_iso, 'km': p10_km, 'seed': p10_seed,
+                                        'agl_m': float(TARGET_AGL[iz]), 'region': 'all',
+                                        'n': eb['n'],
+                                        **{k: v for k, v in eb.items() if k != 'n'},
+                                        'base_mean_err_u': float((b[..., 0] - t[..., 0]).mean()),
+                                        'base_mean_err_v': float((b[..., 1] - t[..., 1]).mean()),
+                                        'model_mean_err_u': float((m[..., 0] - t[..., 0]).mean()),
+                                        'model_mean_err_v': float((m[..., 1] - t[..., 1]).mean())})
+                    for rn, rm in region_masks.items():
+                        rn_n = int(rm.sum())
+                        if rn_n:
+                            reb = error_budget(t, b, m, mask=rm)
+                            region_rows.append({'utc': hour_iso, 'km': p10_km,
+                                                'seed': p10_seed,
+                                                'agl_m': float(TARGET_AGL[iz]),
+                                                'region': rn, 'n': reb['n'],
+                                                **{k: v for k, v in reb.items() if k != 'n'},
+                                                'base_mean_err_u': float((b[..., 0] - t[..., 0])[rm].mean()),
+                                                'base_mean_err_v': float((b[..., 1] - t[..., 1])[rm].mean()),
+                                                'model_mean_err_u': float((m[..., 0] - t[..., 0])[rm].mean()),
+                                                'model_mean_err_v': float((m[..., 1] - t[..., 1])[rm].mean())})
+                        else:
+                            region_rows.append({'utc': hour_iso, 'km': p10_km,
+                                                'seed': p10_seed,
+                                                'agl_m': float(TARGET_AGL[iz]),
+                                                'region': rn, 'n': 0,
+                                                **{k: float('nan') for k in eb if k != 'n'},
+                                                'base_mean_err_u': float('nan'),
+                                                'base_mean_err_v': float('nan'),
+                                                'model_mean_err_u': float('nan'),
+                                                'model_mean_err_v': float('nan')})
+
+                for refname, ref in (('y0', fields['y0']), ('model', mean)):
+                    for iz in range(1, 9):
+                        for vn, pi, ti in (('u', ref[0][iz], fields['truth'][0][iz]),
+                                           ('v', ref[1][iz], fields['truth'][1][iz]),
+                                           ('w', ref[2][iz], fields['truth'][2][iz])):
+                            n, sse, bias, ratio, corr = _p10_profile_metric(pi, ti)
+                            profile_rows.append({'utc': hour_iso, 'km': p10_km,
+                                                 'seed': p10_seed,
+                                                 'level_or_pair': str(int(TARGET_AGL[iz])),
+                                                 'variable': vn, 'reference': refname,
+                                                 'unit': 'm/s', 'n': n, 'sse': sse,
+                                                 'bias': bias, 'std_ratio': ratio,
+                                                 'corr': corr})
+                        sp = np.sqrt(ref[0][iz]**2 + ref[1][iz]**2)
+                        tsp = np.sqrt(fields['truth'][0][iz]**2 + fields['truth'][1][iz]**2)
+                        n, sse, bias, ratio, corr = _p10_profile_metric(sp, tsp)
+                        profile_rows.append({'utc': hour_iso, 'km': p10_km,
+                                             'seed': p10_seed,
+                                             'level_or_pair': str(int(TARGET_AGL[iz])),
+                                             'variable': 'speed', 'reference': refname,
+                                             'unit': 'm/s', 'n': n, 'sse': sse,
+                                             'bias': bias, 'std_ratio': ratio,
+                                             'corr': corr})
+                    for ilo in range(1, 8):
+                        ihi = ilo + 1
+                        dz = float(TARGET_AGL[ihi] - TARGET_AGL[ilo])
+                        shp = np.sqrt(((ref[0][ihi] - ref[0][ilo]) / dz) ** 2
+                                      + ((ref[1][ihi] - ref[1][ilo]) / dz) ** 2)
+                        sht = np.sqrt(((fields['truth'][0][ihi] - fields['truth'][0][ilo]) / dz) ** 2
+                                      + ((fields['truth'][1][ihi] - fields['truth'][1][ilo]) / dz) ** 2)
+                        n, sse, bias, ratio, corr = _p10_profile_metric(shp, sht)
+                        profile_rows.append({'utc': hour_iso, 'km': p10_km,
+                                             'seed': p10_seed,
+                                             'level_or_pair': '{}-{}'.format(
+                                                 int(TARGET_AGL[ilo]), int(TARGET_AGL[ihi])),
+                                             'variable': 'shear', 'reference': refname,
+                                             'unit': 's-1', 'n': n, 'sse': sse,
+                                             'bias': bias, 'std_ratio': ratio,
+                                             'corr': corr})
             if dump_dir:
                 dump_frame(dump_dir, stamp, samples[:, k], sigma, levels, mass_shape)
 
@@ -488,6 +605,23 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     summary_path = os.path.join(out_dir, "{}_summary.json".format(stem))
     with open(summary_path, 'w') as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
+
+    if budget_dir:
+        for name, rows in (('budget_hourly', budget_rows),
+                           ('budget_regions', region_rows),
+                           ('profiles', profile_rows)):
+            path = os.path.join(budget_dir, '{}_{}.csv'.format(name, tag))
+            with open(path, 'w', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+                w.writeheader()
+                w.writerows(rows)
+        with open(os.path.join(budget_dir, 'budget_checks_{}.json'.format(tag)), 'w') as f:
+            json.dump({'tag': tag, 'n_hours': t_frames,
+                       'n_budget_rows': len(budget_rows),
+                       'n_region_rows': len(region_rows),
+                       'n_profile_rows': len(profile_rows),
+                       'max_abs_closure': budget_closure,
+                       'regions': sorted(['all'] + list(region_masks))}, f, indent=1)
 
     ens_path = None
     ens = None
@@ -636,6 +770,8 @@ def main():
                          "只对该子集求值,用于个例场图(省时,不用于正式指标)")
     ap.add_argument("--dump_fields", default=None,
                     help="把该 tag 的预测场(u/v/w 物理量、原生交错网格)逐时存到此目录,供级联实验用")
+    ap.add_argument("--phase10_budget_dir", default=None,
+                    help="阶段10 B2 可选导出:逐时逐层误差分解与廓线 CSV;默认关闭")
     args = ap.parse_args()
 
     tags = [t.strip() for t in args.tags.split(',') if t.strip()]
@@ -694,6 +830,7 @@ def main():
                  args.out_dir, args.out_suffix, n_eff, args.split,
                  args.weights, max_frames=args.max_frames,
                  dump_dir=args.dump_fields,
+                 budget_dir=args.phase10_budget_dir,
                  meta={'config_path': cfg_path, 'checkpoint': ck_path,
                        'edm_tag': edm_tags[ti] if edm_tags else None})
 

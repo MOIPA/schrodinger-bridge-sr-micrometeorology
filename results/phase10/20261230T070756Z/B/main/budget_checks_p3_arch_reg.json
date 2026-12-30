@@ -1,0 +1,18 @@
+{
+ "tag": "p3_arch_reg",
+ "n_hours": 144,
+ "n_budget_rows": 1152,
+ "n_region_rows": 3456,
+ "n_profile_rows": 11232,
+ "max_abs_closure": {
+  "mse": 1.3322676295501878e-15,
+  "speed": 6.938893903907228e-15,
+  "alignment": 8.881784197001252e-16
+ },
+ "regions": [
+  "all",
+  "rural_land",
+  "urban_land",
+  "water"
+ ]
+}

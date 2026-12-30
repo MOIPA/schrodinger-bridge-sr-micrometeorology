@@ -1,0 +1,57 @@
+{
+  "status": "weather labels frozen before any error-table join",
+  "split_sha256": "5b3c3a72fe2a908fd82be133eea23470632beb350b850ad2a325ab913e9ecfcf",
+  "script_sha256": "9f00f887f63ea7878c982b1549ba5920fa46bcde5ec939681f24079378a990f8",
+  "threshold_method": "numpy.percentile(train-valid R, 75, method=linear)",
+  "sources": {
+    "d02_myj": {
+      "n_hours": 744,
+      "n_valid_R": 686,
+      "n_train_valid": 482,
+      "threshold_deg": 10.6220780331076,
+      "group_counts": {
+        "usual": 533,
+        "high_turn": 153,
+        "NA": 58
+      },
+      "invalid_reasons": {
+        "valid": 686,
+        "no_same_block_prev3h": 30,
+        "weak_endpoint_lt2": 28
+      },
+      "coverage_min": 1.0,
+      "n_min": 11880,
+      "hfx_min": -7.304409980773926,
+      "hfx_max": 174.82901000976562,
+      "pblh_min": 53.54682922363281,
+      "pblh_max": 721.731201171875,
+      "pblh_nonpositive": 0,
+      "missing": 58.0
+    },
+    "d01_myj": {
+      "n_hours": 744,
+      "n_valid_R": 682,
+      "n_train_valid": 478,
+      "threshold_deg": 10.385146968363593,
+      "group_counts": {
+        "usual": 530,
+        "high_turn": 152,
+        "NA": 62
+      },
+      "invalid_reasons": {
+        "valid": 682,
+        "weak_endpoint_lt2": 32,
+        "no_same_block_prev3h": 30
+      },
+      "coverage_min": 1.0,
+      "n_min": 11880,
+      "hfx_min": -21.214019775390625,
+      "hfx_max": 163.7703399658203,
+      "pblh_min": 0.0,
+      "pblh_max": 637.9168090820312,
+      "pblh_nonpositive": 1,
+      "missing": 62.0
+    }
+  },
+  "weather_hourly_sha256": "94e1659e2a4867d54b4e1da9e4a34dc06d0733a97cac16f905adbd830ba29fbf"
+}
