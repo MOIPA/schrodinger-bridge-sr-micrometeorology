@@ -1,0 +1,26 @@
+{
+  "source": "same per-hour accumulators as 121_window_audit.py",
+  "levels_agl_m": [
+    30,
+    50,
+    70,
+    100,
+    150,
+    200,
+    300,
+    500
+  ],
+  "speed_classes": [
+    "weak",
+    "mid",
+    "strong"
+  ],
+  "definition": "p*n class share; d=(SSE_y0-SSE_pred)/n; exact D_A-D_B=sum((p-q)(d+e)/2)+sum((p+q)(d-e)/2)",
+  "leave_one_day_definition": "drop that UTC date's 24 h from its own window; bands as in 121; no significance inference",
+  "files": {
+    "a3_level_speed_decomposition.csv": 96,
+    "a3_leave_one_day.csv": 72
+  },
+  "closure_max_abs": 3.331e-16,
+  "note": "A/B descriptive only; grid points are not independent replicates; rare strata are shown with n but not used for standalone claims"
+}
