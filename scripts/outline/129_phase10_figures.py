@@ -2,6 +2,8 @@
 """Phase 10 figures 1--3 and their exact source tables."""
 from pathlib import Path
 
+from phase10_vector_shear import vector_shear
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -205,12 +207,12 @@ def fig2():
     plt.close(fig)
 
 
-def fig3():
+def fig3(out_dir=RUN, b0_dir=None):
     b = add_window(pd.read_csv(RUN / "budget_hourly.csv"))
     b1 = pd.read_csv(RUN / "b1_bias.csv").set_index(["km", "agl_m"])
     b2 = add_window(pd.read_csv(RUN / "b2_hourly.csv"))
     ps = pd.read_csv(RUN / "profiles_summary.csv")
-    sh2 = pd.read_csv(RUN / "b2_shear_summary.csv")
+    shear = {km: vector_shear(RUN, km, 78269, b0_dir) for km in (9, 27)}
     z = pd.read_csv(RUN / "zero_hourly.csv")
     z = z[z["km"] == 10].copy()  # script sentinel: 10 == the eight main levels
     z["utc"] = pd.to_datetime(z["utc"])
@@ -239,7 +241,7 @@ def fig3():
                                     series=ser, rmse=val, n=int(g["n"].sum()),
                                     coverage=cov))
             # W vertical wind profiles
-            pw = ps[(ps["seed"] == 78269) & (ps["window"] == win) &
+            pw = ps[(ps["km"] == km) & (ps["seed"] == 78269) & (ps["window"] == win) &
                     (ps["variable"] == "w")]
             for ser, ref in [("B0", "y0"), ("model", "model")]:
                 qq = pw[pw["reference"] == ref]
@@ -260,27 +262,21 @@ def fig3():
                                 z_m=float(zlev), series="zero",
                                 rmse=np.sqrt(g["sse_w_zero"].sum() / g["n"].sum()),
                                 n=int(g["n"].sum()), coverage=np.nan))
-            # layer-pair shear profiles
-            psh = ps[(ps["seed"] == 78269) & (ps["window"] == win) &
-                     (ps["variable"] == "shear")]
-            for ser, ref in [("B0", "y0"), ("model", "model")]:
-                qq = psh[psh["reference"] == ref]
-                for _, r in qq.iterrows():
-                    lo, hi = (float(v) for v in str(r["level_or_pair"]).split("-"))
-                    rec.append(dict(panel="shear", window=win, km=km,
-                                    level=str(r["level_or_pair"]), z_m=(lo + hi) / 2,
-                                    series=ser, rmse=float(r["rmse"]), n=int(r["n"]),
-                                    coverage=np.nan))
-            q2s = sh2[(sh2["km"] == km) & (sh2["window"] == win)]
-            for _, r in q2s.iterrows():
-                lo, hi = (float(v) for v in str(r["layer_pair"]).split("-"))
-                rec.append(dict(panel="shear", window=win, km=km,
-                                level=str(r["layer_pair"]), z_m=(lo + hi) / 2,
-                                series="B2", rmse=float(r["rmse_shear"]),
-                                n=int(r["n"]), coverage=np.nan))
+            # All curves use vector errors; only include B0 if its accumulator exists.
+            sh = shear[km]
+            for pair, sub in sh[sh.window == win].groupby("layer_pair"):
+                lo, hi = map(float, pair.split("-"))
+                for ser in ("model", "B2", "B0"):
+                    if ser in sub:
+                        n = int(sub.n.sum())
+                        rec.append(dict(panel="shear", window=win, km=km, level=pair,
+                                        z_m=(lo+hi)/2, series=ser,
+                                        rmse=np.sqrt(sub[ser].sum()/n), n=n, coverage=1.0))
 
     out = pd.DataFrame(rec)
-    out.to_csv(RUN / "fig3_height_reference_source.csv", index=False)
+    if out.duplicated(["panel", "window", "km", "series", "level"]).any():
+        raise ValueError("Duplicate profile points")
+    out.to_csv(out_dir / "fig3_height_reference_source.csv", index=False)
 
     # Check the 30--500 m profile aggregates against the independently built baselines.
     bl = pd.read_csv(RUN / "baselines.csv")
@@ -294,7 +290,7 @@ def fig3():
 
     fig, axes = plt.subplots(3, 4, figsize=(16.5, 12.6), sharex=False)
     fig.subplots_adjust(left=0.065, right=0.985, top=0.905, bottom=0.075,
-                        hspace=0.30, wspace=0.22)
+                        hspace=0.32, wspace=0.36)
     scopes = [(9, "A"), (9, "B"), (27, "A"), (27, "B")]
     hl = dict(panel="horizontal_vector")
     for col, (km, win) in enumerate(scopes):
@@ -323,7 +319,7 @@ def fig3():
         a.set_yscale("log")
         a.set_yticks([40, 60, 85, 125, 175, 250, 400])
         a.set_yticklabels(["40", "60", "85", "125", "175", "250", "400"])
-        a.set_xlabel("layer-pair shear RMSE (m s$^{-1}$)")
+        a.set_xlabel("vector shear RMSE (s$^{-1}$)")
         if col == 0:
             a.set_ylabel("midpoint height (m)")
 
@@ -347,9 +343,12 @@ def fig3():
                                  ("zero", ORANGE, ":")]]
     fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False,
                bbox_to_anchor=(0.5, 0.002))
+    if not all("B0" in table for table in shear.values()):
+        fig.text(0.5, 0.94, "B0 vector shear unavailable for the original run",
+                 ha="center", fontsize=10)
     fig.suptitle("Phase 10 height profiles: horizontal vector, layer-pair shear, "
                  "and vertical wind (seed 78269, common valid mask)", fontsize=14)
-    fig.savefig(RUN / "fig3_height_reference.png", dpi=160)
+    fig.savefig(out_dir / "fig3_height_reference.png", dpi=160)
     plt.close(fig)
 
 

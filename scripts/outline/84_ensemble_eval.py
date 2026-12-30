@@ -338,7 +338,8 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     accs, accs_y0, accs_sh = [], [], []
     spread_vec_f, spread_w_f, ss_f, ss_edges_f, rank_f, crps_f = [], [], [], [], [], []
     mae_speed_f = []   # 确定性等价 CRPS(风速 MAE),任何 N 都算
-    budget_rows, region_rows, profile_rows = [], [], []
+    accs_sh_y0 = []  # Optional B0 vector shear, same convention as acc_sh
+    budget_rows, region_rows, profile_rows, core_rows = [], [], [], []
     budget_closure = {'mse': 0.0, 'speed': 0.0, 'alignment': 0.0}
     if budget_dir:
         os.makedirs(budget_dir, exist_ok=True)
@@ -428,6 +429,11 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
                                         'base_mean_err_v': float((b[..., 1] - t[..., 1]).mean()),
                                         'model_mean_err_u': float((m[..., 0] - t[..., 0]).mean()),
                                         'model_mean_err_v': float((m[..., 1] - t[..., 1]).mean())})
+                    # Keep the interior separate from the disjoint land/water partition.
+                    core = error_budget(*(a[5:-5, 5:-5] for a in (t, b, m)))
+                    core_rows.append({'utc': hour_iso, 'km': p10_km, 'seed': p10_seed,
+                                      'agl_m': float(TARGET_AGL[iz]), 'region': 'interior5',
+                                      **core})
                     for rn, rm in region_masks.items():
                         rn_n = int(rm.sum())
                         if rn_n:
@@ -507,6 +513,11 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
             accs.append(acc_h)
             accs_y0.append(acc_h_y0)
             accs_sh.append(acc_h_sh)
+            if budget_dir:
+                sh_y0 = new_acc_shear(len(SHEAR_PAIRS))
+                accum_hour_shear(sh_y0, fields['y0'][0], fields['y0'][1],
+                                 fields['truth'][0], fields['truth'][1], masks)
+                accs_sh_y0.append(sh_y0)
 
             # 确定性等价 CRPS:单成员预报的 CRPS 退化为风速 MAE。
             # 与 crps_sample(fair) 同一物理量(m/s),让"确定性 vs 生成式"可同轴比较。
@@ -567,6 +578,9 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     stem = "{}{}".format(tag, out_suffix)
     npz_path = os.path.join(out_dir, "{}_perhour.npz".format(stem))
     npz_payload = dict(hours=np.array(hours), acc_agl=acc, acc_y0=acc_y0, acc_sh=acc_sh)
+    if budget_dir:
+        # The legacy profiles CSV 'shear' measures magnitude errors only.
+        npz_payload['acc_sh_y0'] = np.stack(accs_sh_y0)
     # 逐小时的确定性等价 CRPS(风速 MAE);用于对该指标做配对块 bootstrap
     if mae_speed_f:
         npz_payload['acc_maespeed'] = np.stack(mae_speed_f)        # (T,11)
@@ -609,6 +623,7 @@ def evaluate(tag, mode, config, loader, static_ctx, predictor, out_dir, out_suff
     if budget_dir:
         for name, rows in (('budget_hourly', budget_rows),
                            ('budget_regions', region_rows),
+                           ('budget_interior5', core_rows),
                            ('profiles', profile_rows)):
             path = os.path.join(budget_dir, '{}_{}.csv'.format(name, tag))
             with open(path, 'w', newline='') as f:

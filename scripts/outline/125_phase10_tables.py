@@ -28,6 +28,15 @@ def wmap():
     return m
 
 
+def with_pooled_window(table, keys, sums):
+    """Pool the sufficient statistics before converting to RMSE."""
+    if set(table.window) != {"A", "B"}:
+        raise ValueError("Expected A and B only")
+    by_window = table.groupby(keys + ["window"], as_index=False)[sums].sum()
+    pooled = by_window.groupby(keys, as_index=False)[sums].sum()
+    return pd.concat([by_window, pooled.assign(window="AB")], ignore_index=True)
+
+
 def main():
     out = []
     b0 = {}
@@ -152,37 +161,33 @@ def main():
                               np.where(prof.utc.isin(HOURS[96:]), "B", "X"))
     assert (prof.window != "X").all()
     prof.to_csv(B / "profiles.csv", index=False)
-    # AB 还要多一份：复制占位后汇总不落回逐时表（逐时表只有 A/B）。
-    g = prof.groupby(["km", "seed", "variable", "reference", "level_or_pair",
-                      "window"], as_index=False).agg(n=("n", "sum"), sse=("sse", "sum"))
-    ga = g.copy(); ga["window"] = "AB"; g = pd.concat([g, ga], ignore_index=True)
+    summarize(prof, B, B)
+    print("wrote", B / "baselines.csv")
+
+
+def summarize(prof, source, out):
+    # AB 仅汇总一次，逐时表保留 A/B。
+    g = with_pooled_window(prof, ["km", "seed", "variable", "reference", "level_or_pair"], ["n", "sse"])
     g["rmse"] = np.sqrt(g.sse / g.n)
-    g.to_csv(B / "profiles_summary.csv", index=False)
+    g.to_csv(out / "profiles_summary.csv", index=False)
     print("profiles", prof.shape, "summary", g.shape)
 
     # zero baseline 汇总
-    zh = pd.read_csv(B / "zero_hourly.csv")
+    zh = pd.read_csv(source / "zero_hourly.csv")
     zh["window"] = np.where(zh.utc.isin(HOURS[:96]), "A",
                             np.where(zh.utc.isin(HOURS[96:]), "B", "X"))
-    z = zh.groupby(["km", "agl_m", "window"], as_index=False).agg(
-        n=("n", "sum"), sse_uv_zero=("sse_uv_zero", "sum"),
-        sse_w_zero=("sse_w_zero", "sum"))
-    za = z.copy(); za["window"] = "AB"; z = pd.concat([z, za], ignore_index=True)
+    z = with_pooled_window(zh, ["km", "agl_m"], ["n", "sse_uv_zero", "sse_w_zero"])
     z["rmse_uv_zero"] = np.sqrt(z.sse_uv_zero / z.n)
     z["rmse_w_zero"] = np.sqrt(z.sse_w_zero / z.n)
-    z.to_csv(B / "zero_summary.csv", index=False)
+    z.to_csv(out / "zero_summary.csv", index=False)
 
-    # B2 切变聚合（B0/模型切变在 profiles_summary 的 variable=shear 里）
-    sh = pd.read_csv(B / "b2_shear_hourly.csv")
+    # B2 切变聚合（B0/模型矢量切变从 NPZ 取，profiles 中 shear 只比较模长）
+    sh = pd.read_csv(source / "b2_shear_hourly.csv")
     sh["window"] = np.where(sh.utc.isin(HOURS[:96]), "A",
                             np.where(sh.utc.isin(HOURS[96:]), "B", "X"))
-    s = sh.groupby(["km", "layer_pair", "window"], as_index=False).agg(
-        n=("n", "sum"), sse_shear=("sse_shear", "sum"))
-    sa = s.copy(); sa["window"] = "AB"; s = pd.concat([s, sa], ignore_index=True)
+    s = with_pooled_window(sh, ["km", "layer_pair"], ["n", "sse_shear"])
     s["rmse_shear"] = np.sqrt(s.sse_shear / s.n)
-    s.to_csv(B / "b2_shear_summary.csv", index=False)
-
-    print("wrote", B / "baselines.csv")
+    s.to_csv(out / "b2_shear_summary.csv", index=False)
 
 
 if __name__ == "__main__":
