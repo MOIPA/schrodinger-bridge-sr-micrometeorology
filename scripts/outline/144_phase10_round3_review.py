@@ -183,6 +183,95 @@ if os.environ.get("LOCAL_RUN"):
             np.max(abs(rho - rows.rho_acc.values)),
         )
 
-for sh in [S,T]:
-    ratio=np.sqrt(sh[:,0]/sh[:,1])
-    print("low pair ratio",ratio.min(),ratio.max(),np.log(50/30)/np.log(70/50))
+for sh in [S, T]:
+    ratio = np.sqrt(sh[:, 0] / sh[:, 1])
+    print("low pair ratio", ratio.min(), ratio.max(), np.log(50 / 30) / np.log(70 / 50))
+
+# Exploratory sensitivity analyses. Retain the original seven-pair estimates above.
+for label, keep in [
+    ("all", days > 0),
+    ("22", ~days.isin([16, 17, 18, 19, 30, 31])),
+    ("B", days >= 30),
+    ("F4 early", (days >= 25) & (days < 30)),
+]:
+    improved = M[keep] < B[keep]
+    both = improved[:, 3:-1] & improved[:, 4:]
+    adverse = both & (T[keep, 3:] > S[keep, 3:])
+    print(
+        label,
+        "100-500 hours with any reversal/eligible/total",
+        adverse.any(1).sum(),
+        both.any(1).sum(),
+        len(both),
+        "G",
+        100 * (1 - np.sqrt(T[keep, 3:].mean() / S[keep, 3:].mean())),
+    )
+    print("by pair", adverse.sum(0), both.sum(0))
+weather = pd.read_csv(
+    "results/phase10/20261230T070756Z/weather_hourly.csv", parse_dates=["utc"]
+)
+daynight = weather[weather.source == "d02_myj"].set_index("utc").daynight
+train = pd.read_csv(R / "training_summary.csv")
+hashes = [s.split()[0] for s in (R / "checkpoints.sha256").read_text().splitlines()]
+assert len(set(hashes)) == 4
+adj = []
+sens = []
+for f in range(1, 5):
+    loss = pd.read_csv(R / f"fold{f}/model_loss_history.csv")
+    row = train.loc[train.fold == f].iloc[0]
+    assert (
+        row.checkpoint_sha256 == hashes[f - 1]
+        and row.best_epoch == loss.valid.idxmin() + 1
+    )
+    assert np.isfinite(loss.values).all() and np.isclose(
+        row.best_loss, loss.valid.min()
+    )
+    for src in ("d01", "d02"):
+        w = pd.read_csv(
+            D / f"fold{f}_{src}_myj_weather_R.csv", parse_dates=["utc"]
+        ).set_index("utc")
+        valid = w[(w.role == "test") & w.group_fold.isin(["usual", "high_turn"])].copy()
+        valid["skill"] = x.base_spatial - x.model_spatial
+        assert valid.skill.notna().all()
+        if src == "d01":
+            v = valid.groupby("group_fold").skill.mean()
+            sens.append(v.usual - v.high_turn)
+            continue
+        med = w.loc[w.role == "train", "V100"].median()
+        cells = []
+        for _, s in valid.groupby([valid.V100 >= med, daynight.reindex(valid.index)]):
+            if s.group_fold.nunique() == 2:
+                v = s.groupby("group_fold").skill.mean()
+                cells.append((len(s), v.usual - v.high_turn))
+        n = sum(k for k, _ in cells)
+        adj.append(sum(k * v for k, v in cells) / n)
+        print("support", f, n, len(valid), "adjusted", adj[-1])
+print("adjusted mean", np.mean(adj), "d01", np.mean(sens))
+if os.environ.get("LOCAL_RUN"):
+    same = []
+    cross = []
+    for f in range(1, 5):
+        p = Path(os.environ["LOCAL_RUN"]) / f"fold{f}/directcheck"
+        rows = direct[direct.fold == f]
+        with np.load(next(p.glob("*perhour.npz"))) as z:
+            assert len(z["hours"]) == 1 and pd.Timestamp(str(z["hours"][0])) == pd.Timestamp(
+                rows.utc.iloc[0]
+            )
+            with np.load(next((R / f"fold{f}/test").glob("*perhour.npz"))) as ztest:
+                np.testing.assert_array_equal(z["acc_y0"][0], ztest["acc_y0"][0])
+            a = z["acc_agl"][0, 1:9, 0, :2]
+            s = z["acc_sh"][0, 1:8, 0, :2]
+            e2 = a[:, 1] / a[:, 0]
+            dz = np.diff([30, 50, 70, 100, 150, 200, 300, 500])
+            rho = (e2[:-1] + e2[1:] - dz**2 * s[:, 1] / s[:, 0]) / (
+                2 * np.sqrt(e2[:-1] * e2[1:])
+            )
+            same.extend(abs(rows.rho_inner.to_numpy() - rho))
+            cross.extend(abs(rows.rho_acc.to_numpy() - rho))
+    print(
+        "same-pass max/count failing",
+        max(same),
+        sum(np.array(same) >= 1e-8),
+        "between passes max",
+        max(cross),
+    )
