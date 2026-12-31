@@ -1,0 +1,79 @@
+{
+  "cosine_n": 2520,
+  "cosine_new_pass": 2357,
+  "cosine_new_fail": 163,
+  "cosine_old_pass_strict": 1335,
+  "cosine_summary_fail_total": 163,
+  "all_summary_fail_equal_abs_criterion": true,
+  "cosine_abs_diff_recomputed_max_delta": 2.220446578645905e-16,
+  "cosine_abs_diff_recomputed_matches_csv_roundoff": true,
+  "rmse_n": 2880,
+  "rmse_pass_strict_unchanged": true,
+  "rmse_pass_count": 1395,
+  "rmse_fail_count": 1485,
+  "rmse_fail_summary_total": 1485,
+  "criteria_note": "Cosine: strict |a-b| < 1e-8; RMSE: np.isclose(rtol=1e-10, atol=1e-12), both frozen values. Only the cosine per-row pass_strict label was wrong; old summary fail_strict already used the absolute criterion.",
+  "shear_n_checks": 1218,
+  "shear_fail_isclose_rtol1e-10_atol1e-12": 323,
+  "shear_fail_abs1e8": 0,
+  "shear_max_abs_diff": 1.0005151221403885e-11,
+  "shear_max_rel_diff": 1.3614863719367598e-09,
+  "shear_firstframe_n": 28,
+  "shear_firstframe_fail_abs1e8": 3,
+  "shear_firstframe_max_abs_diff": 2.6885413006993986e-08,
+  "shear_y0_n_checks": 1218,
+  "shear_y0_fail_isclose_rtol1e-10_atol1e-12": 316,
+  "shear_y0_fail_abs1e8": 0,
+  "shear_y0_max_abs_diff": 1.064747075230077e-11,
+  "shear_y0_max_rel_diff": 1.1554790757727533e-09,
+  "shear_y0_firstframe_n": 28,
+  "shear_y0_firstframe_fail_abs1e8": 3,
+  "shear_y0_firstframe_max_abs_diff": 1.650160763588815e-08,
+  "arrays_equal_b_vs_round3": {
+    "fold1_acc_agl": true,
+    "fold1_acc_y0": true,
+    "fold1_acc_sh": true,
+    "fold2_acc_agl": true,
+    "fold2_acc_y0": true,
+    "fold2_acc_sh": true,
+    "fold3_acc_agl": true,
+    "fold3_acc_y0": true,
+    "fold3_acc_sh": true,
+    "fold4_acc_agl": true,
+    "fold4_acc_y0": true,
+    "fold4_acc_sh": true
+  },
+  "b_formal_has_acc_sh_y0": false,
+  "b_perhour_keys": {
+    "fold1": [
+      "acc_agl",
+      "acc_maespeed",
+      "acc_sh",
+      "acc_y0",
+      "hours"
+    ],
+    "fold2": [
+      "acc_agl",
+      "acc_maespeed",
+      "acc_sh",
+      "acc_y0",
+      "hours"
+    ],
+    "fold3": [
+      "acc_agl",
+      "acc_maespeed",
+      "acc_sh",
+      "acc_y0",
+      "hours"
+    ],
+    "fold4": [
+      "acc_agl",
+      "acc_maespeed",
+      "acc_sh",
+      "acc_y0",
+      "hours"
+    ]
+  },
+  "acc_sh_y0_source": "round3 test perhour; B acc_agl/acc_y0/acc_sh exact equal",
+  "hour_count": 174
+}

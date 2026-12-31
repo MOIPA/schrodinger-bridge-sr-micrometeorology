@@ -1,0 +1,4 @@
+source,map_proj,truelat1,truelat2,stand_lon,moad_cen_lat,cen_lat,cen_lon,dx,dy,n_files,simulation_start_date_unique,n_unique_simulation_start,itimestep_first_monotonic,itimestep_first_min,itimestep_first_max
+main_d04,3,30.0,30.0,113.0,22.999992,22.497154,114.1217,1000.0,1000.0,25,2020-07-28_00:00:00,1,True,70314,105152
+paired_d04,3,30.0,30.0,113.0,22.999992,22.497154,114.1217,1000.0,1000.0,25,2020-07-28_00:00:00,1,True,69992,104482
+les_100m,3,30.0,30.0,113.0,22.999992,22.626625,113.92436,111.111,111.111,25,2020-07-30_00:00:00,1,True,36000,900000

@@ -1,0 +1,6 @@
+comparison,n,old_pass_strict_count,new_pass_abs1e8_count,new_fail_abs1e8_count,max_abs,old_summary_fail,old_summary_n,summary_matches_abs_criterion
+new_formal_diag_vs_same_pass_acc,1218,115,1111,107,4.6718880541973824e-08,107,1218,True
+old_direct_diag_vs_same_pass_acc,28,2,24,4,2.78971123424121e-08,4,28,True
+old_direct_acc_vs_old_test_acc,28,0,2,26,3.68408450823754e-06,26,28,True
+new_formal_acc_vs_old_test_acc,1218,1218,1218,0,0.0,0,1218,True
+new_formal_diag_vs_old_direct_diag,28,0,2,26,3.6794842458443e-06,26,28,True

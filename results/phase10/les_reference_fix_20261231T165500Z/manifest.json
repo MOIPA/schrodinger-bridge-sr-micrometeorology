@@ -1,0 +1,182 @@
+{
+  "task": "Phase 10 B correction (B2) - CPU-only WRF Mercator geometry and reanalysis checks",
+  "branch": "experiment/phase10-les-reference-fix",
+  "base_commit": "5930c9d078fc1f1025e8d2c5af496d3130691dcf",
+  "generated_utc": "2026-12-31T17:52:53Z",
+  "hash_algorithm": "sha256",
+  "n_files": 34,
+  "total_bytes": 2163469,
+  "files": [
+    {
+      "path": "docs/phase10/les_reference_fix_report.md",
+      "bytes": 20760,
+      "sha256": "78d8a75c17879b6a53af414ac1fe581a2ec0c854e3b74aae7209b475a268a366"
+    },
+    {
+      "path": "scripts/outline/147_phase10_les_reference_fix.py",
+      "bytes": 37520,
+      "sha256": "dedd84fd9f345a92e4db3aa31bf18f69c7292f4e244d1318c57520d20c1937c8"
+    },
+    {
+      "path": "scripts/outline/148_phase10_les_reference_identity_shear.py",
+      "bytes": 13093,
+      "sha256": "c06a811d9830733ab1115f33bf1695a7985ce66f25373d4ba104fc8c72de6775"
+    },
+    {
+      "path": "tests/test_phase10_les_reference_fix.py",
+      "bytes": 6392,
+      "sha256": "ebe51c40050a1d6b147b20c025fd3fd960f2c3ce9a8e172b99bdf4155a177f1f"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/README.md",
+      "bytes": 2230,
+      "sha256": "4876f98d8cedd495db3ae8c4e0b3f773ce608ecfee5f24d8340132ac81a4b781"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/REPORT.md",
+      "bytes": 20760,
+      "sha256": "78d8a75c17879b6a53af414ac1fe581a2ec0c854e3b74aae7209b475a268a366"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/commands.sh",
+      "bytes": 1770,
+      "sha256": "b9769a5d1aa815ceb70cba02dd4a46b0fd351755d022737524fa09e0adbec228"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_identity_cosine_reaudit.csv",
+      "bytes": 390682,
+      "sha256": "eb62a5c9a9c04646311a67791bf41c5e2642cd16408b67c6fc8e96138ee87b59"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_identity_cosine_reaudit_summary.csv",
+      "bytes": 523,
+      "sha256": "b0c3cff50581a75efaf0e5fadd9cd48c936bfa881906fe7a3217b54c3976fd92"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_shear_identity_checks.json",
+      "bytes": 2298,
+      "sha256": "beaca91285ffe5b61968569ff73f03e11a12debdda6457cc90ee49b92a1b4a72"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_shear_identity_firstframe.csv",
+      "bytes": 8087,
+      "sha256": "0208741ce01a9f43000d29e5978121fa665e9decfe45b1fa269c5bf9c813ce2f"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_shear_identity_firstframe_summary.csv",
+      "bytes": 387,
+      "sha256": "df6418640b52df99c66743c292813d735598a4cd099591b8675a4b1ac6c61f2e"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_shear_identity_hourly.csv",
+      "bytes": 387496,
+      "sha256": "6ae37bb6ae404f2c81d3eb1dcd7778389009e26cc24f21952dd6077495145475"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/identity_reaudit/les_reference_shear_identity_summary.csv",
+      "bytes": 535,
+      "sha256": "f5d7e2b187976a4f25764e994092cbdf5e89dd05e01fc17fe4b76ab9d5d5c9e7"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_checks.json",
+      "bytes": 4200,
+      "sha256": "cd34597dc84666e208b444e77dd0db03e3c8ff4af09bdcb998be330bd70d42b0"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_common_hourly_level.csv",
+      "bytes": 183246,
+      "sha256": "4e8815b70a8482be4a87f0a5ecbaa4daa3479c9e9d98c5e77f3c98deb255e364"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_common_hourly_pair.csv",
+      "bytes": 181371,
+      "sha256": "0231e3c8c51b46727ebda868d2c4e4cb6b319d62a1d72ee9b929d0d2e2a5355a"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_common_mask_counts.csv",
+      "bytes": 6570,
+      "sha256": "a48056c2b7ff78f12272bb44951dd20af017d840e7e23e9c1cc131929a703635"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_counts_by_pair.csv",
+      "bytes": 1450,
+      "sha256": "c26b40425fa4f750259ecd09093d5bae1b92a7fac37f5e25aa2e31523b3c2972"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_counts_overall.csv",
+      "bytes": 308,
+      "sha256": "7fb3d8c92fda0b19ab45ee64e34b0ad3ae10094354897fe97884a4ae93cace4c"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_coverage.csv",
+      "bytes": 1582,
+      "sha256": "30ea3e8bb53ef48c7ed09c305d017edc900366e076b598734847dcb0422fc158"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_full_hourly_level.csv",
+      "bytes": 123376,
+      "sha256": "494103c067fd4952fe6dddd9fba7443ed84c07ee6145893f776e42f77ed01c23"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_full_hourly_pair.csv",
+      "bytes": 120067,
+      "sha256": "ae1113c6c3482bead4b15a7b2be73568a2591a78d100b26b1845d672188b076f"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_geometry_checks.json",
+      "bytes": 2146,
+      "sha256": "92241babba46291dc8097a32b04dcc6f06b72f04d7f4c06fef90ee0c418fd166"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_geometry_hourly.csv",
+      "bytes": 19659,
+      "sha256": "39504cac3845a62a336fc63d7a00662740b775d69c5e67dc8257ec2b4b853a6c"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_hourly_level.csv",
+      "bytes": 306414,
+      "sha256": "eebacde60e16469519e3beaea8fd77c15e538f7848bb75763f4bfab7636da958"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_hourly_pair.csv",
+      "bytes": 301213,
+      "sha256": "55391152c2e55880fcdf869438f00d24680120158146a85a07f5e7674fd55e59"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_level_summary.csv",
+      "bytes": 6398,
+      "sha256": "dcb7c6d45136216eed1d5ae3882e990aff7540033da357cb1b124d70d61b28c8"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_old_vs_new_pool.csv",
+      "bytes": 1935,
+      "sha256": "ca2679c8889c8104080ad5894c83280c575636adbc31b146760a668256163dd7"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_pair_summary.csv",
+      "bytes": 6025,
+      "sha256": "bf489c8e1db57c5786194daafcc383d791709d534100a90db8950d2419208b95"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_pool_counts.csv",
+      "bytes": 1008,
+      "sha256": "bb4da880a431beb25fd92f7b6e1695b6a0681eb7338156f2775b87dac2eaa00d"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_pool_summary.csv",
+      "bytes": 1732,
+      "sha256": "324d6c3bf9d919df44a14bb488c60f4c059418154438657d6d43f7d3c3df0e1f"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_pool_summary_wind.csv",
+      "bytes": 1680,
+      "sha256": "ed497f48cf936abcf281eaf83e0bd466f6a8abc292942d95d03d0a1c7e3f1563"
+    },
+    {
+      "path": "results/phase10/les_reference_fix_20261231T165500Z/les_reference_fix_projection_attrs.csv",
+      "bytes": 556,
+      "sha256": "0f9d601f9b1bb43910d472961dffc1eea36546cb9c715ae14cec8e9c14c4700d"
+    }
+  ],
+  "note": "No raw fields, weights, checkpoints, logs, user-directory paths or credentials are included. commands.sh has a default HPC interpreter path (override with PYTHON)."
+}
