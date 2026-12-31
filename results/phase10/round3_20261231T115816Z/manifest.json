@@ -1,0 +1,390 @@
+{
+  "task": "phase10 round3: 27->1 km seed 78269 four-fold internal validation",
+  "branch": "experiment/phase10-round3",
+  "head_at_manifest": "b013e4425bc71116303a141bf9f7ec07a67829c4",
+  "base_commit": "c5c855d6e099084cc1d09a44468226f591a69bba",
+  "freeze_commit": "b013e4425bc71116303a141bf9f7ec07a67829c4",
+  "run_relative": "results/phase10/round3_20261231T115816Z",
+  "generated_utc": "2026-12-31T13:57:17.058811+00:00",
+  "n_files": 74,
+  "manifest_self_excluded": true,
+  "files": [
+    {
+      "path": "docs/phase10/round3_freeze.md",
+      "bytes": 5794,
+      "sha256": "7f7ef27822115d64064af79f23cc2ef8b3b6e41aff27576bcf55ff52b2de3203"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/REPORT.md",
+      "bytes": 15585,
+      "sha256": "1164ca04b9104e329807b937d5e187c05f31d380123da83ba463518031600981"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/checkpoints.sha256",
+      "bytes": 712,
+      "sha256": "d515479bef1db535118df87e6e1d06638148da811e0ae48bae35d703575f4d76"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/code.txt",
+      "bytes": 41,
+      "sha256": "97506080f1576876dd5ed71ac4adf56e08784401b692a270d089b529a41a386f"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/commands.sh",
+      "bytes": 1557,
+      "sha256": "65fd8d0cc9c5c43bf96758689102222d77c982fa0b4c74bac857d98d81e4b391"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig1_fold_skill.png",
+      "bytes": 179742,
+      "sha256": "9cae40af4fa8d13932bf683de377b9a6cb768fff399066925b235934e55c728a"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig1_fold_skill_source.csv",
+      "bytes": 971,
+      "sha256": "b1e81b3047863abde1d3b935bd884d74b25823b17e87f60bf3680ec4c0cd4082"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig2_turn_contrast.png",
+      "bytes": 121537,
+      "sha256": "4f3c38feb8e5ca71fdf269b407d8db507b343c4fd36cc0a32c0f21216ed28493"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig2_turn_source.csv",
+      "bytes": 2667,
+      "sha256": "fc719ddd2a171c8df2e0352e2ed248980f510e3e3a03f65fb142bbce390a6c7d"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig3_shear.png",
+      "bytes": 125001,
+      "sha256": "c79fde6aa6c2f2468f4307c2e205fb2144f99d987e6e404785d298fb47891926"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig3_shear_source.csv",
+      "bytes": 1750,
+      "sha256": "4b7aef76a29b5c23abec598856ca89bd15eeaa06b0d88d411a78a77745edd69f"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig3_shear_worse_source.csv",
+      "bytes": 78,
+      "sha256": "83f92f42e1a4ee87e1cdfa9864cb6d1cef5cf7a61af87e373c39802d909a004b"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig4_pairs.png",
+      "bytes": 80658,
+      "sha256": "4ff195f6581a087bff456fa17b83eac1964804c598728ca184e04bfaf5eda1ef"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/figures/fig4_pairs_source.csv",
+      "bytes": 2450,
+      "sha256": "4194188c2035ef3a8c20092d53e49927ba8c1a856fdeddef935f4cb9c4f4cfe2"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/model_loss_history.csv",
+      "bytes": 2412,
+      "sha256": "35b6971e86b69a479cea5581ae8790e2fa8cddd6b9c289899d2ca44b38c3395d"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/budget_checks_p4_27to1_reg_p10r2_fold1.json",
+      "bytes": 328,
+      "sha256": "e2b5ccd814c1c4be66feac710573c481c7d3e2cf877de64e17bfabe7cf28400e"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/budget_hourly_p4_27to1_reg_p10r2_fold1.csv",
+      "bytes": 612316,
+      "sha256": "f2f5f4a73318394a7423b2f225d5a50120dc754d42b4e715edf8fa40ffa2dc6d"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/budget_interior5_p4_27to1_reg_p10r2_fold1.csv",
+      "bytes": 506845,
+      "sha256": "0574779ded0e9b076fb4c1fdf25e44d056dac3b436c48b05d8a8ca59c9dddb74"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/budget_regions_p4_27to1_reg_p10r2_fold1.csv",
+      "bytes": 1848003,
+      "sha256": "5659a1674ec54e9a85ae8a48586f3bc9f9bb420f0b805ee6b14567de2b366254"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/p4_27to1_reg_p10r2_fold1_perhour.npz",
+      "bytes": 776165,
+      "sha256": "4e7bb0f6b3e018bee20e25474cf40587b2fa0cf13b2c488da73701e236349496"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/p4_27to1_reg_p10r2_fold1_summary.json",
+      "bytes": 3416,
+      "sha256": "5ed73cda0908518f7d97ca5c55cc80552e7cdbf075de73dfda414b0f9b736ea6"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold1/test/profiles_p4_27to1_reg_p10r2_fold1.csv",
+      "bytes": 1708462,
+      "sha256": "7e4008b44d3c2a06ae8e48c7ddea780979c75fca29e9a37abbc17a9cb78a6e62"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/model_loss_history.csv",
+      "bytes": 2255,
+      "sha256": "b796107b34ec9902012ba7f3825dba81f48cd1c6d715f0ebac3b6ee79dcbc5b7"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/budget_checks_p4_27to1_reg_p10r2_fold2.json",
+      "bytes": 329,
+      "sha256": "509bddc8415a58d9ca1c93bf4bf026b922dc7ede75f8072139ac047419aafe96"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/budget_hourly_p4_27to1_reg_p10r2_fold2.csv",
+      "bytes": 612632,
+      "sha256": "19c605cd51e2619d4b5f3ada516cbfc69a9be35e0fa100ad06cf2d3cd1a06577"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/budget_interior5_p4_27to1_reg_p10r2_fold2.csv",
+      "bytes": 506943,
+      "sha256": "7a6b89abcfe2d9c13154bc748196dfe71e5229199b347ea0b54838c853459a64"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/budget_regions_p4_27to1_reg_p10r2_fold2.csv",
+      "bytes": 1849339,
+      "sha256": "53255809944c013ad79910e8c5f61542b3a91cab157ea1fcdcf5fdab8b49de15"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/p4_27to1_reg_p10r2_fold2_perhour.npz",
+      "bytes": 868467,
+      "sha256": "e0e7b34def528dc5a7df3d25278513000304b1573b24e54a04d347ea2af541f9"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/p4_27to1_reg_p10r2_fold2_summary.json",
+      "bytes": 3401,
+      "sha256": "2cd90cc848210e7f37df04f280215d9f1ea5ebbd0aecfd510a5ac2af516a9b18"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold2/test/profiles_p4_27to1_reg_p10r2_fold2.csv",
+      "bytes": 1708817,
+      "sha256": "ab59e8fc5140307af1e7469d3ce9263d0795fc82cff8a5aa90c7e23a7e0da429"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/model_loss_history.csv",
+      "bytes": 2687,
+      "sha256": "a65fdb715c13e0998e421f0001e023ef08b93d046be836e621e05907555307e0"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/budget_checks_p4_27to1_reg_p10r2_fold3.json",
+      "bytes": 330,
+      "sha256": "fe7f9b42047b82c23aa8b8d9725eef0ccd01dca5c1f4b5b8292c545a8f7e9297"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/budget_hourly_p4_27to1_reg_p10r2_fold3.csv",
+      "bytes": 612358,
+      "sha256": "afea72d2ae951b81f61ffcd6bcf2625524f08f779e6e1f1f55b5e83960e41cf0"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/budget_interior5_p4_27to1_reg_p10r2_fold3.csv",
+      "bytes": 506995,
+      "sha256": "023de8d86cbbee3bf70fdb8f68abe6a94d7bcaac33dec7f6f49439a0713606ea"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/budget_regions_p4_27to1_reg_p10r2_fold3.csv",
+      "bytes": 1847873,
+      "sha256": "423178e636e646f71203812fe0ecf58d2aeced762a8d91cfda2c6267b660c4ab"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/p4_27to1_reg_p10r2_fold3_perhour.npz",
+      "bytes": 907811,
+      "sha256": "b60d459645394d2909360c0a1d19c1a033af192d418300eca72616e6c588926c"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/p4_27to1_reg_p10r2_fold3_summary.json",
+      "bytes": 3407,
+      "sha256": "02f406167a7f0caa2b26651b77df8288a6e40e1235efe63fab283ab3ab7b3862"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold3/test/profiles_p4_27to1_reg_p10r2_fold3.csv",
+      "bytes": 1708016,
+      "sha256": "559112d4c391acc28ea26f9502f58133384cce11a539698157b77476dcd356c3"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/model_loss_history.csv",
+      "bytes": 2459,
+      "sha256": "534cb983f0d370c570bdcb1457994ec75f125f199bfb9e51c06647ee0c79c192"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/budget_checks_p4_27to1_reg_p10r2_fold4.json",
+      "bytes": 329,
+      "sha256": "3c29a5435584566ff8a5459eadae160b9119ff852e5cf846259bbc1e86fb39c5"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/budget_hourly_p4_27to1_reg_p10r2_fold4.csv",
+      "bytes": 612796,
+      "sha256": "2422f80bf57800f7359d2d0d93d9926e4dd8d1f82ce96d84d038e1fff87b11ca"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/budget_interior5_p4_27to1_reg_p10r2_fold4.csv",
+      "bytes": 508149,
+      "sha256": "9c05c4b6cb426692859fc7ed51714666a95f75cd8f6bad1db7501ac8d92821b5"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/budget_regions_p4_27to1_reg_p10r2_fold4.csv",
+      "bytes": 1848826,
+      "sha256": "5661907896c876598b879b709b317d628ad59e7a14c360548afa4d3792318fad"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/p4_27to1_reg_p10r2_fold4_perhour.npz",
+      "bytes": 969973,
+      "sha256": "67bd38a8d12bec9675d3b9e47be41eec74c7d614ab0365f97b86c05a75bdd2a7"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/p4_27to1_reg_p10r2_fold4_summary.json",
+      "bytes": 3406,
+      "sha256": "8c0dff58940b25c09910f006c0bf156d921c8c7706801f61698d248331603897"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/fold4/test/profiles_p4_27to1_reg_p10r2_fold4.csv",
+      "bytes": 1707802,
+      "sha256": "cc2a7bed621f025bbfd283b1d42b4759ccbe30e14272dfdc6498d47b1d04563a"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/loaders.json",
+      "bytes": 1258,
+      "sha256": "82a51dc1cd3959911c1da542c91f3f18257b924dfa69681aa4b76d475ac682ca"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/loaders_train.json",
+      "bytes": 1258,
+      "sha256": "82a51dc1cd3959911c1da542c91f3f18257b924dfa69681aa4b76d475ac682ca"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/resources_before_train.txt",
+      "bytes": 128,
+      "sha256": "53cef5089cf2bff69b73d9b6e937fdd5480e24847d656102e588829eec5517c6"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/fold_metrics.csv",
+      "bytes": 9645,
+      "sha256": "a21e9df815ec02b7033c4d675fe83ac1906531e06ddfaf7925222f58dce73fc6"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/hourly_metrics.csv",
+      "bytes": 215165,
+      "sha256": "051ec798aed2cfacddd4f920f649b6348d34f9c38e1ae96b7df783547ea6db8a"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/interior5_metrics.csv",
+      "bytes": 5835,
+      "sha256": "192f3ccc8b8fa283f1a56034b70af2bcd1700495ce04c0fa956c69930c3441d5"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/pairs.csv",
+      "bytes": 138707,
+      "sha256": "db59e59792204033d21fa371f143e51193a5f5ee6d840ca0cfaf655095d6da00"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/pairs_covariates.csv",
+      "bytes": 18899,
+      "sha256": "cc8fb1d455a10b103410b00dd58d17527f491bdec67223eef81b3a9f9abca343"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/pairs_summary.csv",
+      "bytes": 2477,
+      "sha256": "4ab127aea9e86351f0e307932f969260a7bf14638111c538633502a97187f82b"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/profile_shear_check.csv",
+      "bytes": 6290,
+      "sha256": "75e504575655db55ec2e9d839e1d746ead691ed32bd1fd3c7af5d36ad17219da"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/round3_results_notes.json",
+      "bytes": 937,
+      "sha256": "77e4219084ce8e71ad6b2022f48dd3adf2680c064cd9719c4805ca44cf8f94ac"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/shear.csv",
+      "bytes": 48578,
+      "sha256": "234b406f999be3fa7661173fd78e45e0ca7b8f2345ec240817a5ec4bc6909f17"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/shear_checks.json",
+      "bytes": 990,
+      "sha256": "c325e3f661abbc6f8b08f8e6d2b2a41e9b123982d691e485c73fbbd56527d2e7"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/shear_directcheck.csv",
+      "bytes": 4406,
+      "sha256": "14f28ed4dc5c4cf81af010e001ca4d897c38939a963536508b79527538a265b4"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/shear_directcheck_summary.json",
+      "bytes": 990,
+      "sha256": "c325e3f661abbc6f8b08f8e6d2b2a41e9b123982d691e485c73fbbd56527d2e7"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/shear_worse_counts.csv",
+      "bytes": 944,
+      "sha256": "e437abf148658a8fbec216ac32f0858a06b35ad0a350c745b2a62afcbd10b16e"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/tenm_metrics.csv",
+      "bytes": 322,
+      "sha256": "2cbea8e880b653b0e26a28c208a862db5f0bdbc86febf3cc5c46d83ffacb9f67"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/turn.csv",
+      "bytes": 2003,
+      "sha256": "008461b5d395fcd30782ca9572733245f23d77d02805cab66bb3956069d56a4d"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/turn_confound_cells.csv",
+      "bytes": 1153,
+      "sha256": "a3427f7aebe34b09ab15a4a6b79cd7822e1c57a28b56a6d6fca0fca93fa8c993"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/results/turn_summary.csv",
+      "bytes": 361,
+      "sha256": "a967cfd5084e0b96d0fb10b79324229cd77e1baccfd3d8c553c4fe4cdbf3bfbf"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/training.sha256",
+      "bytes": 712,
+      "sha256": "d515479bef1db535118df87e6e1d06638148da811e0ae48bae35d703575f4d76"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/training_summary.csv",
+      "bytes": 830,
+      "sha256": "fc26e9f9632568e3e4692f4ef99cb7e358b5aa0308236f40bdb4a96a549893ed"
+    },
+    {
+      "path": "results/phase10/round3_20261231T115816Z/validation_summary.json",
+      "bytes": 2280,
+      "sha256": "7c19e2d60c1da41ecb4085016957eac3d250914796aa17112a110848036994ac"
+    },
+    {
+      "path": "scripts/outline/139_phase10_round3_results.py",
+      "bytes": 33808,
+      "sha256": "7f5f0ff6f321e3ad3f5a7c60071ce559b3c70f3593b9c45ffe0086b9ffc479ad"
+    },
+    {
+      "path": "scripts/outline/140_phase10_round3_direct_shear.py",
+      "bytes": 5708,
+      "sha256": "eb774b9941f7542ff536ea2017f7649de10a67a0f7bb76c7c28dbd40a8b83fdd"
+    },
+    {
+      "path": "scripts/outline/141_phase10_round3_diag.sh",
+      "bytes": 983,
+      "sha256": "bb5324d22814b46ec4ded5f5723ee62379a94f25b7434ea2c30d3c643bcd9212"
+    },
+    {
+      "path": "scripts/outline/142_phase10_round3_figures.py",
+      "bytes": 9851,
+      "sha256": "dcf5c6f859862b80f280314f412c1762f3ed4c3db7fd5fcc24fd8bcd4ecf46e0"
+    },
+    {
+      "path": "scripts/outline/143_phase10_round3_package.py",
+      "bytes": 6525,
+      "sha256": "1185f11fc9ac526dab4a742bcb8973ba0ef888a02be61fdb46212a0646e9a246"
+    }
+  ],
+  "excluded": [
+    "fold*/directcheck/diag/*.npz",
+    "*.log",
+    "weights",
+    "raw WRF fields",
+    "static grids"
+  ]
+}

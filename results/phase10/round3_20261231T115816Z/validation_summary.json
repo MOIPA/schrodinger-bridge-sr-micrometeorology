@@ -1,0 +1,112 @@
+{
+  "run": "results/phase10/round3_20261231T115816Z",
+  "checks": [
+    {
+      "name": "fold_metrics 4 fold rows",
+      "pass": true
+    },
+    {
+      "name": "fold_metrics 28 day rows",
+      "pass": true
+    },
+    {
+      "name": "each fold n_hours=168",
+      "pass": true
+    },
+    {
+      "name": "n_obs = 11880 * 8 * n_hours",
+      "pass": true
+    },
+    {
+      "name": "fold G positive",
+      "min": 22.535829093763297,
+      "max": 36.556981881277885,
+      "mean": 30.275586384762317,
+      "pass": true
+    },
+    {
+      "name": "28 day G positive",
+      "min": 2.401006596587718,
+      "max": 43.08136670796656,
+      "pass": true
+    },
+    {
+      "name": "28 day D_spatial positive",
+      "min": 0.1241850179853243,
+      "pass": true
+    },
+    {
+      "name": "decomposition closure 1",
+      "pass": true
+    },
+    {
+      "name": "decomposition closure 2",
+      "pass": true
+    },
+    {
+      "name": "hourly_metrics 672 rows",
+      "pass": true
+    },
+    {
+      "name": "turn n_valid and n_high totals",
+      "n_valid": 633,
+      "n_high": 154,
+      "pass": true
+    },
+    {
+      "name": "turn_summary has 3 rows",
+      "pass": true
+    },
+    {
+      "name": "pairs_summary has 5 subsets",
+      "pass": true
+    },
+    {
+      "name": "shear has 340 rows",
+      "pass": true
+    },
+    {
+      "name": "interior5 32 rows / tenm 4 rows",
+      "pass": true
+    },
+    {
+      "name": "profile_shear_check 56 rows",
+      "pass": true
+    },
+    {
+      "name": "fold1 budget_checks counts",
+      "pass": true
+    },
+    {
+      "name": "fold2 budget_checks counts",
+      "pass": true
+    },
+    {
+      "name": "fold3 budget_checks counts",
+      "pass": true
+    },
+    {
+      "name": "fold4 budget_checks counts",
+      "pass": true
+    },
+    {
+      "name": "all closure max < 1e-12",
+      "max_abs_closure": 9.103828801926284e-15,
+      "pass": true
+    },
+    {
+      "name": "shear direct check passed",
+      "n_cases": 28,
+      "max_abs_diff": 3.687573582267234e-06,
+      "tolerance_abs": 1e-05,
+      "pass": true
+    },
+    {
+      "name": "profile shear check",
+      "max_rel_diff": 5.708882488604425e-16,
+      "pass": true
+    }
+  ],
+  "overall_pass": true,
+  "generated_utc": "2026-12-31T13:57:17.012112+00:00"
+}

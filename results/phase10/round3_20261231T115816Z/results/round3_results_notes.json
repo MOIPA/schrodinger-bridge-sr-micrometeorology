@@ -1,0 +1,28 @@
+{
+  "run": ".",
+  "rows": {
+    "fold_metrics": 32,
+    "hourly_metrics": 672,
+    "turn": 8,
+    "pairs": 288,
+    "shear": 340,
+    "interior5_metrics": 32,
+    "tenm_metrics": 4,
+    "profile_shear_check": 56
+  },
+  "folds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "primary": "27->1 km seed 78269; 8 levels (30-500 m); all domain",
+  "b2": "not computed: optional in round3.md; B1 recomputed from fold_b1_bias.csv",
+  "interior5": "same eight-level metrics on the pre-registered interior5 mask (n=9790/hour)",
+  "tenm": "single-column sensitivity from acc_y0/acc_agl level 0; not part of the eight-level main metric",
+  "profile_shear_check_max_rel_diff": 5.708882488604425e-16,
+  "profile_shear_check_max_rho_abs_diff": 4.996003610813204e-16,
+  "note": "All contrasts are descriptive; no independent-event p-values.",
+  "day_equal_pair_weight": true,
+  "field_projection": "dot=alignment/2 - dc*(-dbar), r=base_spatial, c=cost-|dc|^2"
+}

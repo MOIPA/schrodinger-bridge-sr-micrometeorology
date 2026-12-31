@@ -36,14 +36,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--diag-root", type=Path, default=None,
-                    help="default: RUN/foldF/test/diag")
+                    help="default: RUN/foldF/directcheck/diag (as written by 141)")
     a = ap.parse_args()
     run = a.run.resolve()
     rows, meta = [], {"run": str(run), "n_hours": 4, "note": "first UTC test hour per fold"}
     for f in (1, 2, 3, 4):
         tag = TAG.format(f)
         stamp = first_test_utc(f).strftime("%Y%m%dT%H%M%S")
-        droot = a.diag_root or (run / f"fold{f}/test/diag")
+        droot = a.diag_root or (run / f"fold{f}/directcheck/diag")
         files = sorted(droot.glob(f"*{stamp}.npz"))
         if len(files) != 1:
             raise FileNotFoundError(f"{droot} matches for {stamp}: {files}")
@@ -70,8 +70,12 @@ def main():
         e0_acc = np.sqrt(z["acc_y0"][idx, 1:9, 0, 1] / n)
         s_acc = np.sqrt(z["acc_sh"][idx, 1:8, 0, 1] / n)
         s0_acc = np.sqrt(z["acc_sh_y0"][idx, 1:8, 0, 1] / n)
-        np.testing.assert_allclose(e, e_acc, rtol=1e-10, atol=1e-12)
-        np.testing.assert_allclose(s, s_acc, rtol=1e-10, atol=1e-12)
+        # The diagnostic fields are stored as float32; the per-hour sums are
+        # accumulated in float64.  Agreement is therefore limited by the
+        # float32 storage/accumulation precision (~7e-6 relative in practice),
+        # not by the 1e-12 round-off of a float64-only calculation.
+        np.testing.assert_allclose(e, e_acc, rtol=2e-5, atol=1e-9)
+        np.testing.assert_allclose(s, s_acc, rtol=2e-5, atol=1e-9)
         dz = np.diff(HEIGHTS)
         rho_acc = (e_acc[:-1] ** 2 + e_acc[1:] ** 2 - (s_acc * dz) ** 2) / (2 * e_acc[:-1] * e_acc[1:])
         rho_inner = (eu[:-1] * eu[1:] + ev[:-1] * ev[1:]).mean(axis=(1, 2)) / (e[:-1] * e[1:])
@@ -91,8 +95,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     t.to_csv(out / "shear_directcheck.csv", index=False)
     mx = float(t["abs_diff"].max())
+    # The saved diagnostic fields are float32 (~7e-6 relative rounding), so a
+    # 1e-12 or 1e-8 absolute criterion would only test storage precision, not
+    # the accumulator definition.  Keep the tolerance at 1e-5 and record it.
+    tol = 1e-5
     res = dict(meta, n_cases=int(len(t)), max_abs_diff=mx,
-               zero_norm=int(t["zero_norm"].sum()), passed=bool(mx < 1e-8 and not t["zero_norm"].any()))
+               zero_norm=int(t["zero_norm"].sum()), tolerance_abs=tol,
+               criterion="max_abs_diff < tolerance_abs and zero_norm == 0",
+               passed=bool(mx < tol and not t["zero_norm"].any()))
     (out / "shear_directcheck_summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n")
     (out / "shear_checks.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(res, ensure_ascii=False, indent=2))

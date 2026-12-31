@@ -1,0 +1,46 @@
+[
+  {
+    "fold": 1,
+    "tag": "p4_27to1_reg_p10r2_fold1",
+    "config_sha": "3721f7855b4aa80da659f64df2f02295ad11fc6de3f7b34caf2a52f840825dfb",
+    "static_sha": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+    "counts": {
+      "train": 480,
+      "valid": 48,
+      "test": 168
+    }
+  },
+  {
+    "fold": 2,
+    "tag": "p4_27to1_reg_p10r2_fold2",
+    "config_sha": "be7b3d7fbaeeb78c312574081878fcb95065ce075c48c9a87790ac58bfa38937",
+    "static_sha": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+    "counts": {
+      "train": 432,
+      "valid": 72,
+      "test": 168
+    }
+  },
+  {
+    "fold": 3,
+    "tag": "p4_27to1_reg_p10r2_fold3",
+    "config_sha": "6c68db1ceadce2b1ef51a843c8d7f0138a8351f99f447eab0074274f155881d7",
+    "static_sha": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+    "counts": {
+      "train": 432,
+      "valid": 72,
+      "test": 168
+    }
+  },
+  {
+    "fold": 4,
+    "tag": "p4_27to1_reg_p10r2_fold4",
+    "config_sha": "8f3155e6c05be7ef97ecb01056d43af4c43a752bd078d3763232919a654e9804",
+    "static_sha": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+    "counts": {
+      "train": 456,
+      "valid": 72,
+      "test": 168
+    }
+  }
+]

@@ -68,9 +68,12 @@ def fold_metrics(run: Path):
             mod = float(np.sqrt(wmean(g["model_total"], w)))
             # accumulator cross-check on fold rows
             if scope == "fold":
-                n = z["acc_y0"][:, :, 0, 0].sum()
-                b0z = float(np.sqrt(z["acc_y0"][:, :, 0, 1].sum() / n))
-                mz = float(np.sqrt(z["acc_agl"][:, :, 0, 1].sum() / n))
+                # Compare with the eight MAIN_LEVELS (30-500 m, indices 1:9),
+                # all-domain stratum 0 only; the full array also holds the
+                # 10 m level, 1000 m level and the ten availability strata.
+                n = z["acc_y0"][:, 1:9, 0, 0].sum()
+                b0z = float(np.sqrt(z["acc_y0"][:, 1:9, 0, 1].sum() / n))
+                mz = float(np.sqrt(z["acc_agl"][:, 1:9, 0, 1].sum() / n))
                 np.testing.assert_allclose([b0, mod], [b0z, mz], atol=1e-12)
             vals = {}
             for name, col in {
@@ -131,6 +134,88 @@ def hourly_table(run: Path):
     out = pd.concat(parts, ignore_index=True)
     assert len(out) == 672 and out["utc"].nunique() == 672
     return out
+
+
+def interior_metrics(run: Path):
+    """Required sensitivity: same eight-level skill on the interior5 mask."""
+    rows = []
+    for f in FOLDS:
+        p = pd.read_csv(
+            run / f"fold{f}" / "test" / f"budget_interior5_{tag(f)}.csv",
+            parse_dates=["utc"],
+        )
+        assert len(p) == 168 * 8
+        assert (p["km"] == 27).all() and (p["seed"] == 78269).all()
+        assert (p["n"] == 9790).all() and (p["region"] == "interior5").all()
+        parts = [("fold", "ALL", p)]
+        for date, g in p.groupby(p["utc"].dt.strftime("%Y-%m-%d"), sort=True):
+            parts.append(("day", date, g))
+        for scope, date, g in parts:
+            w = g["n"].to_numpy()
+            b0 = float(np.sqrt(wmean(g["base_total"], w)))
+            mod = float(np.sqrt(wmean(g["model_total"], w)))
+            rows.append({
+                "scope": scope, "fold": f,
+                "utc_date": date if scope == "day" else "ALL",
+                "n_hours": int(g["utc"].nunique()), "n_obs": int(g["n"].sum()),
+                "rmse_b0": b0, "rmse_model": mod,
+                "G_pct": 100.0 * (1 - mod / b0),
+                "D": wmean(g["saved_total"], w),
+                "D_uniform": wmean(g["saved_uniform"], w),
+                "D_spatial": wmean(g["saved_spatial"], w),
+                "D_speed": wmean(g["saved_magnitude"], w),
+                "D_turning": wmean(g["saved_turning"], w),
+            })
+    return pd.DataFrame(rows)
+
+
+def ten_m_metrics(run: Path):
+    """Required single-column 10 m result, excluded from the eight-level main metric."""
+    rows = []
+    for f in FOLDS:
+        _, z, _ = read_eval(run, f)
+        n = z["acc_y0"][:, 0, 0, 0].sum()
+        assert n == z["acc_agl"][:, 0, 0, 0].sum()
+        b0 = float(np.sqrt(z["acc_y0"][:, 0, 0, 1].sum() / n))
+        mod = float(np.sqrt(z["acc_agl"][:, 0, 0, 1].sum() / n))
+        rows.append({"fold": f, "n_hours": int(len(z["hours"])), "n_obs": int(n),
+                     "rmse_b0": b0, "rmse_model": mod,
+                     "G_pct": 100.0 * (1 - mod / b0)})
+    return pd.DataFrame(rows)
+
+
+def profile_shear_check(run: Path, shear: pd.DataFrame):
+    """Recover the 136 profile identity (e, s -> error cosine) from accumulators.
+
+    The legacy profiles_*.csv ``shear`` rows are magnitude errors of the shear
+    vector (see 84_ensemble_eval.py), not the vector shear SSE, so they cannot
+    be used for this check.  The vector accumulators acc_sh/acc_sh_y0 and the
+    level-vector accumulators acc_agl/acc_y0 share the exact same masks.
+    """
+    rows = []
+    for f in FOLDS:
+        _, z, _ = read_eval(run, f)
+        e0 = np.sqrt(z["acc_y0"][:, 1:9, 0, 1].sum(0) / z["acc_y0"][:, 1:9, 0, 0].sum(0))
+        e = np.sqrt(z["acc_agl"][:, 1:9, 0, 1].sum(0) / z["acc_agl"][:, 1:9, 0, 0].sum(0))
+        s0 = np.sqrt(z["acc_sh_y0"][:, 1:8, 0, 1].sum(0) / z["acc_sh_y0"][:, 1:8, 0, 0].sum(0))
+        s = np.sqrt(z["acc_sh"][:, 1:8, 0, 1].sum(0) / z["acc_sh"][:, 1:8, 0, 0].sum(0))
+        table = shear[(shear["scope"] == "fold") & (shear["fold"] == f)]
+        for ref, ev, sv, acc_name in (("y0", e0, s0, "B0_shear"), ("model", e, s, "model_shear")):
+            for j, pair in enumerate(PAIRS):
+                t = table[table["pair"] == pair].iloc[0]
+                rho = (ev[j] ** 2 + ev[j + 1] ** 2 - (sv[j] * np.diff(HEIGHTS)[j]) ** 2) \
+                    / (2 * ev[j] * ev[j + 1])
+                rows.append({
+                    "fold": f, "pair": pair, "reference": ref,
+                    "formula_shear": float(sv[j]), "table_shear": float(t[acc_name]),
+                    "rel_diff": float(abs(sv[j] - t[acc_name]) / t[acc_name]),
+                    "rho_formula": float(rho),
+                    "rho_table": float(t["error_cosine"]) if ref == "model" else np.nan,
+                    "rho_abs_diff": (float(abs(rho - t["error_cosine"]))
+                                     if ref == "model" else np.nan),
+                })
+    assert np.isfinite(np.asarray(rows[0]["rho_formula"], dtype=float))
+    return pd.DataFrame(rows)
 
 
 def _lodo(dates, values, groups):
@@ -540,11 +625,25 @@ def main():
     shear, scount = shear_analysis(run)
     shear.to_csv(out / "shear.csv", index=False)
     scount.to_csv(out / "shear_worse_counts.csv", index=False)
+    im = interior_metrics(run)
+    im.to_csv(out / "interior5_metrics.csv", index=False)
+    tm = ten_m_metrics(run)
+    tm.to_csv(out / "tenm_metrics.csv", index=False)
+    psc = profile_shear_check(run, shear)
+    psc.to_csv(out / "profile_shear_check.csv", index=False)
+    assert psc["rel_diff"].max() < 1e-5
+    assert psc["rho_abs_diff"].max() < 1e-5
     notes = dict(
         run=str(run), rows=dict(fold_metrics=len(fm), hourly_metrics=len(hourly),
-                               turn=len(turn), pairs=len(pairs), shear=len(shear)),
+                               turn=len(turn), pairs=len(pairs), shear=len(shear),
+                               interior5_metrics=len(im), tenm_metrics=len(tm),
+                               profile_shear_check=len(psc)),
         folds=FOLDS, primary="27->1 km seed 78269; 8 levels (30-500 m); all domain",
         b2="not computed: optional in round3.md; B1 recomputed from fold_b1_bias.csv",
+        interior5="same eight-level metrics on the pre-registered interior5 mask (n=9790/hour)",
+        tenm="single-column sensitivity from acc_y0/acc_agl level 0; not part of the eight-level main metric",
+        profile_shear_check_max_rel_diff=float(psc["rel_diff"].max()),
+        profile_shear_check_max_rho_abs_diff=float(psc["rho_abs_diff"].max()),
         note="All contrasts are descriptive; no independent-event p-values.",
         day_equal_pair_weight=True,
         field_projection="dot=alignment/2 - dc*(-dbar), r=base_spatial, c=cost-|dc|^2",

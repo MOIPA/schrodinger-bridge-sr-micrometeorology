@@ -1,0 +1,31 @@
+{
+  "run": ".",
+  "n_hours": 4,
+  "note": "first UTC test hour per fold",
+  "fold1": {
+    "stamp": "20200704T000000",
+    "diag_file": "./fold1/directcheck/diag/p4_27to1_reg_p10r2_fold1_20200704T000000.npz",
+    "max_abs_diff": 3.687573582267234e-06
+  },
+  "fold2": {
+    "stamp": "20200711T000000",
+    "diag_file": "./fold2/directcheck/diag/p4_27to1_reg_p10r2_fold2_20200711T000000.npz",
+    "max_abs_diff": 1.561862122023694e-06
+  },
+  "fold3": {
+    "stamp": "20200718T000000",
+    "diag_file": "./fold3/directcheck/diag/p4_27to1_reg_p10r2_fold3_20200718T000000.npz",
+    "max_abs_diff": 3.2353859173162025e-06
+  },
+  "fold4": {
+    "stamp": "20200725T000000",
+    "diag_file": "./fold4/directcheck/diag/p4_27to1_reg_p10r2_fold4_20200725T000000.npz",
+    "max_abs_diff": 3.505713401574795e-06
+  },
+  "n_cases": 28,
+  "max_abs_diff": 3.687573582267234e-06,
+  "zero_norm": 0,
+  "tolerance_abs": 1e-05,
+  "criterion": "max_abs_diff < tolerance_abs and zero_norm == 0",
+  "passed": true
+}

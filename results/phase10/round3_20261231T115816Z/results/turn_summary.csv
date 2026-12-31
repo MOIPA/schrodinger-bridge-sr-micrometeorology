@@ -1,0 +1,4 @@
+label_source,summary,n_folds,mean_delta,loo_fold_min,loo_fold_max,n_negative,adjusted_delta
+d02_myj,fold_equal_weight,4,0.06618889947778597,-0.052568109927941066,0.19819757729613185,1.0,0.0458977772243858
+d01_myj,fold_equal_weight,4,0.05297771743591553,-0.06575327223923821,0.1857302885193823,1.0,
+d02_myj,pooled_hours_diagnostic_only,4,0.11737553079436713,,,,
