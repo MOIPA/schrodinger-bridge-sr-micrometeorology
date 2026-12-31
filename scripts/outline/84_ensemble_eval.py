@@ -136,7 +136,10 @@ def predictor_two_step(reg, corrector, n_samples, steps, base_seed):
 
 def tag_paths(tag, cfg_root="configs/深圳", ck_root=None):
     """tag -> (config, checkpoint);p2_ 走 phase2,p4_ 走 phase4,p5_ 走 phase5,其余走 phase3_arch。"""
-    if tag.startswith("p2_"):
+    fold = re.fullmatch(r"p4_27to1_reg_p10r2_fold([1-4])", tag)
+    if fold:
+        phase = os.path.join("phase10_round2", "fold" + fold.group(1))
+    elif tag.startswith("p2_"):
         phase = "phase2"
     elif tag.startswith("p4_"):
         phase = "phase4"          # 阶段 4 跨分辨率:27->1 / 3->1 km

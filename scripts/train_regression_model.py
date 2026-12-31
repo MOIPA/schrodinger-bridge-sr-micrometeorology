@@ -177,7 +177,7 @@ if __name__ == "__main__":
         set_seeds(config.train.seed + start_epoch)  # Offset seed by start_epoch
         start_time = time.time()
 
-        for epoch in tqdm(range(start_epoch, config.train.epochs + 1)):
+        for epoch in tqdm(range(start_epoch, config.train.epochs)):
             _time = time.time()
             logger.info(f"Epoch {epoch+1} / {config.train.epochs}")
 
@@ -291,3 +291,4 @@ if __name__ == "__main__":
         logger.info("*" * 50 + "\n")
         logger.error(e)
         logger.error(traceback.format_exc())
+        raise

@@ -20,20 +20,28 @@ def _hour_key(basename):
 
 
 def split_paths_by_manifest(paths, manifest_path):
-    """split.json 的 hours.{train,valid,test} -> {kind: [paths]}。"""
+    """Partition by UTC hour. Only explicitly embargoed hours may be skipped."""
     with open(manifest_path) as f:
         manifest = json.load(f)
-    hour_sets = {k: set(h[:13] for h in v) for k, v in manifest['hours'].items()}
     out = {'train': [], 'valid': [], 'test': []}
+    owner = {}
+    for kind, hours in manifest['hours'].items():
+        if kind not in out:
+            raise ValueError(f"Unexpected split: {kind}")
+        for stamp in hours:
+            key = stamp[:13]
+            if key in owner and owner[key] != kind:
+                raise ValueError(f"Hour belongs to multiple splits: {key}")
+            owner[key] = kind
+    excluded = {h[:13] for h in manifest.get('excluded_hours', [])}
+    conflict = excluded.intersection(owner)
+    if conflict:
+        raise ValueError(f"Excluded hour assigned to a split: {min(conflict)}")
     unmatched = []
-    for p in paths:
-        hk = _hour_key(p)
-        placed = False
-        for kind, hs in hour_sets.items():
-            if hk in hs:
-                out[kind].append(p)
-                placed = True
-                break
-        if not placed:
-            unmatched.append(p)
+    for path in paths:
+        key = _hour_key(path)
+        if key in owner:
+            out[owner[key]].append(path)
+        elif key not in excluded:
+            unmatched.append(path)
     return out, unmatched
