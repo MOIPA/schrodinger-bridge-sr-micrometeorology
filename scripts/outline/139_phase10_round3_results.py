@@ -103,7 +103,9 @@ def fold_metrics(run: Path):
                 "D_magnitude": vals["D_speed"], "D_direction": vals["D_turning"],
                 "rmse_b1": b1_rmse,
                 "G_b1_pct": 100.0 * (1 - b1_rmse / b0),
-                "D_b1": wmean(b1 - g["model_total"], w),
+                # b1 carries the merge's RangeIndex while g keeps the original
+                # index labels after groupby; align by position, not by label.
+                "D_b1": wmean(b1.to_numpy() - g["model_total"].to_numpy(), w),
                 "B1_minus_B0_rmse": b1_rmse - b0,
             })
     return pd.DataFrame(rows)
@@ -500,10 +502,10 @@ def shear_analysis(run: Path):
     E0C = np.concatenate([x["e0"] for x in frames])
     SC = np.concatenate([x["s"] for x in frames])
     S0C = np.concatenate([x["s0"] for x in frames])
-    DC = np.concatenate([x["hours"] for x in frames]).strftime("%Y-%m-%d")
-    dates = pd.to_datetime(DC)
+    DC = pd.to_datetime(np.concatenate([np.asarray(x["hours"]) for x in frames])).strftime("%Y-%m-%d")
+    dates = pd.DatetimeIndex(pd.to_datetime(DC))
     allrows += _shear_table(EC, E0C, SC, S0C, "all28", 0, "ALL")
-    keep22 = ~dates.day.isin(SIX_DAYS).to_numpy()
+    keep22 = ~np.isin(np.asarray(dates.day), list(SIX_DAYS))
     allrows += _shear_table(EC[keep22], E0C[keep22], SC[keep22], S0C[keep22],
                             "day22", 0, "ALL")
     for scope, sel in (("all28", np.ones(len(EC), dtype=bool)), ("day22", keep22)):
