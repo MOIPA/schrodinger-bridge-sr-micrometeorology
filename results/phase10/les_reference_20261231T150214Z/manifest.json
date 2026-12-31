@@ -1,0 +1,147 @@
+{
+ "task": "phase10 B: same model, alternate simulated reference (25 h, fold 4)",
+ "branch": "experiment/phase10-les-reference",
+ "head_at_manifest": "0e38e80589dd1a85890011a116f30b396deb3dca",
+ "base_commit": "b8e8bbc",
+ "freeze_commit": "0e38e80589dd1a85890011a116f30b396deb3dca",
+ "run_relative": "results/phase10/les_reference_20261231T150214Z",
+ "generated_utc": "2026-12-31T15:18:36.698448+00:00",
+ "n_files": 25,
+ "manifest_self_excluded": true,
+ "files": [
+  {
+   "path": "docs/phase10/les_reference_report.md",
+   "bytes": 12830,
+   "sha256": "d11affd9a4e9ed0ef9b1b7d8ba362abcbe382a62618f961831dfd719e51d55e3"
+  },
+  {
+   "path": "docs/phase10/les_reference_execution.md",
+   "bytes": 2014,
+   "sha256": "28742df4da86f9245d3a58e6ea60c78431c5eaae02516e54028f453c02e06dbc"
+  },
+  {
+   "path": "docs/phase10/les_reference_freeze.md",
+   "bytes": 4332,
+   "sha256": "6f2cc31dd8ba0d328735f386caf5a215c2d8c2388c827f3a2dda102b760ae869"
+  },
+  {
+   "path": "scripts/outline/145_phase10_les_reference_identity.py",
+   "bytes": 8670,
+   "sha256": "f2f1cb54acb02625d694f0cbc9d078480d43d98aa7008d565daaf29d20082824"
+  },
+  {
+   "path": "scripts/outline/146_phase10_les_reference_compare.py",
+   "bytes": 21121,
+   "sha256": "9b8543a246319ccd2842a03d0611d824ab2e39f976325735860fa4b1bda4130e"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/REPORT.md",
+   "bytes": 12830,
+   "sha256": "d11affd9a4e9ed0ef9b1b7d8ba362abcbe382a62618f961831dfd719e51d55e3"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/commands.sh",
+   "bytes": 1869,
+   "sha256": "195d5aa9b020669bed391d460bd4d48bd957803f7b6d934d1226fd6877fe9532"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/code.txt",
+   "bytes": 41,
+   "sha256": "0daebab991c2439c926785e6a39fd90ab17c05013cca4bafe7591f1823b746ef"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/inference_done_utc.txt",
+   "bytes": 17,
+   "sha256": "3832b8a8cb8dc6db5523cdb8b3d5556e057c5702b040fa1b990016085811176c"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_checks.json",
+   "bytes": 1616,
+   "sha256": "68ea281898e62b66ace1b26181d341fe2147b270942f3668a62e9b55e948edb2"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_counts_by_pair.csv",
+   "bytes": 1497,
+   "sha256": "ff7bacd4766100cd3fb953175d19e425f8ede59ba87ef7230681c5a3cccfaf00"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_counts_overall.csv",
+   "bytes": 313,
+   "sha256": "331f0ffdd62b2f9dd842e871f9ba4f08e232e6afde5a10dd10c744f247a5b33e"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_coverage.csv",
+   "bytes": 1613,
+   "sha256": "7d11fcef7b30a114f7c6e0d8aba61058de7890c65e49429a7e832456a41e6176"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_geometry.json",
+   "bytes": 422,
+   "sha256": "53ac711f31856adedfbca593bc5e1966c82fb4aff23af4d0b68f46e218790b77"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_hourly_level.csv",
+   "bytes": 307397,
+   "sha256": "32acb664f2627599103df65b48c005eabc1e4a1a0fbb945213b7b22b712c416c"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_hourly_pair.csv",
+   "bytes": 302350,
+   "sha256": "5806811288b4f2a2faa584d17c45bdf430d9a80593139ffd80d7fc639da8adb0"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_level_summary.csv",
+   "bytes": 4114,
+   "sha256": "2ea35093596fd3574ce797d319008f8c19f0d3cbaf42b6a1b836c5aeb411915f"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_pair_summary.csv",
+   "bytes": 3896,
+   "sha256": "5da13038b134d877bb0a51d430b0b41ea152b1e2e225abbd5b91732fbdc58e3c"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_pool_summary.csv",
+   "bytes": 1385,
+   "sha256": "7e5f69f3f62350e7719776ab03963d0d93ed9a05ec1314905c195d027ffd2a7f"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/reference/les_reference_pool_summary_wind.csv",
+   "bytes": 1378,
+   "sha256": "0ea93d1054d5c42a09d7fd7cd0f6f49516d64fbed0a47f2d38d53ece73b8b62b"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/identity/les_reference_identity_aggregate.csv",
+   "bytes": 895,
+   "sha256": "327c30340626cf1712519e51823bc70f5609461e29928562b36b209dcc73a509"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/identity/les_reference_identity_checks.json",
+   "bytes": 205,
+   "sha256": "427218feec82d80114f85077fe70b7db32aab283a774a56a8ea3576a00c90543"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/identity/les_reference_identity_cosine.csv",
+   "bytes": 289366,
+   "sha256": "195ff2e386147ef665bf4451b84c361c72c59afb025a811b40e732bf4044b094"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/identity/les_reference_identity_rmse.csv",
+   "bytes": 322436,
+   "sha256": "679dd499d685474bc8c53bc2bb7671d0c24f3bc1d00de889ef0e27fd5a359556"
+  },
+  {
+   "path": "results/phase10/les_reference_20261231T150214Z/identity/les_reference_identity_summary.csv",
+   "bytes": 3417,
+   "sha256": "7ed4740b437c83b39aa805bdb6dadd588b41c139c1680f2436a8d0e535a0857d"
+  }
+ ],
+ "excluded": [
+  "fold*/diag/*.npz",
+  "fold*/*perhour.npz",
+  "fold*/*summary.json",
+  "fold*/eval.log",
+  "checkpoints / weights",
+  "full server logs",
+  "private paths"
+ ]
+}

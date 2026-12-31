@@ -1,0 +1,6 @@
+reference,n_hours,n_obs,n_both_improve,n_both_improve_and_shear_worsen,n_both_improve_1pct,n_both_improve_1pct_and_shear_worsen_1pct
+les_agg,175,137200,36,17,33,14
+main_common,175,137200,68,58,67,53
+main_common_nearest,175,137200,68,58,67,53
+main_full,175,2079000,111,82,108,74
+paired_d04,175,2079000,88,54,83,47

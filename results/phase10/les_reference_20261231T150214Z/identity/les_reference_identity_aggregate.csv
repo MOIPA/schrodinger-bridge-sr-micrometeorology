@@ -1,0 +1,12 @@
+comparison,kind,n_checks,fail_strict,max_abs,max_rel,pass
+float64_cos_formula_vs_direct_inner,identity,4,0,4.440892098500626e-16,,4
+new_formal_acc_vs_old_test_acc,cosine,1218,0,0.0,,1218
+new_formal_acc_vs_old_test_acc,rmse,1392,0,0.0,0.0,1392
+new_formal_diag_vs_old_direct_diag,cosine,28,26,3.6794842458443e-06,,2
+new_formal_diag_vs_old_direct_diag,rmse,32,32,5.4781362304190395e-06,6.693567635561453e-06,0
+new_formal_diag_vs_same_pass_acc,cosine,1218,107,4.6718880541973824e-08,,1111
+new_formal_diag_vs_same_pass_acc,rmse,1392,1389,1.1385660014795462e-07,6.06985036099551e-08,3
+old_direct_acc_vs_old_test_acc,cosine,28,26,3.684084508237539e-06,,2
+old_direct_acc_vs_old_test_acc,rmse,32,32,5.473983441528496e-06,6.688448714637547e-06,0
+old_direct_diag_vs_same_pass_acc,cosine,28,4,2.78971123424121e-08,,24
+old_direct_diag_vs_same_pass_acc,rmse,32,32,3.304479045951325e-08,4.58548551172725e-08,0
