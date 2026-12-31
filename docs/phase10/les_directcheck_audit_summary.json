@@ -1,0 +1,85 @@
+{
+  "note": "round-3 first UTC test hour per fold; 11 AGL levels -> 9 target levels -> 7 adjacent pairs",
+  "criterion_abs": 1e-08,
+  "criterion": "abs(cosine_reconstructed - cosine_direct) <= 1e-8 (original; not relaxed)",
+  "n_folds": 4,
+  "n_pairs_per_fold": 7,
+  "n_cases": 28,
+  "n_cells_per_level": 11880,
+  "n_levels": 11,
+  "n_target_levels": 9,
+  "n_pair": 7,
+  "batch_info": {
+    "folds": 4,
+    "hours_per_fold": 1,
+    "batch_size": 1,
+    "n_ensemble": 1,
+    "weights": "model",
+    "device": "cuda:0",
+    "stamps": [
+      "2020-07-04T00:00:00",
+      "2020-07-11T00:00:00",
+      "2020-07-18T00:00:00",
+      "2020-07-25T00:00:00"
+    ]
+  },
+  "overall": {
+    "max_diag_direct": 2.789711239792325e-08,
+    "max_diag_formal": 3.687573582267234e-06,
+    "max_direct_formal": 3.6840845082375395e-06,
+    "fail_diag_direct_1e8": 4,
+    "fail_diag_formal_1e8": 26,
+    "fail_direct_formal_1e8": 26
+  },
+  "supersedes": "round-3 shear_directcheck_summary.json used tolerance_abs=1e-5 and passed=true; that looser tolerance does not replace the 1e-8 criterion here",
+  "by_fold": [
+    {
+      "fold": 1,
+      "utc": "2020-07-04T00:00:00",
+      "n_cases": 7,
+      "n_cells": 11880,
+      "max_diag_direct": 3.48907402969445e-09,
+      "max_diag_formal": 3.687573582267234e-06,
+      "max_direct_formal": 3.6840845082375395e-06,
+      "fail_diag_direct_1e8": 0,
+      "fail_diag_formal_1e8": 6,
+      "fail_direct_formal_1e8": 6
+    },
+    {
+      "fold": 2,
+      "utc": "2020-07-11T00:00:00",
+      "n_cases": 7,
+      "n_cells": 11880,
+      "max_diag_direct": 2.789711239792325e-08,
+      "max_diag_formal": 1.561862122023694e-06,
+      "max_direct_formal": 1.5897592344216172e-06,
+      "fail_diag_direct_1e8": 1,
+      "fail_diag_formal_1e8": 7,
+      "fail_direct_formal_1e8": 7
+    },
+    {
+      "fold": 3,
+      "utc": "2020-07-18T00:00:00",
+      "n_cases": 7,
+      "n_cells": 11880,
+      "max_diag_direct": 1.9565110892516557e-08,
+      "max_diag_formal": 3.2353859173162025e-06,
+      "max_direct_formal": 3.215820806423686e-06,
+      "fail_diag_direct_1e8": 1,
+      "fail_diag_formal_1e8": 6,
+      "fail_direct_formal_1e8": 6
+    },
+    {
+      "fold": 4,
+      "utc": "2020-07-25T00:00:00",
+      "n_cases": 7,
+      "n_cells": 11880,
+      "max_diag_direct": 1.3927603736973992e-08,
+      "max_diag_formal": 3.505713401574795e-06,
+      "max_direct_formal": 3.519641005311769e-06,
+      "fail_diag_direct_1e8": 2,
+      "fail_diag_formal_1e8": 7,
+      "fail_direct_formal_1e8": 7
+    }
+  ]
+}
