@@ -1,0 +1,102 @@
+{
+  "base_commit": "13ee1857587ad3a3f182839f3cc4dddcb26fd818",
+  "branch": "experiment/phase10-v2-shear-run",
+  "role": "round37 frozen code/configs before run",
+  "config_changes": [
+    "data.return_agl_tables=True",
+    "train.loss.v2_shear_weight=0.05"
+  ],
+  "budget_gpu_minutes": 235,
+  "files": [
+    {
+      "path": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold1.yml",
+      "sha256": "139a14b07030073cc94645cbcb1ae395b13efe16fadc7fb66c53f558abcf1a17",
+      "bytes": 2600
+    },
+    {
+      "path": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold2.yml",
+      "sha256": "629cc4e502e7d885d465381fe966d3013d7524692cba70c11d16460588550229",
+      "bytes": 2600
+    },
+    {
+      "path": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold3.yml",
+      "sha256": "543ac163826b84d938e167570e2b357381b8bb6a6f6b874fbeb14fcd3ef6469d",
+      "bytes": 2600
+    },
+    {
+      "path": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold4.yml",
+      "sha256": "dc84cb92f0ef369ba65b98cc34f28958c556cc6a1c3080cf683bab52c519691b",
+      "bytes": 2600
+    },
+    {
+      "path": "scripts/outline/156_phase10_v2_shear_run_check.py",
+      "sha256": "edc257fc93a1a5c543cce8e7ff1d68abc14945ca80e4edeeefdbd538d400a6d5",
+      "bytes": 6872
+    },
+    {
+      "path": "scripts/outline/157_phase10_v2_shear_run.sh",
+      "sha256": "16d075ea4f5b6d4b866bc11504598a2c22af7608a0938db2e61e6e7483fff0f7",
+      "bytes": 4199
+    },
+    {
+      "path": "scripts/train_regression_model.py",
+      "sha256": "ae7de73d47bc5e728f2adea30132500b8845c14e7b838c80d15f9134f9bff4a4",
+      "bytes": 13828
+    },
+    {
+      "path": "scripts/outline/84_ensemble_eval.py",
+      "sha256": "7ecdde4782ec25861cebc8ca3f4542d027e2ca61dbf32aa45aa591ae8a1632b6",
+      "bytes": 46633
+    },
+    {
+      "path": "src/dl_train/v2_shear_loss.py",
+      "sha256": "ca28cd525c2482fe26df7e2bf69062193c034c1b0529cb6fe8c28ccd2c0adb87",
+      "bytes": 13979
+    },
+    {
+      "path": "src/dl_train/reg_optim_helper.py",
+      "sha256": "ca28fa97676f19d740ca7e1eedc37fd6cafb4003f083a18246d9bcdd22aaee50",
+      "bytes": 6100
+    },
+    {
+      "path": "src/dl_data/dataset_wind_canvas.py",
+      "sha256": "4c0f956a9ea4cfd34f8e103ee5233f892db0c0021bdf785bae4f27a03af582e5",
+      "bytes": 25732
+    },
+    {
+      "path": "src/dl_data/dataloader.py",
+      "sha256": "ca0aea02bc16c9b12165a4c42ee56ef24b2483b9d62040e8e74b65d829927991",
+      "bytes": 10932
+    },
+    {
+      "path": "src/dl_config/base_config.py",
+      "sha256": "4a4e9f85f43e1ac1e1058a1d19b7b538547d6049fcf360545a972890897987c0",
+      "bytes": 2690
+    },
+    {
+      "path": "src/dl_config/config_loader.py",
+      "sha256": "472a00cb794659a5b1bfc598b2eed1b69968c4bba94eb6fd22d8910571ef25f3",
+      "bytes": 2812
+    },
+    {
+      "path": "src/utils/random_crop.py",
+      "sha256": "ec7c8fcc888fb751c9223e1327ed58456bd1209944153391f228f399a3de75c6",
+      "bytes": 1135
+    },
+    {
+      "path": "scripts/outline/158_phase10_v2_shear_run_smoke.py",
+      "sha256": "ed37501369a0622df4297ff4a666e6b9febccd87ae253023376f0dbe2528b726",
+      "bytes": 5739
+    },
+    {
+      "path": "docs/phase10/v2_shear_run_freeze.md",
+      "sha256": "9414512ffd3519cbf9ed4fc9586ab1a4c98e9818a957aa2ad0634ac8971807b5",
+      "bytes": 2683
+    },
+    {
+      "path": "docs/phase10/v2_shear_run_config.diff",
+      "sha256": "05ff35d6675ceff485f131fa793ab61d998cbcbf12c2dcecced94e86a65e0920",
+      "bytes": 4048
+    }
+  ]
+}

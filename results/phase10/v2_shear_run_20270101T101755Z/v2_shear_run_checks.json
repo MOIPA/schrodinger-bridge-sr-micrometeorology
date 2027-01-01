@@ -1,0 +1,314 @@
+{
+  "n_checks": 76,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "fold1: 168 hours",
+      "pass": true
+    },
+    {
+      "name": "fold1: hours equal round3",
+      "pass": true
+    },
+    {
+      "name": "fold1: hours equal frozen split",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_agl finite",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_agl n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_sh finite",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_sh n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_sh_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold1: acc_sh_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold1: y0 and shear baseline unchanged",
+      "pass": true
+    },
+    {
+      "name": "fold1: summary n_hours",
+      "pass": true
+    },
+    {
+      "name": "fold1: budget counts",
+      "pass": true
+    },
+    {
+      "name": "fold1: budget closure < 1e-12",
+      "pass": true,
+      "max_abs_closure": 5.856426454897701e-15
+    },
+    {
+      "name": "fold1: 8-level n_obs == 168*8*11880",
+      "pass": true
+    },
+    {
+      "name": "fold1: loss history finite / <=150",
+      "pass": true
+    },
+    {
+      "name": "fold1: best epoch == 1 + argmin(valid)",
+      "pass": true
+    },
+    {
+      "name": "fold1: logged best matches history",
+      "pass": true
+    },
+    {
+      "name": "fold2: 168 hours",
+      "pass": true
+    },
+    {
+      "name": "fold2: hours equal round3",
+      "pass": true
+    },
+    {
+      "name": "fold2: hours equal frozen split",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_agl finite",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_agl n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_sh finite",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_sh n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_sh_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold2: acc_sh_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold2: y0 and shear baseline unchanged",
+      "pass": true
+    },
+    {
+      "name": "fold2: summary n_hours",
+      "pass": true
+    },
+    {
+      "name": "fold2: budget counts",
+      "pass": true
+    },
+    {
+      "name": "fold2: budget closure < 1e-12",
+      "pass": true,
+      "max_abs_closure": 4.6629367034256575e-15
+    },
+    {
+      "name": "fold2: 8-level n_obs == 168*8*11880",
+      "pass": true
+    },
+    {
+      "name": "fold2: loss history finite / <=150",
+      "pass": true
+    },
+    {
+      "name": "fold2: best epoch == 1 + argmin(valid)",
+      "pass": true
+    },
+    {
+      "name": "fold2: logged best matches history",
+      "pass": true
+    },
+    {
+      "name": "fold3: 168 hours",
+      "pass": true
+    },
+    {
+      "name": "fold3: hours equal round3",
+      "pass": true
+    },
+    {
+      "name": "fold3: hours equal frozen split",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_agl finite",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_agl n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_sh finite",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_sh n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_sh_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold3: acc_sh_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold3: y0 and shear baseline unchanged",
+      "pass": true
+    },
+    {
+      "name": "fold3: summary n_hours",
+      "pass": true
+    },
+    {
+      "name": "fold3: budget counts",
+      "pass": true
+    },
+    {
+      "name": "fold3: budget closure < 1e-12",
+      "pass": true,
+      "max_abs_closure": 3.7192471324942744e-15
+    },
+    {
+      "name": "fold3: 8-level n_obs == 168*8*11880",
+      "pass": true
+    },
+    {
+      "name": "fold3: loss history finite / <=150",
+      "pass": true
+    },
+    {
+      "name": "fold3: best epoch == 1 + argmin(valid)",
+      "pass": true
+    },
+    {
+      "name": "fold3: logged best matches history",
+      "pass": true
+    },
+    {
+      "name": "fold4: 168 hours",
+      "pass": true
+    },
+    {
+      "name": "fold4: hours equal round3",
+      "pass": true
+    },
+    {
+      "name": "fold4: hours equal frozen split",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_agl finite",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_agl n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_sh finite",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_sh n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_sh_y0 finite",
+      "pass": true
+    },
+    {
+      "name": "fold4: acc_sh_y0 n=11880",
+      "pass": true
+    },
+    {
+      "name": "fold4: y0 and shear baseline unchanged",
+      "pass": true
+    },
+    {
+      "name": "fold4: summary n_hours",
+      "pass": true
+    },
+    {
+      "name": "fold4: budget counts",
+      "pass": true
+    },
+    {
+      "name": "fold4: budget closure < 1e-12",
+      "pass": true,
+      "max_abs_closure": 9.103828801926284e-15
+    },
+    {
+      "name": "fold4: 8-level n_obs == 168*8*11880",
+      "pass": true
+    },
+    {
+      "name": "fold4: loss history finite / <=150",
+      "pass": true
+    },
+    {
+      "name": "fold4: best epoch == 1 + argmin(valid)",
+      "pass": true
+    },
+    {
+      "name": "fold4: logged best matches history",
+      "pass": true
+    }
+  ]
+}

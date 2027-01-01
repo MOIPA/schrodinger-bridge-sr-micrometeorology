@@ -1,0 +1,100 @@
+--- round3_fold1
++++ round37_fold1
+@@ -1,5 +1,5 @@
+ # Phase 10 round 2 D1 fold 1: derived from configs/深圳/phase4/config_wind_canvas_p4_27to1_reg.yml
+-# unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_27to1_reg_p10r2_fold1
++# round37 unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_v2shear27to1_fold1
+ # p4_27to1_reg — 阶段 4 T4.1 跨分辨率(27 km -> 1 km)
+ # 基座: configs/深圳/phase3_arch/config_wind_canvas_p3_arch_reg.yml (阶段 3 回归臂,73 层/23 层/同容量)
+ # 变更: 仅 data.coarse_dir / data.statics_dir / data.split_manifest 三行 -> d01
+@@ -57,6 +57,7 @@
+   missing_value: 0.0
+   dtype: float32
+   day_night_filter: all
++  return_agl_tables: true  # round37 only
+ loader:
+   batch_size: 2
+   dl_data_ver: wrf_3d_v2_canvas
+@@ -100,6 +101,7 @@
+   learning_rate: 0.0002
+   loss:
+     loss_name: L1
++    v2_shear_weight: 0.05  # round37 only
+   optim_name: AdamW
+   save_interval: 10
+   seed: 78269
+--- round3_fold2
++++ round37_fold2
+@@ -1,5 +1,5 @@
+ # Phase 10 round 2 D1 fold 2: derived from configs/深圳/phase4/config_wind_canvas_p4_27to1_reg.yml
+-# unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_27to1_reg_p10r2_fold2
++# round37 unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_v2shear27to1_fold2
+ # p4_27to1_reg — 阶段 4 T4.1 跨分辨率(27 km -> 1 km)
+ # 基座: configs/深圳/phase3_arch/config_wind_canvas_p3_arch_reg.yml (阶段 3 回归臂,73 层/23 层/同容量)
+ # 变更: 仅 data.coarse_dir / data.statics_dir / data.split_manifest 三行 -> d01
+@@ -57,6 +57,7 @@
+   missing_value: 0.0
+   dtype: float32
+   day_night_filter: all
++  return_agl_tables: true  # round37 only
+ loader:
+   batch_size: 2
+   dl_data_ver: wrf_3d_v2_canvas
+@@ -100,6 +101,7 @@
+   learning_rate: 0.0002
+   loss:
+     loss_name: L1
++    v2_shear_weight: 0.05  # round37 only
+   optim_name: AdamW
+   save_interval: 10
+   seed: 78269
+--- round3_fold3
++++ round37_fold3
+@@ -1,5 +1,5 @@
+ # Phase 10 round 2 D1 fold 3: derived from configs/深圳/phase4/config_wind_canvas_p4_27to1_reg.yml
+-# unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_27to1_reg_p10r2_fold3
++# round37 unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_v2shear27to1_fold3
+ # p4_27to1_reg — 阶段 4 T4.1 跨分辨率(27 km -> 1 km)
+ # 基座: configs/深圳/phase3_arch/config_wind_canvas_p3_arch_reg.yml (阶段 3 回归臂,73 层/23 层/同容量)
+ # 变更: 仅 data.coarse_dir / data.statics_dir / data.split_manifest 三行 -> d01
+@@ -57,6 +57,7 @@
+   missing_value: 0.0
+   dtype: float32
+   day_night_filter: all
++  return_agl_tables: true  # round37 only
+ loader:
+   batch_size: 2
+   dl_data_ver: wrf_3d_v2_canvas
+@@ -100,6 +101,7 @@
+   learning_rate: 0.0002
+   loss:
+     loss_name: L1
++    v2_shear_weight: 0.05  # round37 only
+   optim_name: AdamW
+   save_interval: 10
+   seed: 78269
+--- round3_fold4
++++ round37_fold4
+@@ -1,5 +1,5 @@
+ # Phase 10 round 2 D1 fold 4: derived from configs/深圳/phase4/config_wind_canvas_p4_27to1_reg.yml
+-# unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_27to1_reg_p10r2_fold4
++# round37 unique stem -> data/DL_result/ExperimentSchrodingerBridgeWindCanvas/config_wind_canvas_p4_v2shear27to1_fold4
+ # p4_27to1_reg — 阶段 4 T4.1 跨分辨率(27 km -> 1 km)
+ # 基座: configs/深圳/phase3_arch/config_wind_canvas_p3_arch_reg.yml (阶段 3 回归臂,73 层/23 层/同容量)
+ # 变更: 仅 data.coarse_dir / data.statics_dir / data.split_manifest 三行 -> d01
+@@ -57,6 +57,7 @@
+   missing_value: 0.0
+   dtype: float32
+   day_night_filter: all
++  return_agl_tables: true  # round37 only
+ loader:
+   batch_size: 2
+   dl_data_ver: wrf_3d_v2_canvas
+@@ -100,6 +101,7 @@
+   learning_rate: 0.0002
+   loss:
+     loss_name: L1
++    v2_shear_weight: 0.05  # round37 only
+   optim_name: AdamW
+   save_interval: 10
+   seed: 78269

@@ -1,0 +1,26 @@
+{
+  "method": "independent 24 h day-block bootstrap within each fold; resample 7 of 7 blocks per fold; average over 4 folds",
+  "n_boot": 5000,
+  "seed": 42,
+  "block_hours": 24,
+  "observed": {
+    "vec_delta_pp": -0.14997234022650652,
+    "shear7_delta_pp": 4.203316065944001
+  },
+  "vec_delta_pp": {
+    "mean": -0.1477456673530352,
+    "ci95": [
+      -0.5678810147519765,
+      0.2540257597544427
+    ],
+    "p_le_zero": 0.7582
+  },
+  "shear7_delta_pp": {
+    "mean": 4.231112754828711,
+    "ci95": [
+      3.7053039019969396,
+      4.82354172155755
+    ],
+    "p_le_zero": 0.0
+  }
+}

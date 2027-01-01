@@ -1,0 +1,62 @@
+{
+  "n_folds": 4,
+  "n_hours_per_fold": 168,
+  "definitions": {
+    "vec": "30-500 m, 8 AGL levels, u/v components, all valid region",
+    "shear7": "7 adjacent pairs 30-50 ... 300-500 m (indices 1:8)",
+    "shear8": "also includes 10-30 m (not in the v2 auxiliary loss)",
+    "G": "100 * (1 - RMSE_model / RMSE_interpolation)"
+  },
+  "fold_means": {
+    "fold": 2.5,
+    "n_hours": 168.0,
+    "best_epoch": 24.0,
+    "best_valid_loss": 0.16262354158485928,
+    "last_epoch": 64.0,
+    "train_minutes": 28.71958669324716,
+    "max_rss_MiB": 2692.759765625,
+    "vec_G_old_pct": 30.275586444486223,
+    "vec_G_new_pct": 30.125614104259718,
+    "vec_delta_pp": -0.14997234022650652,
+    "shear7_G_old_pct": 16.184492778286696,
+    "shear7_G_new_pct": 20.387808844230694,
+    "shear7_delta_pp": 4.203316065944001,
+    "shear8_G_old_pct": 52.25127378210001,
+    "shear8_G_new_pct": 53.34976150835794,
+    "shear8_delta_pp": 1.0984877262579413,
+    "vec_rmse_old": 1.074915262065067,
+    "vec_rmse_new": 1.0775166742569775,
+    "vec_y0_rmse": 1.5394384721579026,
+    "shear7_rmse_old": 0.006303995502736109,
+    "shear7_rmse_new": 0.005992040433327349,
+    "shear7_y0_rmse": 0.007498271160512775
+  },
+  "bootstrap": {
+    "method": "independent 24 h day-block bootstrap within each fold; resample 7 of 7 blocks per fold; average over 4 folds",
+    "n_boot": 5000,
+    "seed": 42,
+    "block_hours": 24,
+    "observed": {
+      "vec_delta_pp": -0.14997234022650652,
+      "shear7_delta_pp": 4.203316065944001
+    },
+    "vec_delta_pp": {
+      "mean": -0.1477456673530352,
+      "ci95": [
+        -0.5678810147519765,
+        0.2540257597544427
+      ],
+      "p_le_zero": 0.7582
+    },
+    "shear7_delta_pp": {
+      "mean": 4.231112754828711,
+      "ci95": [
+        3.7053039019969396,
+        4.82354172155755
+      ],
+      "p_le_zero": 0.0
+    }
+  },
+  "all_checks_pass": true,
+  "n_checks": 76
+}

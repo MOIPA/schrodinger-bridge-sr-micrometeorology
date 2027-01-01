@@ -1,0 +1,106 @@
+[
+  {
+    "fold": 1,
+    "config_sha256": "139a14b07030073cc94645cbcb1ae395b13efe16fadc7fb66c53f558abcf1a17",
+    "config": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold1.yml",
+    "split_sha256": "154317a7eddf7590b2da8cf38cc6cb2ebb566ccc1616f3149beaba8d7f604a40",
+    "normalize_sha256": "e12e1712a8d78aa8f8992cd492a849e49be6012e58c829ffd71e92606e88e949",
+    "counts": {
+      "train": 480,
+      "valid": 48,
+      "test": 168
+    },
+    "scanned": {
+      "train": 480,
+      "valid": 48
+    },
+    "crop_first": {
+      "train": [
+        1,
+        3
+      ],
+      "valid": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "config_sha256": "629cc4e502e7d885d465381fe966d3013d7524692cba70c11d16460588550229",
+    "config": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold2.yml",
+    "split_sha256": "6c430a855fa4d9877a8caec610b6ab453233305a6eaa21a1a21492ff5b769796",
+    "normalize_sha256": "120124092659da9168de919238e77d05e5fc8c6f9ff8e243703ff3617fdde3d6",
+    "counts": {
+      "train": 432,
+      "valid": 72,
+      "test": 168
+    },
+    "scanned": {
+      "train": 432,
+      "valid": 72
+    },
+    "crop_first": {
+      "train": [
+        3,
+        4
+      ],
+      "valid": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "config_sha256": "543ac163826b84d938e167570e2b357381b8bb6a6f6b874fbeb14fcd3ef6469d",
+    "config": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold3.yml",
+    "split_sha256": "134e1c07ee57686a285301c135b3928322cf564ad365060d6c1968c608c6bcca",
+    "normalize_sha256": "87de572dd20fdfc69f36f7a5cf9b69d865262f43ccbaa63f5de51bf9a50dbd5a",
+    "counts": {
+      "train": 432,
+      "valid": 72,
+      "test": 168
+    },
+    "scanned": {
+      "train": 432,
+      "valid": 72
+    },
+    "crop_first": {
+      "train": [
+        1,
+        5
+      ],
+      "valid": [
+        1,
+        5
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "config_sha256": "dc84cb92f0ef369ba65b98cc34f28958c556cc6a1c3080cf683bab52c519691b",
+    "config": "configs/深圳/phase10_v2_shear_run/phase4/config_wind_canvas_p4_v2shear27to1_fold4.yml",
+    "split_sha256": "adb5a39fe395660e813665e859b3b2e69e5952a3f1f953aca034f3153a31541a",
+    "normalize_sha256": "832da269e569450ccfcca9d0cd74885f25ce3a40168bbf29fb54488139542bc5",
+    "counts": {
+      "train": 456,
+      "valid": 72,
+      "test": 168
+    },
+    "scanned": {
+      "train": 456,
+      "valid": 72
+    },
+    "crop_first": {
+      "train": [
+        2,
+        6
+      ],
+      "valid": [
+        2,
+        6
+      ]
+    }
+  }
+]

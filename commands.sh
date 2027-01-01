@@ -29,3 +29,19 @@ if [[ "${RUN_GPU_SMOKE:-0}" == "1" ]]; then
     --out "$V2_SHEAR_FIX_GPU_OUT" \
     --device cuda:0 --use-amp
 fi
+
+# ---- Round 37: frozen v2-shear auxiliary-loss four-fold run ---------------
+# Run from the repository root with an empty/new output directory.
+# The original run used commit 541c5db as FROZEN_COMMIT.  Data paths are
+# supplied by the execution environment and are deliberately not stored here.
+: "${V2_SHEAR_RUN_OUT:?set V2_SHEAR_RUN_OUT to a new run directory}"
+: "${FROZEN_COMMIT:=541c5db22e88990ca40096634ea29b340b5b1b5a}"
+: "${PYTHON:=python3}"
+: "${DEVICE:=cuda:0}"
+
+"$PYTHON" -m unittest tests.test_phase10_v2_shear_loss -q
+bash scripts/outline/157_phase10_v2_shear_run.sh check "$V2_SHEAR_RUN_OUT"
+bash scripts/outline/157_phase10_v2_shear_run.sh train "$V2_SHEAR_RUN_OUT"
+bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
+"$PYTHON" scripts/outline/159_phase10_v2_shear_run_report.py \
+  --run "$V2_SHEAR_RUN_OUT"

@@ -1,0 +1,18 @@
+{
+ "tag": "p4_v2shear27to1_fold4",
+ "n_hours": 168,
+ "n_budget_rows": 1344,
+ "n_region_rows": 4032,
+ "n_profile_rows": 13104,
+ "max_abs_closure": {
+  "mse": 2.6645352591003757e-15,
+  "speed": 9.103828801926284e-15,
+  "alignment": 2.6645352591003757e-15
+ },
+ "regions": [
+  "all",
+  "rural_land",
+  "urban_land",
+  "water"
+ ]
+}
