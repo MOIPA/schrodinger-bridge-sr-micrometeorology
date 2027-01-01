@@ -1,0 +1,108 @@
+{
+  "kind": "phase10_les_mask_audit",
+  "created_utc": "2027-01-01T01:39:00Z",
+  "n_hours": 25,
+  "hours": [
+    "2020-07-30 01:00:00",
+    "2020-07-30 02:00:00",
+    "2020-07-30 03:00:00",
+    "2020-07-30 04:00:00",
+    "2020-07-30 05:00:00",
+    "2020-07-30 06:00:00",
+    "2020-07-30 07:00:00",
+    "2020-07-30 08:00:00",
+    "2020-07-30 09:00:00",
+    "2020-07-30 10:00:00",
+    "2020-07-30 11:00:00",
+    "2020-07-30 12:00:00",
+    "2020-07-30 13:00:00",
+    "2020-07-30 14:00:00",
+    "2020-07-30 15:00:00",
+    "2020-07-30 16:00:00",
+    "2020-07-30 17:00:00",
+    "2020-07-30 18:00:00",
+    "2020-07-30 19:00:00",
+    "2020-07-30 20:00:00",
+    "2020-07-30 21:00:00",
+    "2020-07-30 22:00:00",
+    "2020-07-30 23:00:00",
+    "2020-07-31 00:00:00",
+    "2020-07-31 01:00:00"
+  ],
+  "source_names": [
+    "main_d04",
+    "paired_d04",
+    "les_100m"
+  ],
+  "missing_variables_by_source": {
+    "main_d04": [
+      "COSALPHA",
+      "SINALPHA"
+    ]
+  },
+  "n_slice_rows": 1000,
+  "n_missing_variable_rows": 0,
+  "n_actual_147_slice_rows": 900,
+  "total_values_scanned": 780331275,
+  "total_values_scanned_in_147_path": 755758275,
+  "total_n_auto_masked": 0,
+  "total_n_auto_unmasked_nonfinite": 0,
+  "total_n_asarray_nonfinite": 0,
+  "total_n_masked_but_finite": 0,
+  "total_n_explicit_fill": 0,
+  "total_n_missing_value": 0,
+  "total_n_default_fill": 0,
+  "total_n_outside_valid_range": 0,
+  "total_n_raw_nonfinite": 0,
+  "n_clean_slices": 1000,
+  "n_dirty_slices": 0,
+  "all_ok_slices_clean": true,
+  "n_slices_with_auto_mask": 0,
+  "n_slices_with_explicit_or_default_fill": 0,
+  "n_slices_with_scale_offset": 0,
+  "n_slices_with_valid_range": 0,
+  "n_sources_checked": 3,
+  "n_stamps_checked": 25,
+  "time_coverage": {
+    "n_file_rows": 75,
+    "all_expected": true,
+    "n_records": 1800,
+    "n_duplicate_files": 0
+  },
+  "cached_main": {
+    "n_field_rows": 300,
+    "n_nonfinite": 0,
+    "n_default_fill": 0,
+    "all_primary_values_finite": true
+  },
+  "cached_aux": {
+    "n_field_rows": 150,
+    "n_nonfinite": 0,
+    "n_default_fill": 0
+  },
+  "mask_strata": {
+    "n_rows": 550,
+    "names": [
+      "all",
+      "day",
+      "night",
+      "urban",
+      "rural",
+      "weak",
+      "mid",
+      "strong",
+      "pbl_low",
+      "pbl_ent",
+      "pbl_high"
+    ],
+    "used8_all_true": false,
+    "all11_all_true": false
+  },
+  "notes": [
+    "Every fill/valid-range comparison is on raw (undecoded) values.",
+    "Mask counts come from netCDF4's default automatic mask/scale path.",
+    "np.asarray_nonfinite is the isfinite path used by 147 after mask loss.",
+    "The masks array in the fold4 diag cache is a stratification mask, not a QC mask.",
+    "NetCDF variables carry no _FillValue/missing_value/valid_range/scale attributes here."
+  ]
+}

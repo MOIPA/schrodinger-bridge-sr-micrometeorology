@@ -1,0 +1,37 @@
+source,variable,present,dtype,dimensions,shape,units,n_attrs,mask_attrs_json,has_FillValue,has_missing_value,has_valid_range,has_scale_offset,default_fill
+main_d04,U,True,float32,Timexbottom_topxsouth_northxwest_east_stag,6x61x99x121,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,V,True,float32,Timexbottom_topxsouth_north_stagxwest_east,6x61x100x120,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,U10,True,float32,Timexsouth_northxwest_east,6x99x120,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,V10,True,float32,Timexsouth_northxwest_east,6x99x120,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,PHB,True,float32,Timexbottom_top_stagxsouth_northxwest_east,6x62x99x120,m2 s-2,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,HGT,True,float32,Timexsouth_northxwest_east,6x99x120,m,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,XLAT,True,float32,Timexsouth_northxwest_east,6x99x120,degree_north,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,XLONG,True,float32,Timexsouth_northxwest_east,6x99x120,degree_east,6,{},False,False,False,False,9.969209968386869e+36
+main_d04,COSALPHA,False,,,,,0,{},False,False,False,False,
+main_d04,SINALPHA,False,,,,,0,{},False,False,False,False,
+main_d04,Times,True,|S1,TimexDateStrLen,6x19,,0,{},False,False,False,False,
+main_d04,ITIMESTEP,True,int32,Time,6,,5,{},False,False,False,False,-2147483647
+paired_d04,U,True,float32,Timexbottom_topxsouth_northxwest_east_stag,6x61x99x121,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,V,True,float32,Timexbottom_topxsouth_north_stagxwest_east,6x61x100x120,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,U10,True,float32,Timexsouth_northxwest_east,6x99x120,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,V10,True,float32,Timexsouth_northxwest_east,6x99x120,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,PHB,True,float32,Timexbottom_top_stagxsouth_northxwest_east,6x62x99x120,m2 s-2,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,HGT,True,float32,Timexsouth_northxwest_east,6x99x120,m,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,XLAT,True,float32,Timexsouth_northxwest_east,6x99x120,degree_north,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,XLONG,True,float32,Timexsouth_northxwest_east,6x99x120,degree_east,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,COSALPHA,True,float32,Timexsouth_northxwest_east,6x99x120,,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,SINALPHA,True,float32,Timexsouth_northxwest_east,6x99x120,,6,{},False,False,False,False,9.969209968386869e+36
+paired_d04,Times,True,|S1,TimexDateStrLen,6x19,,0,{},False,False,False,False,
+paired_d04,ITIMESTEP,True,int32,Time,6,,5,{},False,False,False,False,-2147483647
+les_100m,U,True,float32,Timexbottom_topxsouth_northxwest_east_stag,60x61x252x253,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,V,True,float32,Timexbottom_topxsouth_north_stagxwest_east,60x61x253x252,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,U10,True,float32,Timexsouth_northxwest_east,60x252x252,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,V10,True,float32,Timexsouth_northxwest_east,60x252x252,m s-1,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,PHB,True,float32,Timexbottom_top_stagxsouth_northxwest_east,60x62x252x252,m2 s-2,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,HGT,True,float32,Timexsouth_northxwest_east,60x252x252,m,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,XLAT,True,float32,Timexsouth_northxwest_east,60x252x252,degree_north,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,XLONG,True,float32,Timexsouth_northxwest_east,60x252x252,degree_east,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,COSALPHA,True,float32,Timexsouth_northxwest_east,60x252x252,,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,SINALPHA,True,float32,Timexsouth_northxwest_east,60x252x252,,6,{},False,False,False,False,9.969209968386869e+36
+les_100m,Times,True,|S1,TimexDateStrLen,60x19,,0,{},False,False,False,False,
+les_100m,ITIMESTEP,True,int32,Time,60,,5,{},False,False,False,False,-2147483647

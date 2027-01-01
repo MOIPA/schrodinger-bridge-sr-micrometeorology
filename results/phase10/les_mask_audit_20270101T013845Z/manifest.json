@@ -1,0 +1,72 @@
+{
+  "task": "Phase 10 B2 read-only netCDF mask/fill source-slice audit",
+  "branch": "experiment/phase10-les-mask-audit",
+  "base_commit": "b73be1476003f53b2ee0ac021e0315af97a3676e",
+  "generated_utc": "2027-01-01T01:41:07Z",
+  "hash_algorithm": "sha256",
+  "tests": "13 passed",
+  "n_files": 12,
+  "total_bytes": 340489,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 1003,
+      "sha256": "e6333d54aed0a78d9c9dcbec1c4d6ba1072be518dffab8b6324f1c2245290d7d"
+    },
+    {
+      "path": "docs/phase10/les_reference_mask_audit_report.md",
+      "bytes": 9409,
+      "sha256": "395d8fa399e97823dc241e54bb0d44e96cf9da034ad6f9ccae0ce07af246b5ed"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/README.md",
+      "bytes": 1502,
+      "sha256": "6fddd30c6967a1df6f831a9d3a0593e8e31c67e8be4e4d94d0ec437ed6cf8561"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_cached_aux.csv",
+      "bytes": 14765,
+      "sha256": "abf7a1411429bcb1181ff0171957f41fefbc874d6b599d8606f00adb5ba812c4"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_cached_fields.csv",
+      "bytes": 32467,
+      "sha256": "fe21dfd4d0259a405cc5bb00d678a517ca7bce155938db830b0fc1cb1d10497c"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_cached_masks.csv",
+      "bytes": 26545,
+      "sha256": "7aa5b41b3fe9405311dc8e2a467dec8897d61c8bee83250a391a9b8f7e0bbc97"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_slices.csv",
+      "bytes": 208366,
+      "sha256": "abcc482a3091772a8149220079a611244e26eb66cfbe1546c14640ad556b4c83"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_summary.json",
+      "bytes": 2770,
+      "sha256": "a99b134a046d197c270b29c9cd36ca5318563fc8fa1083109e37f8393dcfdb34"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_times.csv",
+      "bytes": 9016,
+      "sha256": "3961b1cee09b7ef031e9c265c233fc9dd66c927b3cbead6f39f6b9e435b23321"
+    },
+    {
+      "path": "results/phase10/les_mask_audit_20270101T013845Z/mask_audit_variables.csv",
+      "bytes": 4314,
+      "sha256": "9d4e96e132b44184fcd78b908155e0a85dbf26e48b8a31e87b9668793d86d275"
+    },
+    {
+      "path": "scripts/outline/149_phase10_les_mask_audit.py",
+      "bytes": 22210,
+      "sha256": "cabe66e7bd42b2dbe14042392080539d1f55bffb24dd88be960b7c3a32a780c1"
+    },
+    {
+      "path": "tests/test_phase10_les_mask_audit.py",
+      "bytes": 8122,
+      "sha256": "db19dfb93bcc14221aed3d25b81ea8738857ffd65f74d59d32f873c4224df80f"
+    }
+  ]
+}
