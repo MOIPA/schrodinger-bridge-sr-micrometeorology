@@ -1,0 +1,231 @@
+{
+  "task": "Phase 10 WRF nesting, feedback and physics metadata audit",
+  "generated_utc": "2027-01-01T02:34:27Z",
+  "read_only": true,
+  "field_sets": {
+    "required": [
+      "TITLE",
+      "GRID_ID",
+      "PARENT_ID",
+      "PARENT_GRID_RATIO",
+      "DX",
+      "DY",
+      "FEEDBACK",
+      "SMOOTH_OPTION",
+      "BL_PBL_PHYSICS",
+      "CU_PHYSICS",
+      "MP_PHYSICS",
+      "RA_LW_PHYSICS",
+      "RA_SW_PHYSICS",
+      "SF_SURFACE_PHYSICS",
+      "SF_SFCLAY_PHYSICS",
+      "GRID_FDDA"
+    ],
+    "extra_physics": [
+      "KM_OPT",
+      "DIFF_OPT"
+    ],
+    "nesting": [
+      "I_PARENT_START",
+      "J_PARENT_START",
+      "WEST-EAST_GRID_DIMENSION",
+      "SOUTH-NORTH_GRID_DIMENSION",
+      "BOTTOM-TOP_GRID_DIMENSION",
+      "GRIDTYPE",
+      "GRID_SFDDA",
+      "GFDDA_INTERVAL_M",
+      "GFDDA_END_H",
+      "SGFDDA_INTERVAL_M",
+      "SGFDDA_END_H"
+    ],
+    "date": [
+      "START_DATE",
+      "SIMULATION_START_DATE"
+    ]
+  },
+  "counts": {
+    "mainline_files": 837,
+    "mainline_by_domain": {
+      "d01": 31,
+      "d02": 31,
+      "d03": 31,
+      "d04": 744
+    },
+    "paired_d04_b2_files": 25,
+    "les_d01_b2_files": 25,
+    "mainline_domain_segments": 28,
+    "segments": 7
+  },
+  "checks": {
+    "mainline_n_files_837": true,
+    "mainline_domains_are_d01_d02_d03_d04": true,
+    "mainline_coverage_all_expected": true,
+    "mainline_n_domain_segments_28": true,
+    "mainline_required_fields_all_present": true,
+    "mainline_domain_segment_config_uniform": true,
+    "grid_id_matches_domain_number": true,
+    "parent_chain_expected": true,
+    "parent_grid_ratio_consistent_with_dx": true,
+    "i_j_parent_start_within_parent": true,
+    "dx_equals_dy_all_domains": true,
+    "b2_paired_n_files_25": true,
+    "b2_les_n_files_25": true,
+    "b2_paired_expected_times_complete": true,
+    "b2_les_expected_times_complete": true,
+    "b2_paired_config_uniform": true,
+    "b2_les_config_uniform": true,
+    "b2_paired_km_opt_4_diff_opt_1": true,
+    "b2_les_km_opt_2_diff_opt_2": true,
+    "b2_paired_start_date_single": true,
+    "b2_les_sim_start_single": true,
+    "b2_les_start_date_two_values": true
+  },
+  "b2": {
+    "paired_start_date_values": [
+      "2020-07-28_00:00:00"
+    ],
+    "les_start_date_values": [
+      "2020-07-30_00:00:00",
+      "2020-07-30_14:00:00"
+    ],
+    "les_start_date_first_change_utc": "2020-07-30 14:00:00",
+    "sim_start_values": {
+      "paired_d04_b2": [
+        "2020-07-28_00:00:00"
+      ],
+      "les_d01_b2": [
+        "2020-07-30_00:00:00"
+      ]
+    },
+    "les_km_opt": "2",
+    "les_diff_opt": "2",
+    "paired_km_opt": "4",
+    "paired_diff_opt": "1"
+  },
+  "mainline_domain_config": {
+    "d01": {
+      "GRID_ID": "1",
+      "PARENT_ID": "0",
+      "PARENT_GRID_RATIO": "1",
+      "DX": "27000.0",
+      "DY": "27000.0",
+      "I_PARENT_START": "1",
+      "J_PARENT_START": "1",
+      "WEST-EAST_GRID_DIMENSION": "181",
+      "SOUTH-NORTH_GRID_DIMENSION": "151"
+    },
+    "d02": {
+      "GRID_ID": "2",
+      "PARENT_ID": "1",
+      "PARENT_GRID_RATIO": "3",
+      "DX": "9000.0",
+      "DY": "9000.0",
+      "I_PARENT_START": "67",
+      "J_PARENT_START": "53",
+      "WEST-EAST_GRID_DIMENSION": "151",
+      "SOUTH-NORTH_GRID_DIMENSION": "121"
+    },
+    "d03": {
+      "GRID_ID": "3",
+      "PARENT_ID": "2",
+      "PARENT_GRID_RATIO": "3",
+      "DX": "3000.0",
+      "DY": "3000.0",
+      "I_PARENT_START": "63",
+      "J_PARENT_START": "44",
+      "WEST-EAST_GRID_DIMENSION": "151",
+      "SOUTH-NORTH_GRID_DIMENSION": "121"
+    },
+    "d04": {
+      "GRID_ID": "4",
+      "PARENT_ID": "3",
+      "PARENT_GRID_RATIO": "3",
+      "DX": "1000.0",
+      "DY": "1000.0",
+      "I_PARENT_START": "47",
+      "J_PARENT_START": "45",
+      "WEST-EAST_GRID_DIMENSION": "121",
+      "SOUTH-NORTH_GRID_DIMENSION": "100"
+    }
+  },
+  "namelist_files": {
+    "namelist.input_SZ.6d": {
+      "sha256": "6d78eb6791afb733db821bbe55b6ccbf967ff8a501600e10974226e4ca88411b",
+      "bytes": 14134,
+      "n_keys": 153
+    },
+    "namelist.input_les.1d": {
+      "sha256": "00b2ed4f7fb1f58f155fae24e46e33759772672eb73b144b89d520e40bc7f525",
+      "bytes": 11902,
+      "n_keys": 133
+    }
+  },
+  "namelist_comparison": {
+    "namelist.input_SZ.6d": {
+      "n_rows": 92,
+      "n_match": 83,
+      "n_mismatch": 9,
+      "mismatch_fields": [
+        "bl_pbl_physics",
+        "grid_fdda",
+        "sf_sfclay_physics"
+      ],
+      "n_missing_in_namelist": 0,
+      "missing_in_namelist_fields": []
+    },
+    "namelist.input_les.1d": {
+      "n_rows": 23,
+      "n_match": 22,
+      "n_mismatch": 0,
+      "mismatch_fields": [],
+      "n_missing_in_namelist": 1,
+      "missing_in_namelist_fields": [
+        "grid_fdda"
+      ]
+    }
+  },
+  "anomalies": [
+    {
+      "kind": "start_date_change",
+      "source": "les_d01_b2",
+      "field": "START_DATE",
+      "value_before": "2020-07-30_00:00:00",
+      "value_after": "2020-07-30_14:00:00",
+      "first_change_utc": "2020-07-30 14:00:00",
+      "interpretation": "two header START_DATE values; SIMULATION_START_DATE stays single; cannot infer restart"
+    },
+    {
+      "kind": "namelist_mismatch",
+      "candidate": "namelist.input_SZ.6d",
+      "n_match": 83,
+      "n_mismatch": 9,
+      "mismatch_fields": [
+        "bl_pbl_physics",
+        "grid_fdda",
+        "sf_sfclay_physics"
+      ],
+      "missing_in_namelist_fields": []
+    },
+    {
+      "kind": "namelist_mismatch",
+      "candidate": "namelist.input_les.1d",
+      "n_match": 22,
+      "n_mismatch": 0,
+      "mismatch_fields": [],
+      "missing_in_namelist_fields": [
+        "grid_fdda"
+      ]
+    },
+    {
+      "kind": "missing_namelist",
+      "scope": "mainline MYJ July",
+      "detail": "no namelist in mainline root; candidate namelists live under B2 directory only"
+    }
+  ],
+  "limitations": [
+    "Global header values only; no winds, scores or predictions were opened.",
+    "FEEDBACK is a recorded configuration; it does not by itself establish actual feedback, causality or information leakage.",
+    "No mainline MYJ namelist was found; the two B2-directory candidates do not fully match the headers.",
+    "START_DATE variation in the B2 LES header cannot be classified as a restart or new launch from headers alone."
+  ]
+}

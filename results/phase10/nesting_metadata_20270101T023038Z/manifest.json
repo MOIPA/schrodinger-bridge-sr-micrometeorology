@@ -1,0 +1,77 @@
+{
+  "task": "Phase 10 Shenzhen MYJ 2020-07 WRF nesting, feedback and physics metadata audit",
+  "branch": "experiment/phase10-nesting-metadata",
+  "base_commit": "fef3e08",
+  "generated_utc": "2027-01-01T02:37:16Z",
+  "hash_algorithm": "sha256",
+  "tests": "7 passed",
+  "n_files": 13,
+  "total_bytes": 321449,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 788,
+      "sha256": "a080334c2f78a97d9595d676bf0506b5de42904d447e8d2a29af8482fd8e47ab"
+    },
+    {
+      "path": "docs/phase10/nesting_metadata_report.md",
+      "bytes": 12595,
+      "sha256": "79f1a55e0f7fa8339db2d6049e4f35a3dd7371e80feb83388ea23efed94a3309"
+    },
+    {
+      "path": "scripts/outline/151_phase10_nesting_metadata_audit.py",
+      "bytes": 25338,
+      "sha256": "331b78218fb476f83d93458ab43fbc8c22f9543a19dd607fec784088eb04bf67"
+    },
+    {
+      "path": "tests/test_phase10_nesting_metadata_audit.py",
+      "bytes": 7755,
+      "sha256": "6e88230d0e86a411932d724c4d6ef5ef1dc7fdeda652819f76f9ba811bc874a5"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/README.md",
+      "bytes": 2211,
+      "sha256": "aa4e5476ea536b5cdd7806b30df94fd823c0485bc929aa06ba9db631b02bd3fc"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_b2_dates.csv",
+      "bytes": 3876,
+      "sha256": "39dd9c0bdedc9355f883ba5f41a8f07c7ae5fc6dbb5d05833fd79f634da26b35"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_b2_field_summary.csv",
+      "bytes": 3883,
+      "sha256": "6d10b820b391980911a5514ccb48d38b79082ad453ac3be27f5c9e15d8a9d5b4"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_coverage.csv",
+      "bytes": 2329,
+      "sha256": "394e958cbca164f8136cc4e51aa73f8d6b540c7c4e38d3a66db7b1367d8e1f55"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_domain_segment_config.csv",
+      "bytes": 4315,
+      "sha256": "ab81366b916bc7f66f75f45183387a614f85c4c3fbee3b3cc35beb82c8cfeb80"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_field_summary.csv",
+      "bytes": 52831,
+      "sha256": "98742e92c432c6ee86e96d35b98b435c4efa540c4e7a1cd79fd69fa0df1d0b4f"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_file_headers.csv",
+      "bytes": 190097,
+      "sha256": "00d1447859c51e05a33e729d7c44d333e4a432c97b2c9eb024df0a93da89a30e"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_namelist_comparison.csv",
+      "bytes": 9179,
+      "sha256": "c644025b895ac2f2dacb400eac2e8df8c7cc29f3e85e988f727ba2b7718759cc"
+    },
+    {
+      "path": "results/phase10/nesting_metadata_20270101T023038Z/nesting_metadata_summary.json",
+      "bytes": 6252,
+      "sha256": "90948fb3fb53271431cf0fe3c986f5e06e728030f159bb8ad8f170d705e169b6"
+    }
+  ]
+}
