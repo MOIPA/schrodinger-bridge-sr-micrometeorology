@@ -28,7 +28,7 @@ def make_case():
     y1 = torch.zeros_like(y0)
     idx = torch.arange(11).view(1, 11, 1, 1).expand(B, 11, MASS_H, MASS_W).clone()
     wt = torch.ones(B, 11, MASS_H, MASS_W, dtype=torch.float64)
-    uv = torch.ones(B, 2 * N + 2, MASS_H, MASS_W, dtype=torch.bool)
+    uv = torch.ones(B, 2 * N + 2, H, W, dtype=torch.bool)
     batch = {"agl_idx_m": idx, "agl_w_m": wt, "v2_shear_uv_valid": uv}
     return aux, y0, y1, batch
 
@@ -39,6 +39,18 @@ def gradient_case(aux, y0, y1, batch):
     h = torch.tensor(V2_SHEAR_HEIGHTS_M, dtype=torch.float64).view(1, 8, 1, 1)
     pred[:, 1:9] = h
     return pred
+
+
+def make_counterexample_case():
+    """B1 in the round-36 brief: n=23, 3x3 canvas, idx[k]=k+3, w=.5."""
+    aux = V2ShearAuxLoss(torch.ones(N, dtype=torch.float64),
+                         torch.ones(N, dtype=torch.float64), 1.0,
+                         weight=V2_SHEAR_DEFAULT_WEIGHT).double()
+    y0 = torch.zeros(1, 3 * N + 3, 3, 3, dtype=torch.float64)
+    idx = (torch.arange(11).view(1, 11, 1, 1).expand(1, 11, 2, 2).clone() + 3)
+    wt = torch.full((1, 11, 2, 2), 0.5, dtype=torch.float64)
+    uv = torch.ones(1, 2 * N + 2, 3, 3, dtype=torch.bool)
+    return aux, y0, {"agl_idx_m": idx, "agl_w_m": wt, "v2_shear_uv_valid": uv}
 
 
 class TestV2ShearLoss(unittest.TestCase):
@@ -85,20 +97,6 @@ class TestV2ShearLoss(unittest.TestCase):
                                       fast_mode=True)
         self.assertTrue(ok)
 
-    def test_mask_excludes_no_neighbor_and_anchor_requires_10m(self):
-        base = self.aux(self.pred, self.y0, self.y1, self.batch, return_parts=True)
-        # 层 2 标记为 -3 (无邻点) → 它参与的 2 对 (层1-2, 2-3) 失效.
-        b2 = {k: v.clone() for k, v in self.batch.items()}
-        b2["agl_idx_m"][:, 2] = -3
-        got = self.aux(self.pred, self.y0, self.y1, b2, return_parts=True)
-        self.assertEqual(float(got["n_valid_pairs"]), float(base["n_valid_pairs"]) - 2 * MASS_H * MASS_W)
-        # 层 1 (30 m) 用 -1 锚定, 但该格点 10m 通道 invalid → 第一对失效.
-        b3 = {k: v.clone() for k, v in self.batch.items()}
-        b3["agl_idx_m"][0, 1, 0, 0] = -1
-        b3["v2_shear_uv_valid"][0, -2:, 0, 0] = False
-        got3 = self.aux(self.pred, self.y0, self.y1, b3, return_parts=True)
-        self.assertEqual(float(got3["n_valid_pairs"]), float(base["n_valid_pairs"]) - 1)
-
     def test_invalid_mask_is_nan_safe(self):
         p = self.pred.clone()
         p[0, 1, 0, 0] = float("nan")
@@ -126,6 +124,124 @@ class _FlatNet(nn.Module):
 
     def forward(self, yt, y_cond, gamma):
         return torch.zeros_like(yt) + self.bias
+
+
+class TestRound36PairValidity(unittest.TestCase):
+    def setUp(self):
+        self.aux, self.y0, self.batch = make_counterexample_case()
+        self.y1 = torch.zeros_like(self.y0)
+        self.pred = torch.zeros_like(self.y0)
+
+    def count(self, batch):
+        return float(self.aux(self.pred, self.y0, self.y1, batch,
+                              return_parts=True)["n_valid_pairs"])
+
+    def test_destagger_source_counterexamples(self):
+        self.assertEqual(self.count(self.batch), 28.0)
+        cases = [
+            ("U layer 4, row 0, col 2", 4, 0, 2, 27.0),
+            ("V layer 4, row 2, col 0", N + 4, 2, 0, 27.0),
+            ("U layer 1, row 0, col 0", 1, 0, 0, 28.0),
+        ]
+        for label, channel, row, col, expected in cases:
+            with self.subTest(label):
+                b = {k: v.clone() for k, v in self.batch.items()}
+                b["v2_shear_uv_valid"][0, channel, row, col] = False
+                self.assertEqual(self.count(b), expected)
+
+    def test_only_nonzero_weight_endpoints_are_required(self):
+        b = {k: v.clone() for k, v in self.batch.items()}
+        b["v2_shear_uv_valid"][0, 4, 0, 2] = False
+        # target level 1 (30 m) uses idx 4 with w=.5 -> both endpoints needed.
+        self.assertEqual(self.count(b), 27.0)
+        b["agl_w_m"][0, 1] = 0.0  # only upper endpoint (layer 5) needed
+        self.assertEqual(self.count(b), 28.0)
+        b["agl_w_m"][0, 1] = 1.0  # uses layer 4 again -> invalid
+        self.assertEqual(self.count(b), 27.0)
+
+    def test_minus1_and_minus2_use_10m_by_weight(self):
+        b = {k: v.clone() for k, v in self.batch.items()}
+        b["agl_idx_m"][0, 1] = -1
+        b["v2_shear_uv_valid"][0, -2, 0, 1] = False  # U10 invalid
+        self.assertEqual(self.count(b), 27.0)  # w=.5 needs both field0 and 10m
+        b["agl_w_m"][0, 1] = 1.0  # -1 with w=1 needs only field0
+        self.assertEqual(self.count(b), 28.0)
+
+        b2 = {k: v.clone() for k, v in self.batch.items()}
+        b2["agl_idx_m"][0, 1] = -2  # target is exactly 10m
+        b2["v2_shear_uv_valid"][0, -2, 0, 1] = False
+        self.assertEqual(self.count(b2), 27.0)
+        b2["agl_w_m"][0, 1] = 0.0  # -2 ignores w and still needs 10m
+        self.assertEqual(self.count(b2), 27.0)
+
+    def test_illegal_tables_are_rejected(self):
+        def bad_index(value):
+            b = {k: v.clone() for k, v in self.batch.items()}
+            b["agl_idx_m"] = b["agl_idx_m"].to(self.y0.dtype)
+            b["agl_idx_m"][0, 0, 0, 0] = value
+            return b
+
+        def bad_weight(value):
+            b = {k: v.clone() for k, v in self.batch.items()}
+            b["agl_w_m"][0, 0, 0, 0] = value
+            return b
+
+        for label, b in [
+            ("sentinel -3", bad_index(-3)),
+            ("index n-1", bad_index(N - 1)),
+            ("non-integral index", bad_index(2.5)),
+            ("negative weight", bad_weight(-0.01)),
+            ("weight above 1", bad_weight(1.01)),
+            ("non-finite weight", bad_weight(float("nan"))),
+        ]:
+            with self.subTest(label), self.assertRaises(ValueError):
+                self.aux(self.pred, self.y0, self.y1, b)
+
+    def test_invalid_source_does_not_affect_loss_or_gradient(self):
+        b = {k: v.clone() for k, v in self.batch.items()}
+        b["v2_shear_uv_valid"][0, 4, 0, 2] = False
+        g = torch.Generator().manual_seed(0)
+        p = torch.randn(self.y0.shape, dtype=self.y0.dtype, generator=g)
+        p0 = p.clone()
+        p0[0, 4, 0, 2] = 0.0
+        p0.requires_grad_(True)
+        l0 = self.aux(p0, self.y0, self.y1, b)
+        g0 = torch.autograd.grad(l0, p0)[0]
+        p1 = p.clone()
+        p1[0, 4, 0, 2] = float("nan")
+        p1.requires_grad_(True)
+        l1 = self.aux(p1, self.y0, self.y1, b)
+        g1 = torch.autograd.grad(l1, p1)[0]
+        self.assertTrue(bool(torch.isfinite(l1)))
+        self.assertTrue(bool(torch.isfinite(g1).all()))
+        self.assertAlmostEqual(float(l0), float(l1), places=14)
+        self.assertTrue(torch.allclose(g0, g1, atol=0.0, rtol=0.0))
+        self.assertEqual(float(g0[0, 4, 0, 2].abs()), 0.0)
+
+    def test_aux_stays_float32_under_autocast(self):
+        aux = self.aux.float()
+        y0 = self.y0.float()
+        y1 = self.y1.float()
+        b = {k: (v.float() if v.is_floating_point() else v)
+             for k, v in self.batch.items()}
+        # AMP 网络输出是低精度, y0/y1 仍是 float32; 辅助项内部必须回 FP32.
+        pred = self.pred.float().to(torch.bfloat16)
+        with torch.autocast(device_type="cpu", dtype=torch.bfloat16, enabled=True):
+            parts = aux(pred, y0, y1, b, return_parts=True)
+        self.assertEqual(parts["loss"].dtype, torch.float32)
+        self.assertEqual(parts["u_shear_error"].dtype, torch.float32)
+        self.assertTrue(torch.isfinite(parts["loss"]))
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA device not available")
+    def test_cpu_batch_tensors_are_moved_to_cuda(self):
+        aux, y0, batch = make_counterexample_case()
+        aux = aux.cuda()
+        y0 = y0.cuda()
+        y1 = torch.zeros_like(y0)
+        pred = torch.zeros_like(y0)
+        parts = aux(pred, y0, y1, batch, return_parts=True)
+        self.assertTrue(parts["loss"].is_cuda)
+        self.assertEqual(float(parts["n_valid_pairs"]), 28.0)
 
 
 class TestOptimizerPath(unittest.TestCase):

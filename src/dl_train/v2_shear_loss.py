@@ -21,7 +21,7 @@ from src.dl_model.si_follmer.agl_canvas import agl_interp_batched
 # 第 35 轮用户指定: 从 30 m 开始, 到 500 m, 七对相邻层.
 V2_SHEAR_HEIGHTS_M = (30.0, 50.0, 70.0, 100.0, 150.0, 200.0, 300.0, 500.0)
 V2_SHEAR_DZ_M = (20.0, 20.0, 30.0, 50.0, 50.0, 100.0, 200.0)
-V2_SHEAR_NORMALIZER = 2.0 * 0.01  # 2 × RAMPS 的 1 m s⁻¹ 标尺
+V2_SHEAR_NORMALIZER = 2.0 * 0.01  # 2 × 0.01 s^-1 的设计尺度
 V2_SHEAR_DEFAULT_WEIGHT = 0.05
 
 
@@ -108,6 +108,50 @@ class V2ShearAuxLoss(torch.nn.Module):
         wm = w[..., :ny, :nx]
         return um, vm, wm, u10[..., :ny, :nx], v10[..., :ny, :nx]
 
+    @staticmethod
+    def _check_tables(idx: torch.Tensor, wt: torch.Tensor, n: int) -> torch.Tensor:
+        """Validate an AGL table and return its integer index.
+
+        A valid table uses -2 (10 m), -1 (10 m-anchored lowest-layer
+        extrapolation) or 0..n-2.  Non-finite/non-integral indices, indices
+        outside that range and weights outside [0, 1] are rejected instead of
+        silently turning into valid points.
+        """
+        if idx.ndim != 4 or wt.shape != idx.shape:
+            raise ValueError("agl_idx_m and agl_w_m must have the same 4-D shape")
+        if idx.shape[1] != len(V2_SHEAR_HEIGHTS_M) + 3:
+            raise ValueError("agl_idx_m must have 11 target levels (10..1000 m)")
+        if idx.dtype.is_floating_point:
+            if not bool(torch.isfinite(idx).all()):
+                raise ValueError("agl_idx_m contains non-finite values")
+            if not bool(torch.equal(idx, idx.round())):
+                raise ValueError("agl_idx_m must contain integral indices")
+        idx = idx.to(torch.long)
+        if bool((idx < -2).any()) or bool((idx > n - 2).any()):
+            raise ValueError("agl_idx_m contains an index outside -2..n_levels-2")
+        if not bool(torch.isfinite(wt).all()):
+            raise ValueError("agl_w_m contains non-finite values")
+        if bool((wt < 0).any()) or bool((wt > 1).any()):
+            raise ValueError("agl_w_m must lie in [0, 1]")
+        return idx
+
+    @staticmethod
+    def _zero_invalid_state(state: torch.Tensor, uv: torch.Tensor, n: int) -> torch.Tensor:
+        """Replace invalid U/V/10m values before interpolation.
+
+        A zero coefficient must not turn an invalid (possibly NaN) source into
+        0 * NaN.  The validity bookkeeping below is still authoritative: this
+        only makes the arithmetic safe before ``agl_interp_batched``.
+        """
+        mask = uv.bool()
+        out = state.clone()
+        zero = out.new_zeros(())
+        out[:, :n] = torch.where(mask[:, :n], out[:, :n], zero)
+        out[:, n:2 * n] = torch.where(mask[:, n:2 * n], out[:, n:2 * n], zero)
+        if uv.shape[1] == 2 * n + 2:
+            out[:, -2:] = torch.where(mask[:, -2:], out[:, -2:], zero)
+        return out
+
     def _agl_fields(self, state: torch.Tensor, agl_idx_m: torch.Tensor,
                     agl_w_m: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         u, v, u10, v10 = self._split_levels(state)
@@ -120,44 +164,73 @@ class V2ShearAuxLoss(torch.nn.Module):
         return uagl, vagl
 
     @staticmethod
+    def _target_valid(idx: torch.Tensor, wt: torch.Tensor,
+                      src_valid: torch.Tensor, valid10: torch.Tensor) -> torch.Tensor:
+        """Validity of every target-level AGL interpolation.
+
+        ``src_valid`` is the pre-fill validity of U-style (east-west averaged)
+        or V-style (north-south averaged) mass-grid sources.  Only sources
+        with a non-zero interpolation coefficient are required: weight 0 on
+        the lower endpoint needs only the upper source (and vice versa).
+        """
+        n = int(src_valid.shape[1])
+        kc = idx.clamp(0, n - 2)
+        vlo = torch.gather(src_valid, 1, kc)
+        vhi = torch.gather(src_valid, 1, kc + 1)
+        need_lo = wt > 0
+        need_hi = wt < 1
+        out = (idx >= 0) & (~need_lo | vlo) & (~need_hi | vhi)
+        out = out | (
+            (idx == -1)
+            & (~need_lo | src_valid[:, 0].unsqueeze(1))
+            & (~need_hi | valid10.unsqueeze(1))
+        )
+        out = out | ((idx == -2) & valid10.unsqueeze(1))
+        return out
+
+    @staticmethod
     def _pair_valid(batch: typing.Mapping[str, torch.Tensor], n: int,
                     agl_idx_m: torch.Tensor, agl_w_m: torch.Tensor) -> torch.Tensor:
-        """有效点/对: pre-fill finite 掩码 + AGL 邻点存在 + 十米锚点可用."""
+        """Validity of the seven 30-50 ... 300-500 m target pairs.
+
+        Unlike round 35 this follows the actual destaggering: a U mass-grid
+        source needs its east/west U neighbours and a V source needs its
+        north/south V neighbours.  It also follows the actual AGL index and
+        only requires endpoints with non-zero weights, including -1/-2 and
+        the 10 m anchor.
+        """
         if "v2_shear_uv_valid" not in batch:
             raise KeyError(
                 "V2 shear auxiliary requires dataset return_agl_tables=True so "
                 "'v2_shear_uv_valid' is returned before nan_to_num"
             )
-        uv = batch["v2_shear_uv_valid"]
+        uv = batch["v2_shear_uv_valid"].to(device=agl_idx_m.device)
         if uv.ndim != 4:
             raise ValueError("v2_shear_uv_valid must be (B, channels, H, W)")
+        ny, nx = agl_idx_m.shape[-2:]
+        if tuple(uv.shape[-2:]) != (ny + 1, nx + 1):
+            raise ValueError("v2_shear_uv_valid must be on the undestaggered canvas")
         if uv.shape[1] == 2 * n + 2:
             # 通道顺序: u(23), v(23), u10, v10
-            valid_u = uv[:, :n]
-            valid_v = uv[:, n:2 * n]
-            valid10 = uv[:, -2] & uv[:, -1]
+            valid_u = uv[:, :n].bool()
+            valid_v = uv[:, n:2 * n].bool()
+            u10 = uv[:, -2].bool()
+            v10 = uv[:, -1].bool()
         elif uv.shape[1] == 2 * n:
-            valid_u = uv[:, :n]
-            valid_v = uv[:, n:2 * n]
-            valid10 = torch.ones_like(valid_u[:, 0], dtype=torch.bool)
+            valid_u = uv[:, :n].bool()
+            valid_v = uv[:, n:2 * n].bool()
+            u10 = torch.ones_like(valid_u[:, 0], dtype=torch.bool)
+            v10 = torch.ones_like(valid_u[:, 0], dtype=torch.bool)
         else:
             raise ValueError("unexpected v2_shear_uv_valid channel count")
-        # bool 使用逐元素与；把被裁到 mass 网格后的 95x111 与 idx 对齐
-        valid_lev = (valid_u.bool() & valid_v.bool())[..., : agl_idx_m.shape[-2], : agl_idx_m.shape[-1]]
-        valid10 = valid10[..., : agl_idx_m.shape[-2], : agl_idx_m.shape[-1]]
-        idx = agl_idx_m.round().long()
-        wt = agl_w_m
-        lo_ok = (idx[:, 1:8] >= -2) & (idx[:, 1:8] <= n - 2)
-        hi_ok = (idx[:, 2:9] >= -2) & (idx[:, 2:9] <= n - 2)
-        # -1 = 使用 10m 锚定的最低层延伸; -2 = 目标层即 10m. 这两类都要求 10m 锚点有效.
-        anchor = ((idx[:, 1:8] <= -1) | (idx[:, 2:9] <= -1))
-        valid = (
-            valid_lev[:, 1:8] & valid_lev[:, 2:9]
-            & torch.isfinite(wt[:, 1:8]) & torch.isfinite(wt[:, 2:9])
-            & lo_ok & hi_ok
-            & (~anchor | valid10[:, None, :, :])
-        )
-        return valid
+        # _destagger: um = mean(U[:, j], U[:, j+1]); vm = mean(V[i], V[i+1]).
+        valid_um = valid_u[..., :ny, :nx] & valid_u[..., :ny, 1:nx + 1]
+        valid_vm = valid_v[..., :ny, :nx] & valid_v[..., 1:ny + 1, :nx]
+        u10m = u10[..., :ny, :nx]
+        v10m = v10[..., :ny, :nx]
+        ut = V2ShearAuxLoss._target_valid(agl_idx_m, agl_w_m, valid_um, u10m)
+        vt = V2ShearAuxLoss._target_valid(agl_idx_m, agl_w_m, valid_vm, v10m)
+        return ut[:, 1:8] & ut[:, 2:9] & vt[:, 1:8] & vt[:, 2:9]
 
     def forward(self, pred: torch.Tensor, y0: torch.Tensor, y1: torch.Tensor,
                 batch: typing.Mapping[str, torch.Tensor],
@@ -172,24 +245,28 @@ class V2ShearAuxLoss(torch.nn.Module):
         if any(k not in batch for k in ("agl_idx_m", "agl_w_m", "v2_shear_uv_valid")):
             raise KeyError("V2 shear auxiliary requires agl_idx_m, agl_w_m and "
                            "v2_shear_uv_valid in the batch")
-        idx = batch["agl_idx_m"]
-        wt = batch["agl_w_m"]
-        state_pred = y0 + pred
+        state_pred = (y0 + pred).to(self.sigma_u.dtype)
         # 该裁切下 AGL 表与去交错后的质量网格均为 (H-1, W-1); 两者必须对齐
         ny, nx = state_pred.shape[-2] - 1, state_pred.shape[-1] - 1
+        idx = batch["agl_idx_m"].to(device=state_pred.device)
+        wt = batch["agl_w_m"].to(device=state_pred.device, dtype=state_pred.dtype)
         if tuple(idx.shape[-2:]) < (ny, nx):
             raise ValueError("agl_idx_m shape does not cover destaggered mass grid")
+        idx = self._check_tables(idx, wt, n)
         # AGL 表经 place 后带一圈边, 与去交错后质量网格对齐时取左上 ny×nx
         idx = idx[..., :ny, :nx].contiguous()
         wt = wt[..., :ny, :nx].contiguous()
+        uv = batch["v2_shear_uv_valid"].to(device=state_pred.device)
+        state_pred = self._zero_invalid_state(state_pred, uv, n)
+        state_true = self._zero_invalid_state(y1.to(self.sigma_u.dtype), uv, n)
         # 两个 state 都必须与 AGL 表同 shape; agl_interp 内部会按 (ny,nx) 取
         up, vp = self._agl_fields(state_pred, idx, wt)
-        ut, vt = self._agl_fields(y1, idx, wt)
+        ut, vt = self._agl_fields(state_true, idx, wt)
         # 只取 30–50 ... 300–500 m 七对; 不使用 10–30 m 的第 0 对.
         ep = (up[:, 2:9] - up[:, 1:8] - (ut[:, 2:9] - ut[:, 1:8])) / self.dz
         ev = (vp[:, 2:9] - vp[:, 1:8] - (vt[:, 2:9] - vt[:, 1:8])) / self.dz
         valid = self._pair_valid(batch, n, idx, wt)
-        ae = torch.where(valid, ep.abs() + ev.abs(), torch.zeros((), dtype=ep.dtype, device=ep.device))
+        ae = torch.where(valid, ep.abs() + ev.abs(), ep.new_zeros(()))
         cnt = valid.to(ae.dtype).sum()
         if return_parts:
             return {"loss": (self.weight * ae.sum() / (cnt * V2_SHEAR_NORMALIZER))

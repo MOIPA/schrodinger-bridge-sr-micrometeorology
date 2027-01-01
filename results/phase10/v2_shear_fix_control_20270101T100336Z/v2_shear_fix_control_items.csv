@@ -1,0 +1,9 @@
+fold,repeat,seed,same_index,all_common_equal,n_old_keys,n_new_keys,only_in_old,only_in_new,missing_expected_added
+1,0,1001,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+1,1,1101,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+2,0,1002,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+2,1,1102,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+3,0,1003,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+3,1,1103,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+4,0,1004,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,
+4,1,1104,True,True,4,9,,agl_idx_i;agl_idx_m;agl_w_i;agl_w_m;v2_shear_uv_valid,

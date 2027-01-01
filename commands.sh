@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Reproduce the Phase 10 v2 single vertical-shear auxiliary-loss CPU check.
+# Reproduce the round-36 repair checks for the Phase 10 v2 shear auxiliary loss.
 # Caller supplies all input roots; no server path is stored here.
 set -euo pipefail
 
 : "${SBR_DATA_ROOT:?set SBR_DATA_ROOT to the root containing DL_data/ and fold statics}"
 : "${V2_SHEAR_OUT:?set V2_SHEAR_OUT to a new or reusable output directory}"
+: "${V2_SHEAR_FIX_CONTROL_OUT:?set V2_SHEAR_FIX_CONTROL_OUT}"
+: "${V2_SHEAR_FIX_GPU_OUT:?set V2_SHEAR_FIX_GPU_OUT to a JSON output path}"
 : "${PYTHON:=python3}"
 
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
@@ -13,3 +15,17 @@ export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
   --data-root "$SBR_DATA_ROOT" \
   --out-dir "$V2_SHEAR_OUT" \
   --random-crop-seeds 0,1,2
+"$PYTHON" scripts/outline/154_phase10_v2_shear_control.py \
+  --data-root "$SBR_DATA_ROOT" \
+  --out-dir "$V2_SHEAR_FIX_CONTROL_OUT" \
+  --n-batches 3
+
+# GPU smoke is optional and should only run on an idle, authorised GPU.
+# It never calls optimizer.step() and is meant to be wrapped by e.g.
+# `timeout 300s`.  It uses one GPU (CUDA_VISIBLE_DEVICES=0).
+if [[ "${RUN_GPU_SMOKE:-0}" == "1" ]]; then
+  timeout 300s "$PYTHON" scripts/outline/155_phase10_v2_shear_gpu_smoke.py \
+    --data-root "$SBR_DATA_ROOT" \
+    --out "$V2_SHEAR_FIX_GPU_OUT" \
+    --device cuda:0 --use-amp
+fi

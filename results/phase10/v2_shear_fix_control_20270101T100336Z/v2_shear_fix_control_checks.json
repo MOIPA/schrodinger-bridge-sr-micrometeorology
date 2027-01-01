@@ -1,0 +1,20 @@
+{
+  "fold_set": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_item_checks": 8,
+  "n_order_batches": 3,
+  "all_common_tensors_equal": true,
+  "all_item_common_equal": true,
+  "all_batch_common_equal": true,
+  "old_path": "return_agl_tables=False (original loader path)",
+  "new_path": "return_agl_tables=True (only adds AGL tables and pre-fill valid mask)",
+  "sample_order": "two separately built shuffled train loaders; same seed/global RNG",
+  "cpu_only": true,
+  "no_model": true,
+  "no_test_split": true,
+  "notes": "common tensors are x/y/y0/rho; new-only keys are the AGL tables and v2_shear_uv_valid; any mismatch fails the check."
+}

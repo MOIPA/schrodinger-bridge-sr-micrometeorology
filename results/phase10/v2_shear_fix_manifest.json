@@ -1,0 +1,102 @@
+{
+  "task": "Phase 10 v2 vertical-shear auxiliary loss: round-36 validity/device/AMP repair and smoke validation",
+  "branch": "experiment/phase10-v2-shear-fix",
+  "base_commit": "bdd9274ba7d682987a60c904a362da8192e470b3",
+  "generated_utc": "2027-01-01T10:07:57Z",
+  "hash_algorithm": "sha256",
+  "tests": "14 passed server (CUDA available); local 13 passed + 1 CUDA-only skip",
+  "n_files": 18,
+  "total_bytes": 66477,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 1355,
+      "sha256": "35edd1cbc35bc32cfb62b98296553b51b87076102c405bf4b3af8ae6942b9e06"
+    },
+    {
+      "path": "docs/phase10/v2_shear_loss_fix_report.md",
+      "bytes": 9938,
+      "sha256": "70f5f4d6cce84b207cbc98704fd55bb247701235c5b9e89afc17705a9ab66473"
+    },
+    {
+      "path": "src/dl_train/v2_shear_loss.py",
+      "bytes": 13979,
+      "sha256": "ca28cd525c2482fe26df7e2bf69062193c034c1b0529cb6fe8c28ccd2c0adb87"
+    },
+    {
+      "path": "tests/test_phase10_v2_shear_loss.py",
+      "bytes": 12637,
+      "sha256": "e4ce6770137ebfea53a9bacdf5c4fefcd70bf6ab39fc643d9315f7deb601e228"
+    },
+    {
+      "path": "scripts/outline/154_phase10_v2_shear_control.py",
+      "bytes": 7319,
+      "sha256": "e5ced054daad66e9a8e3a4388073d676048f714c1e364a244ddeb2f7fb735e94"
+    },
+    {
+      "path": "scripts/outline/155_phase10_v2_shear_gpu_smoke.py",
+      "bytes": 6408,
+      "sha256": "48568728f97570f59f384b06b8712ed75f64847d51ed00648da6ab5ea43385e3"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_cpu_20270101T100336Z/README.md",
+      "bytes": 593,
+      "sha256": "05714f50ecd86e5582f14ecc562992ce70027ac3209a7a79de25a098a7068792"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_cpu_20270101T100336Z/v2_shear_cpu_checks.json",
+      "bytes": 495,
+      "sha256": "736da1d2d399a543406d65f2d04bb1ee5421f19f8e0de82ae4f5a223263f7a1f"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_cpu_20270101T100336Z/v2_shear_cpu_crop_consistency.csv",
+      "bytes": 1047,
+      "sha256": "23672228113d0c14e0da3f38a81fa76d395f367fb1309887ec76d9d72298f589"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_cpu_20270101T100336Z/v2_shear_cpu_pairs.csv",
+      "bytes": 5424,
+      "sha256": "18f68e6826b45a5894555d8ed581a120d7b1240ee378b4ea0d9e0203fc2d510a"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_cpu_20270101T100336Z/v2_shear_cpu_samples.csv",
+      "bytes": 836,
+      "sha256": "0a5ea72502faa4dff5311140f20486770000c3a62f58735a0bddc55ab6db11ff"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_control_20270101T100336Z/README.md",
+      "bytes": 631,
+      "sha256": "7d2cd72b9538836c0cd29aa746fba6439a682f794c816b271ec09ea7125bc794"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_control_20270101T100336Z/v2_shear_fix_control_checks.json",
+      "bytes": 633,
+      "sha256": "37b6af8219905cffac49d78bd59534d38dd82c8ac732462b6b746d88a93e6a3d"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_control_20270101T100336Z/v2_shear_fix_control_items.csv",
+      "bytes": 755,
+      "sha256": "78859ee574a2c1fe40da1f75139d8433ed6a75d0fc3798a06432ca68fbb159e9"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_control_20270101T100336Z/v2_shear_fix_control_order.csv",
+      "bytes": 552,
+      "sha256": "94ba360f420ffe2fd02cc019faef1626f69a2efa6470afee2f9beb9356125cfc"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_gpu_20270101T100509Z/README.md",
+      "bytes": 632,
+      "sha256": "e7ab90c997a1a6affd91229d2c65c23f7250f7f057eee62848e4f3334104fc92"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_gpu_20270101T100509Z/gpu_run.log",
+      "bytes": 1793,
+      "sha256": "c9aead20100f47848a387724584dc984d3e44f97e0c6271f1defe888fe3fc567"
+    },
+    {
+      "path": "results/phase10/v2_shear_fix_gpu_20270101T100509Z/gpu_smoke.json",
+      "bytes": 1450,
+      "sha256": "526f2eec0a0d22ddaf743996ba24bad98269b60ba9b290b3cc9835b43e2ca7af"
+    }
+  ]
+}
