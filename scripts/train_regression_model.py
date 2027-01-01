@@ -53,6 +53,7 @@ from src.dl_model.model_maker import make_model
 from src.dl_train.exp_moving_ave import EMA
 from src.dl_train.optim_helper import make_optimizer
 from src.dl_train.reg_optim_helper import optimize_reg
+from src.dl_train.v2_shear_loss import V2ShearAuxLoss
 from src.utils.random_seed_helper import set_seeds
 
 # os.environ["CUBLAS_WORKSPACE_CONFIG"] = r":4096:8"  # to make calculations deterministic
@@ -118,6 +119,20 @@ if __name__ == "__main__":
             assert n_in + n_out == config.model.in_channel, (
                 f"状态 {n_out} + 条件 {n_in} != model.in_channel {config.model.in_channel}")
             logger.info(f"channel check: {n_out} (state) + {n_in} (cond) = {n_in + n_out}")
+
+        loss_config = getattr(config.train, "loss", None)
+        loss_channels = getattr(loss_config, "channels", None)
+        v2_shear_weight = float(getattr(loss_config, "v2_shear_weight", 0.0) or 0.0)
+        v2_shear_aux = None
+        if v2_shear_weight < 0:
+            raise ValueError("train.loss.v2_shear_weight must be >= 0")
+        if v2_shear_weight > 0:
+            if loss_channels is not None:
+                raise ValueError("v2_shear_weight requires train.loss.channels=None (all-channel L1)")
+            if not getattr(config.data, "return_agl_tables", False):
+                raise ValueError("v2_shear_weight requires data.return_agl_tables=True")
+            v2_shear_aux = V2ShearAuxLoss.from_dataset(ds_train, weight=v2_shear_weight).to(device)
+            logger.info(f"V2 shear auxiliary enabled: weight={v2_shear_weight}")
 
         set_seeds(config.train.seed)
         net = make_model(config.model).to(device)
@@ -206,6 +221,7 @@ if __name__ == "__main__":
                     # 缺省 None -> 全部 72 通道,既有臂行为不变。
                     loss_channels=getattr(getattr(config.train, "loss", None),
                                           "channels", None),
+                    v2_shear_loss=v2_shear_aux,
                 )
                 losses[mode] = loss
             all_scores.append(losses)

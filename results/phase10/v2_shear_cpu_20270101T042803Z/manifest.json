@@ -1,0 +1,82 @@
+{
+  "task": "Phase 10 v2 single vertical-shear auxiliary loss: CPU small-sample Torch-vs-NumPy check",
+  "branch": "experiment/phase10-v2-shear-check",
+  "base_commit": "71d41f03b4f1109721d7317796a2c4e7d610fff9",
+  "generated_utc": "2027-01-01T04:30:22Z",
+  "hash_algorithm": "sha256",
+  "tests": "8 passed (local torch2.6; server py3.13)",
+  "n_files": 14,
+  "total_bytes": 99703,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 633,
+      "sha256": "8ed52eabd4b921cdeaef343300fa31a747c8dbf4802096a499075cb0d0b43f1e"
+    },
+    {
+      "path": "docs/phase10/v2_shear_loss_report.md",
+      "bytes": 9571,
+      "sha256": "21710c37e9a958cb0d26f569f3cdbc9e0bbd694ad56211313aecdba2790c9241"
+    },
+    {
+      "path": "results/phase10/v2_shear_cpu_20270101T042803Z/README.md",
+      "bytes": 1854,
+      "sha256": "d26cc7e7724831771dc099ae6f12d23fba20422a38674568e7c27df964cb994a"
+    },
+    {
+      "path": "results/phase10/v2_shear_cpu_20270101T042803Z/v2_shear_cpu_checks.json",
+      "bytes": 495,
+      "sha256": "736da1d2d399a543406d65f2d04bb1ee5421f19f8e0de82ae4f5a223263f7a1f"
+    },
+    {
+      "path": "results/phase10/v2_shear_cpu_20270101T042803Z/v2_shear_cpu_samples.csv",
+      "bytes": 836,
+      "sha256": "0a5ea72502faa4dff5311140f20486770000c3a62f58735a0bddc55ab6db11ff"
+    },
+    {
+      "path": "results/phase10/v2_shear_cpu_20270101T042803Z/v2_shear_cpu_pairs.csv",
+      "bytes": 5424,
+      "sha256": "18f68e6826b45a5894555d8ed581a120d7b1240ee378b4ea0d9e0203fc2d510a"
+    },
+    {
+      "path": "results/phase10/v2_shear_cpu_20270101T042803Z/v2_shear_cpu_crop_consistency.csv",
+      "bytes": 1047,
+      "sha256": "23672228113d0c14e0da3f38a81fa76d395f367fb1309887ec76d9d72298f589"
+    },
+    {
+      "path": "scripts/outline/153_phase10_v2_shear_cpu_check.py",
+      "bytes": 13774,
+      "sha256": "ec8f42266166c21fd8f457199756d84c709648c2865f221ed396c9e1115ddc5e"
+    },
+    {
+      "path": "tests/test_phase10_v2_shear_loss.py",
+      "bytes": 7621,
+      "sha256": "3c394f913166326f58eb1669f0b986f44afbdad86214c770eebdb8a3eeb2d439"
+    },
+    {
+      "path": "src/dl_config/base_config.py",
+      "bytes": 2690,
+      "sha256": "4a4e9f85f43e1ac1e1058a1d19b7b538547d6049fcf360545a972890897987c0"
+    },
+    {
+      "path": "src/dl_data/dataset_wind_canvas.py",
+      "bytes": 25732,
+      "sha256": "4c0f956a9ea4cfd34f8e103ee5233f892db0c0021bdf785bae4f27a03af582e5"
+    },
+    {
+      "path": "src/dl_train/reg_optim_helper.py",
+      "bytes": 6100,
+      "sha256": "ca28fa97676f19d740ca7e1eedc37fd6cafb4003f083a18246d9bcdd22aaee50"
+    },
+    {
+      "path": "src/dl_train/v2_shear_loss.py",
+      "bytes": 10098,
+      "sha256": "dba800a54b62f02cbc3cc7764061dd735f3fd453e453209041203154eab54572"
+    },
+    {
+      "path": "scripts/train_regression_model.py",
+      "bytes": 13828,
+      "sha256": "ae7de73d47bc5e728f2adea30132500b8845c14e7b838c80d15f9134f9bff4a4"
+    }
+  ]
+}

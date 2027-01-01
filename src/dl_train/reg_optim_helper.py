@@ -39,6 +39,7 @@ def optimize_reg(
     ema: EMA,
     ema_net: nn.Module,
     loss_channels: typing.Optional[typing.Sequence[int]] = None,
+    v2_shear_loss: typing.Optional[typing.Callable[..., torch.Tensor]] = None,
 ) -> float:
     """跑一个 epoch(或一次 valid/test),返回平均损失。
 
@@ -47,7 +48,13 @@ def optimize_reg(
 
     `loss_channels`:可选通道索引(如 phase8 的 [70, 71] = u10/v10)。None 时
     逐通道 L1,与历史行为完全一致;给定列表时训练与验证损失都只在这些通道上算。
+
+    `v2_shear_loss`:可选的 V2 单一切变辅助项 callable,只在 train 分支调用,
+    返回已含权重的标量并加到总损失。None 时不执行任何额外计算(旧路径完全不变).
+    该项只允许配合全通道 L1(loss_channels=None),否则含义不清。
     """
+    if v2_shear_loss is not None and loss_channels is not None:
+        raise ValueError("v2_shear_loss requires loss_channels=None")
     def _reg_l1(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
         if loss_channels is not None:
             idx = torch.as_tensor(list(loss_channels), device=pred.device,
@@ -94,6 +101,8 @@ def optimize_reg(
                 with torch.cuda.amp.autocast(enabled=True):
                     pred = net(yt=y0, y_cond=y_cond, gamma=gamma_fixed)
                     loss = _reg_l1(pred, y1 - y0)
+                if v2_shear_loss is not None:
+                    loss = loss + v2_shear_loss(pred=pred, y0=y0, y1=y1, batch=batch)
 
                 # 检查 loss 是否 NaN/Inf，是则跳过这个 batch
                 if not torch.isfinite(loss):
@@ -110,6 +119,8 @@ def optimize_reg(
                 # Standard CPU training forward and backward pass
                 pred = net(yt=y0, y_cond=y_cond, gamma=gamma_fixed)
                 loss = _reg_l1(pred, y1 - y0)
+                if v2_shear_loss is not None:
+                    loss = loss + v2_shear_loss(pred=pred, y0=y0, y1=y1, batch=batch)
 
                 # 检查 loss 是否 NaN/Inf，是则跳过这个 batch
                 if not torch.isfinite(loss):

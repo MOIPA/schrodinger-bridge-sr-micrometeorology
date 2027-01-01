@@ -67,6 +67,8 @@ class BaseLossConfig(YamlConfig):
     # 可选:只在给定通道索引上计算损失(phase8 10 m-only 监督对照用)。
     # None = 全部通道,与既有行为逐键一致。
     channels: typing.Optional[typing.List[int]] = None
+    # 第 35 轮 V2 单一切变辅助项权重; 0 = 关闭, 不产生任何额外计算.
+    v2_shear_weight: float = 0.0
 
 
 @dataclasses.dataclass()

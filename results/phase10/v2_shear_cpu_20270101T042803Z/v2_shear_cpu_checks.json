@@ -1,0 +1,16 @@
+{
+  "n_folds": 4,
+  "n_pairs": 7,
+  "crop_seed_base": 1000,
+  "max_abs_loss_diff_torch_numpy": 1.7462298274040222e-09,
+  "max_abs_mae_diff_torch_numpy": 0.0,
+  "all_valid_mask_all_true": true,
+  "n_masks_checked": 16,
+  "all_fold_fixed_crop_aligned": true,
+  "torch_dtype": "float32",
+  "n_sample_rows": 4,
+  "n_pair_rows": 28,
+  "n_crop_rows": 12,
+  "asserts_pass": true,
+  "note": "CPU small sample; prediction is y0 (zero residual), not a model; no training, no model, no test set, no GPU."
+}

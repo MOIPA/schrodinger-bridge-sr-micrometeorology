@@ -480,4 +480,15 @@ class DatasetWindCanvas(Dataset):
             for k in AGL_TABLE_SUFFIXES:
                 out['agl_' + k] = cropped[at:at + self.agl_tables[k].shape[0]]
                 at += self.agl_tables[k].shape[0]
+            # V2 切变辅助项用的 pre-fill 有效性掩码 (bool, 2L+2,H,W):
+            # 顺序为 U(L),V(L),U10,V10; y 与 y0 在对应通道都有限才为 True.
+            # 必须在 nan_to_num 之前取, 否则缺失点会被填成 0.0 而“看起来有限”.
+            nlev = (n - 3) // 3
+            uv_y = torch.cat((out['y'][:nlev], out['y'][nlev:2 * nlev], out['y'][-2:]), 0)
+            uv_y0 = torch.cat((out['y0'][:nlev], out['y0'][nlev:2 * nlev], out['y0'][-2:]), 0)
+            out['v2_shear_uv_valid'] = torch.isfinite(uv_y) & torch.isfinite(uv_y0)
+            filled = {k: torch.nan_to_num(v, self.c.missing_value) for k, v in out.items()
+                      if k != 'v2_shear_uv_valid'}
+            filled['v2_shear_uv_valid'] = out['v2_shear_uv_valid']
+            return filled
         return {k: torch.nan_to_num(v, self.c.missing_value) for k, v in out.items()}
