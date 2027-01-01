@@ -1,0 +1,67 @@
+{
+  "task": "Phase 10 v2 weather_hourly PBLH/HFX source-chain audit, 12 UTC times x d01/d02",
+  "branch": "experiment/phase10-v2-pbl-source",
+  "base_commit": "9f84fef9dc533a9b7d05c3bdfc83b611a6c8f382",
+  "generated_utc": "2027-01-01T03:45:09Z",
+  "hash_algorithm": "sha256",
+  "tests": "11 passed",
+  "n_files": 11,
+  "total_bytes": 126903,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 1107,
+      "sha256": "22ca8846d81baf2a8bdefffe572aa9e6aa5923abe0103c5bf8f34f9c8ee9644c"
+    },
+    {
+      "path": "docs/phase10/v2_pbl_source_report.md",
+      "bytes": 18377,
+      "sha256": "fd8f43312e16ffd1973153497be7b6b8bbf8046703d6cd8397f7f1d3029f518b"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/README.md",
+      "bytes": 2310,
+      "sha256": "6c38ff8d361e15de0468337d3a680ba54c75bcbbb56aeef8ca1a756801eac313"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/v2_pbl_source_checks.json",
+      "bytes": 3514,
+      "sha256": "a0ec4797b76653f7f8f7f06d07d48df672bc7dd19a0b1c504139e0e336a6a92c"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/v2_pbl_source_recompute_12h.csv",
+      "bytes": 18065,
+      "sha256": "2e5c429cd05962bc8f21c3c37fdb5cf98cc94483ce24675fe60201900b360f5b"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/v2_pbl_source_regrid_footprint.csv",
+      "bytes": 811,
+      "sha256": "c456fa778a0f9c0bb6c6a8e9aa7ca5659bdf3d1d489c66565b1295fd7e576b48"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/v2_pbl_source_selected_hours.csv",
+      "bytes": 454,
+      "sha256": "02c2e9832e4175cb8b510a9b87ee8184dd3b2eae33fbe414243a0f9dd53ef7da"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/v2_pbl_source_variable_availability_by_time.csv",
+      "bytes": 49415,
+      "sha256": "e34886c9a9500439db01760b5d487cc4cbb7e3be042a733045373a75230e14d0"
+    },
+    {
+      "path": "results/phase10/v2_pbl_source_20270101T034003Z/v2_pbl_source_variable_availability_summary.csv",
+      "bytes": 3635,
+      "sha256": "40e7b2842290c1237b9abf586d48f1e603ee9fbd544bc5b976492cfb926c688d"
+    },
+    {
+      "path": "scripts/outline/152_phase10_v2_pbl_source_audit.py",
+      "bytes": 20766,
+      "sha256": "941f3965df11ce0ac21f0cd16bdc4d178968d327aa39434e31d312573a495b69"
+    },
+    {
+      "path": "tests/test_phase10_v2_pbl_source_audit.py",
+      "bytes": 8449,
+      "sha256": "ca141d3ead2bb74f40fe50d634297c9d9a606c64c6654761c47193ed3118b6a9"
+    }
+  ]
+}

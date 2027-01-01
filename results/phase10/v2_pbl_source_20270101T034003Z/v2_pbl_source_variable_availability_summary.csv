@@ -1,0 +1,27 @@
+domain,variable,n_time_checked,n_values_checked,n_masked_total,n_nonfinite_total,n_default_fill_total,units,description,dims,dtype,min,max,has__FillValue,has_missing_value,has_valid_range,has_scale_factor,has_add_offset
+d01,HFX,12,324000,0,0,0,W m-2,UPWARD HEAT FLUX AT THE SURFACE,150x180,float32,-126.74663543701172,315.765380859375,False,False,False,False,False
+d01,HGT,12,324000,0,0,0,m,Terrain Height,150x180,float32,-13.82166576385498,5696.384765625,False,False,False,False,False
+d01,P,12,19764000,0,0,0,Pa,perturbation pressure,61x150x180,float32,-1133.0546875,2674.765625,False,False,False,False,False
+d01,PB,12,19764000,0,0,0,Pa,BASE STATE PRESSURE,61x150x180,float32,7537.4501953125,99862.078125,False,False,False,False,False
+d01,PBLH,12,324000,0,0,0,m,PBL HEIGHT,150x180,float32,43.06640625,4833.6376953125,False,False,False,False,False
+d01,PH,12,20088000,0,0,0,m2 s-2,perturbation geopotential,62x150x180,float32,0.0,11021.984375,False,False,False,False,False
+d01,PHB,12,20088000,0,0,0,m2 s-2,base-state geopotential,62x150x180,float32,-135.590576171875,195218.03125,False,False,False,False,False
+d01,PSFC,12,324000,0,0,0,Pa,SFC PRESSURE,150x180,float32,50804.65234375,101748.1484375,False,False,False,False,False
+d01,Q2,12,324000,0,0,0,kg kg-1,QV at 2 M,150x180,float32,0.0015641794307157397,0.025427505373954773,False,False,False,False,False
+d01,QVAPOR,12,19764000,0,0,0,kg kg-1,Water vapor mixing ratio,61x150x180,float32,-2.9792387067573145e-05,0.024915950372815132,False,False,False,False,False
+d01,T,12,19764000,0,0,0,K,perturbation potential temperature theta-t0,61x150x180,float32,-10.168212890625,147.54425048828125,False,False,False,False,False
+d01,T2,12,324000,0,0,0,K,TEMP at 2 M,150x180,float32,262.9023742675781,312.3575744628906,False,False,False,False,False
+d01,UST,12,324000,0,0,0,m s-1,U* IN SIMILARITY THEORY,150x180,float32,0.0005006093415431678,1.6241103410720825,False,False,False,False,False
+d02,HFX,12,216000,0,0,0,W m-2,UPWARD HEAT FLUX AT THE SURFACE,120x150,float32,-93.50354766845703,283.5191345214844,False,False,False,False,False
+d02,HGT,12,216000,0,0,0,m,Terrain Height,120x150,float32,-9.38027286529541,1431.2337646484375,False,False,False,False,False
+d02,P,12,13176000,0,0,0,Pa,perturbation pressure,61x120x150,float32,-716.75,1482.046875,False,False,False,False,False
+d02,PB,12,13176000,0,0,0,Pa,BASE STATE PRESSURE,61x120x150,float32,7537.4501953125,99811.9921875,False,False,False,False,False
+d02,PBLH,12,216000,0,0,0,m,PBL HEIGHT,120x150,float32,51.6729736328125,2061.4140625,False,False,False,False,False
+d02,PH,12,13392000,0,0,0,m2 s-2,perturbation geopotential,62x120x150,float32,0.0,10066.5400390625,False,False,False,False,False
+d02,PHB,12,13392000,0,0,0,m2 s-2,base-state geopotential,62x120x150,float32,-92.02046203613281,195218.015625,False,False,False,False,False
+d02,PSFC,12,216000,0,0,0,Pa,SFC PRESSURE,120x150,float32,84601.2421875,101205.6484375,False,False,False,False,False
+d02,Q2,12,216000,0,0,0,kg kg-1,QV at 2 M,120x150,float32,0.014977121725678444,0.026368604972958565,False,False,False,False,False
+d02,QVAPOR,12,13176000,0,0,0,kg kg-1,Water vapor mixing ratio,61x120x150,float32,-3.529848299876903e-06,0.023914135992527008,False,False,False,False,False
+d02,T,12,13176000,0,0,0,K,perturbation potential temperature theta-t0,61x120x150,float32,-1.594482421875,127.91241455078125,False,False,False,False,False
+d02,T2,12,216000,0,0,0,K,TEMP at 2 M,120x150,float32,292.30828857421875,308.9341735839844,False,False,False,False,False
+d02,UST,12,216000,0,0,0,m s-1,U* IN SIMILARITY THEORY,120x150,float32,0.003336820751428604,1.610474705696106,False,False,False,False,False
