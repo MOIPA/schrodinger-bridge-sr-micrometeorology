@@ -1,0 +1,299 @@
+{
+  "task": "Phase 10 mainline MYJ 2020-07 WRF time-continuity audit",
+  "branch": "experiment/phase10-time-continuity",
+  "base_commit": "c0ce71c",
+  "generated_utc": "2027-01-01T02:15:32Z",
+  "read_only": true,
+  "no_model_run": true,
+  "expected_hours": 744,
+  "domains": {
+    "d01": {
+      "n_files": 31,
+      "restart_attr_names": [],
+      "restart_var_names": [],
+      "n_flag_restart_files": 0,
+      "n_filename_mismatch": 0,
+      "frames_per_file_values": [
+        24
+      ],
+      "first_frame": "2020-07-01 00:00:00",
+      "last_frame": "2020-07-31 23:00:00"
+    },
+    "d02": {
+      "n_files": 31,
+      "restart_attr_names": [],
+      "restart_var_names": [],
+      "n_flag_restart_files": 0,
+      "n_filename_mismatch": 0,
+      "frames_per_file_values": [
+        24
+      ],
+      "first_frame": "2020-07-01 00:00:00",
+      "last_frame": "2020-07-31 23:00:00"
+    },
+    "d04": {
+      "n_files": 744,
+      "restart_attr_names": [],
+      "restart_var_names": [],
+      "n_flag_restart_files": 0,
+      "n_filename_mismatch": 0,
+      "frames_per_file_values": [
+        6
+      ],
+      "first_frame": "2020-07-01 00:00:00",
+      "last_frame": "2020-07-31 23:50:00"
+    }
+  },
+  "checks": {
+    "all_domains_744_hours_present": true,
+    "d01_d02_hourly_xtime_equal": true,
+    "d04_xtime_matches_d01_within_0p1_min": true,
+    "d01_d02_d04_hourly_sim_start_equal": true,
+    "d01_d02_d04_hourly_start_date_equal": true,
+    "d01_d02_d04_it_decrease_flags_equal": true,
+    "d01_d02_d04_xtime_decrease_flags_equal": true,
+    "d01_d02_d04_clock_reset_flags_equal": true,
+    "d01_d02_d04_sim_start_change_flags_equal": true,
+    "d01_d02_d04_start_date_change_flags_equal": true,
+    "d01_d02_one_hourly_record_each_hour": true,
+    "d04_six_records_each_hour": true,
+    "d04_all_six_ten_minute_frames_each_hour": true,
+    "d04_exactly_one_minute0_frame_each_hour": true,
+    "test_fold_exactly_one_or_zero_per_hour": true,
+    "test_fold_has_168_hours_each": true
+  },
+  "coverage": {
+    "d01": {
+      "n_expected": 744,
+      "n_observed": 744,
+      "n_unique": 744,
+      "n_duplicate": 0,
+      "n_missing": 0,
+      "n_extra": 0,
+      "first": "2020-07-01 00:00:00",
+      "last": "2020-07-31 23:00:00",
+      "all_expected": true
+    },
+    "d02": {
+      "n_expected": 744,
+      "n_observed": 744,
+      "n_unique": 744,
+      "n_duplicate": 0,
+      "n_missing": 0,
+      "n_extra": 0,
+      "first": "2020-07-01 00:00:00",
+      "last": "2020-07-31 23:00:00",
+      "all_expected": true
+    },
+    "d04": {
+      "n_expected": 4464,
+      "n_observed": 4464,
+      "n_unique": 4464,
+      "n_duplicate": 0,
+      "n_missing": 0,
+      "n_extra": 0,
+      "first": "2020-07-01 00:00:00",
+      "last": "2020-07-31 23:50:00",
+      "all_expected": true
+    }
+  },
+  "boundaries": [
+    {
+      "hour_index": 120,
+      "utc": "2020-07-06 00:00",
+      "sim_start_before": "2020-06-30_00:00:00",
+      "sim_start_after": "2020-07-05_00:00:00",
+      "it_before": 13119,
+      "it_after": 2020,
+      "xtime_before": 8580.0,
+      "xtime_after": 1440.0,
+      "clock_reset": true
+    },
+    {
+      "hour_index": 240,
+      "utc": "2020-07-11 00:00",
+      "sim_start_before": "2020-07-05_00:00:00",
+      "sim_start_after": "2020-07-10_00:00:00",
+      "it_before": 13306,
+      "it_after": 2449,
+      "xtime_before": 8580.0,
+      "xtime_after": 1440.0,
+      "clock_reset": true
+    },
+    {
+      "hour_index": 360,
+      "utc": "2020-07-16 00:00",
+      "sim_start_before": "2020-07-10_00:00:00",
+      "sim_start_after": "2020-07-15_00:00:00",
+      "it_before": 12776,
+      "it_after": 2298,
+      "xtime_before": 8580.0,
+      "xtime_after": 1440.0,
+      "clock_reset": true
+    },
+    {
+      "hour_index": 480,
+      "utc": "2020-07-21 00:00",
+      "sim_start_before": "2020-07-15_00:00:00",
+      "sim_start_after": "2020-07-20_00:00:00",
+      "it_before": 13909,
+      "it_after": 2270,
+      "xtime_before": 8580.0,
+      "xtime_after": 1440.0,
+      "clock_reset": true
+    },
+    {
+      "hour_index": 600,
+      "utc": "2020-07-26 00:00",
+      "sim_start_before": "2020-07-20_00:00:00",
+      "sim_start_after": "2020-07-25_00:00:00",
+      "it_before": 13519,
+      "it_after": 1940,
+      "xtime_before": 8580.0,
+      "xtime_after": 1440.0,
+      "clock_reset": true
+    },
+    {
+      "hour_index": 672,
+      "utc": "2020-07-29 00:00",
+      "sim_start_before": "2020-07-25_00:00:00",
+      "sim_start_after": "2020-07-28_00:00:00",
+      "it_before": 8040,
+      "it_after": 2100,
+      "xtime_before": 5700.0,
+      "xtime_after": 1440.0,
+      "clock_reset": true
+    }
+  ],
+  "counts": {
+    "clock_reset_hours_d01": 6,
+    "sim_start_change_hours": 6,
+    "start_date_change_hours": 11,
+    "start_date_change_without_clock_reset": 6,
+    "start_date_change_with_clock_reset": 5,
+    "time_gap_hours": 0,
+    "duplicate_hours": 0,
+    "n_segments_sim_start": 7,
+    "d04_minus_d01_xtime_max_abs_min": 0.0498046875,
+    "hours_with_d04_xtime_fractional": 212
+  },
+  "restart_evidence": {
+    "flag_restart_attr_files": 0,
+    "restart_named_attr_names": [],
+    "restart_named_var_names": [],
+    "namelist_files_in_wrf_dir": [],
+    "wrfrst_files_in_wrf_dir": [],
+    "note": "absence of a history-file flag does not prove no restart; classification is not asserted"
+  },
+  "event_categories": {
+    "clock_reset_with_sim_start_change": 18,
+    "start_date_change_only": 18
+  },
+  "segments": [
+    {
+      "segment": 0,
+      "sim_start_date": "2020-06-30_00:00:00",
+      "start_utc": "2020-07-01 00:00",
+      "end_utc": "2020-07-05 23:00",
+      "n_hours": 120,
+      "start_hour_index": 0,
+      "start_is_clock_reset": false
+    },
+    {
+      "segment": 1,
+      "sim_start_date": "2020-07-05_00:00:00",
+      "start_utc": "2020-07-06 00:00",
+      "end_utc": "2020-07-10 23:00",
+      "n_hours": 120,
+      "start_hour_index": 120,
+      "start_is_clock_reset": true
+    },
+    {
+      "segment": 2,
+      "sim_start_date": "2020-07-10_00:00:00",
+      "start_utc": "2020-07-11 00:00",
+      "end_utc": "2020-07-15 23:00",
+      "n_hours": 120,
+      "start_hour_index": 240,
+      "start_is_clock_reset": true
+    },
+    {
+      "segment": 3,
+      "sim_start_date": "2020-07-15_00:00:00",
+      "start_utc": "2020-07-16 00:00",
+      "end_utc": "2020-07-20 23:00",
+      "n_hours": 120,
+      "start_hour_index": 360,
+      "start_is_clock_reset": true
+    },
+    {
+      "segment": 4,
+      "sim_start_date": "2020-07-20_00:00:00",
+      "start_utc": "2020-07-21 00:00",
+      "end_utc": "2020-07-25 23:00",
+      "n_hours": 120,
+      "start_hour_index": 480,
+      "start_is_clock_reset": true
+    },
+    {
+      "segment": 5,
+      "sim_start_date": "2020-07-25_00:00:00",
+      "start_utc": "2020-07-26 00:00",
+      "end_utc": "2020-07-28 23:00",
+      "n_hours": 72,
+      "start_hour_index": 600,
+      "start_is_clock_reset": true
+    },
+    {
+      "segment": 6,
+      "sim_start_date": "2020-07-28_00:00:00",
+      "start_utc": "2020-07-29 00:00",
+      "end_utc": "2020-07-31 23:00",
+      "n_hours": 72,
+      "start_hour_index": 672,
+      "start_is_clock_reset": true
+    }
+  ],
+  "test_folds": [
+    {
+      "fold": 1,
+      "test_start": "2020-07-04 00:00",
+      "test_end": "2020-07-10 23:00",
+      "n_test_hours": 168,
+      "n_clock_reset_boundaries": 1,
+      "clock_reset_boundaries": "2020-07-06 00:00",
+      "n_segments_covered": 2,
+      "segments_covered": "0|1"
+    },
+    {
+      "fold": 2,
+      "test_start": "2020-07-11 00:00",
+      "test_end": "2020-07-17 23:00",
+      "n_test_hours": 168,
+      "n_clock_reset_boundaries": 2,
+      "clock_reset_boundaries": "2020-07-11 00:00|2020-07-16 00:00",
+      "n_segments_covered": 2,
+      "segments_covered": "2|3"
+    },
+    {
+      "fold": 3,
+      "test_start": "2020-07-18 00:00",
+      "test_end": "2020-07-24 23:00",
+      "n_test_hours": 168,
+      "n_clock_reset_boundaries": 1,
+      "clock_reset_boundaries": "2020-07-21 00:00",
+      "n_segments_covered": 2,
+      "segments_covered": "3|4"
+    },
+    {
+      "fold": 4,
+      "test_start": "2020-07-25 00:00",
+      "test_end": "2020-07-31 23:00",
+      "n_test_hours": 168,
+      "n_clock_reset_boundaries": 2,
+      "clock_reset_boundaries": "2020-07-26 00:00|2020-07-29 00:00",
+      "n_segments_covered": 3,
+      "segments_covered": "4|5|6"
+    }
+  ]
+}

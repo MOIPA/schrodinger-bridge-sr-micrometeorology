@@ -1,0 +1,67 @@
+{
+  "task": "Phase 10 mainline MYJ 2020-07 WRF time-continuity audit",
+  "branch": "experiment/phase10-time-continuity",
+  "base_commit": "c0ce71c",
+  "generated_utc": "2027-01-01T02:19:12Z",
+  "hash_algorithm": "sha256",
+  "tests": "6 passed",
+  "n_files": 11,
+  "total_bytes": 317295,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 619,
+      "sha256": "9b3d1b070f4ae78f5561bf65b3437f8c97b6325b365432ee9afac6707337ea43"
+    },
+    {
+      "path": "docs/phase10/time_continuity_report.md",
+      "bytes": 10018,
+      "sha256": "38b09610ab5335a5a1c2b94a24f096b0695d3df072b3f7255e3e552d82ef3694"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/README.md",
+      "bytes": 1757,
+      "sha256": "11600046361517918a9faa8e54a5ae7ae1524ca889e278fb73253bcf76f9a30e"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/time_continuity_domains.csv",
+      "bytes": 595,
+      "sha256": "75ef7c7113f3d970636db046d2c948bf1323c11c1e35509c382db05afe2e363f"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/time_continuity_hourly.csv",
+      "bytes": 259975,
+      "sha256": "457a8bc29de7bbbc77a307535bf63176ce8d85587d8e18710bc2283bc4969fc0"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/time_continuity_segments.csv",
+      "bytes": 567,
+      "sha256": "ced599873c84645cff5b90330fbe8269b82aa5da385277ab45aeee06cb4d362b"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/time_continuity_summary.json",
+      "bytes": 8386,
+      "sha256": "8be8d4c2a89b01a2b6f41d981053f242ca8190a07dcb55092016f6465e029728"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/time_continuity_test_folds.csv",
+      "bytes": 418,
+      "sha256": "e8ff2edea707ee5c984c9efe567ab95e3e261fe09de1e2bde00f7f52099ad48d"
+    },
+    {
+      "path": "results/phase10/time_continuity_20270101T021527Z/time_continuity_transitions.csv",
+      "bytes": 8966,
+      "sha256": "4ae6c5ad5775ce3ed503f249ebdd635a0ff20eb68cbafec9d2be5090a380e68f"
+    },
+    {
+      "path": "scripts/outline/150_phase10_time_continuity_audit.py",
+      "bytes": 20904,
+      "sha256": "3b91e8ac529a07916e42b93e276aa9855c7f799433736323c78862e09a2c2ca9"
+    },
+    {
+      "path": "tests/test_phase10_time_continuity_audit.py",
+      "bytes": 5090,
+      "sha256": "7fff639be22151bbf19044323e463933e6aefec2cd5d218a8e51e9dd755ca368"
+    }
+  ]
+}

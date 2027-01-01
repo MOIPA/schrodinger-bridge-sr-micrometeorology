@@ -1,0 +1,4 @@
+domain,n_files,n_expected,n_observed,n_unique,n_duplicate,n_missing,n_extra,first,last,all_expected,records_per_file,n_filename_mismatch,n_flag_restart_files,n_it_decrease_all_frames,n_xtime_decrease_all_frames,n_it_decrease_hourly,n_xtime_decrease_hourly,n_clock_reset_hourly,n_sim_start_change,n_start_date_change
+d01,31,744,744,744,0,0,0,2020-07-01 00:00:00,2020-07-31 23:00:00,True,24,0,0,6,6,6,6,6,6,11
+d02,31,744,744,744,0,0,0,2020-07-01 00:00:00,2020-07-31 23:00:00,True,24,0,0,6,6,6,6,6,6,11
+d04,744,4464,4464,4464,0,0,0,2020-07-01 00:00:00,2020-07-31 23:50:00,True,6,0,0,6,6,6,6,6,6,11
