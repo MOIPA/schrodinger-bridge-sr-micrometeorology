@@ -1,0 +1,99 @@
+{
+  "role": "phase10 round41 V3-B1 AGL vertical-interpolation coefficient audit (de-identified manifest)",
+  "branch": "experiment/phase10-v3-agl-audit",
+  "base_commit": "d3a8624",
+  "manifest_created_utc": "20270102T070525Z",
+  "n_files": 17,
+  "checks": {
+    "n_checks": 27,
+    "all_pass": true,
+    "n_tests_new": 12
+  },
+  "files": [
+    {
+      "path": "commands.sh",
+      "sha256": "43ee822395318dab821eeb158bbc4ae5b202d91ba9fa97bfe4ed26724854d476",
+      "bytes": 4344
+    },
+    {
+      "path": "docs/phase10/v3_agl_audit_report.md",
+      "sha256": "ce905d65bb017c8981719a4adf2e5ed8a897bc58f9a9832fce6135094ab10cb9",
+      "bytes": 8643
+    },
+    {
+      "path": "scripts/outline/164_phase10_v3_agl_audit.py",
+      "sha256": "1c2371fa9874ac53bfffb70bda50f8957f999fe96b7fe2c85bfa636ebaaee58b",
+      "bytes": 23440
+    },
+    {
+      "path": "tests/test_phase10_v3_agl_audit.py",
+      "sha256": "9ab718bd9eba4b993979288343fc5eb7941155fb6d638eb0a57f2797d478d6d1",
+      "bytes": 5457
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/README.md",
+      "sha256": "62774b223a22e11ea2849f8118a2940a2083075f8f61d10c757268015e4305e0",
+      "bytes": 3448
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/REPORT.md",
+      "sha256": "ce905d65bb017c8981719a4adf2e5ed8a897bc58f9a9832fce6135094ab10cb9",
+      "bytes": 8643
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_audit_summary.json",
+      "sha256": "d63f86727f40397081afc1dc4392bc4b6b0d878cb37caa7d431824c9aa3a8f25",
+      "bytes": 1430
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_by_fold.csv",
+      "sha256": "a897d668696b45cf74f342b5c6d2d0a1c1963fb91643a6bd7074a0bb53f79a23",
+      "bytes": 4840
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_checks.json",
+      "sha256": "5a2e2b7783d36f7a2a35cc114818bf5b98d4832ee193532107fedabe1fb4948a",
+      "bytes": 929
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_dynamic_heights.csv",
+      "sha256": "b2d762094c24f9bad55bdc121cead92f964c15c8d7dc02ce1465c5be918cbae2",
+      "bytes": 19203
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_dynamic_levels.csv",
+      "sha256": "2eec3920ad01cf31b06519abd5d5b8b72ba23a4f28d32d161faeffcdedd43486",
+      "bytes": 27057
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_dynamic_times.csv",
+      "sha256": "9259ea5df61ff9f59052e20285f77506e0d40f6582f7f36b8cf3fd341b670f52",
+      "bytes": 4061
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_gradient_comparisons.csv",
+      "sha256": "82877060946d856f232eb13eaa3cf7d267a2cc9ed2564983275edc447519e286",
+      "bytes": 1958
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_heights.csv",
+      "sha256": "6473f879b6f7df2e56da8de99221bef0aaa2c59689b53387537e450c39b6847c",
+      "bytes": 2163
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_pairs.csv",
+      "sha256": "4c80ced04ea625d78ba933f20839847f5834ce299f78e496d440b621cc252400",
+      "bytes": 807
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_synthetic_logz.csv",
+      "sha256": "4de6d85cd794f602c96c6945e7fb01e937d0760e80ed63203773b5e35b41c6a1",
+      "bytes": 780
+    },
+    {
+      "path": "results/phase10/v3_agl_audit_20270102T065927Z/v3_agl_synthetic_logz.json",
+      "sha256": "4de6d85cd794f602c96c6945e7fb01e937d0760e80ed63203773b5e35b41c6a1",
+      "bytes": 780
+    }
+  ]
+}

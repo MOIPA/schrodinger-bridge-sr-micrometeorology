@@ -68,3 +68,20 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
 
 "$PYTHON" -m unittest tests.test_phase10_v3_endpoint tests.test_phase10_v3_endpoint_fix -q
 "$PYTHON" scripts/outline/163_phase10_v3_endpoint_fix.py --out "$V3_ENDPOINT_FIX_OUT"
+
+# ---- Round 41: V3-B1 vertical-interpolation coefficient audit (CPU) -------
+# Read-only.  Input roots point at the frozen round-3 diagnostic archive and
+# the round-37 structural-v2 archive.  Output is a new sibling directory.
+: "${V3_AGL_AUDIT_OUT:?set V3_AGL_AUDIT_OUT to a new output directory}"
+: "${V3_AGL_AUDIT_STATICS:?set V3_AGL_AUDIT_STATICS to the four-fold statics root}"
+: "${V3_AGL_AUDIT_WRF:?set V3_AGL_AUDIT_WRF to the d04 wrfout root}"
+: "${V3_AGL_AUDIT_ROUND3:?set V3_AGL_AUDIT_ROUND3 to the frozen round-3 archive}"
+: "${V3_AGL_AUDIT_V2:?set V3_AGL_AUDIT_V2 to the frozen round-37 archive}"
+
+"$PYTHON" -m unittest tests.test_phase10_v3_agl_audit -q
+"$PYTHON" scripts/outline/164_phase10_v3_agl_audit.py \
+  --round3 "$V3_AGL_AUDIT_ROUND3" \
+  --v2 "$V3_AGL_AUDIT_V2" \
+  --statics-dir "$V3_AGL_AUDIT_STATICS" \
+  --wrf-root "$V3_AGL_AUDIT_WRF" \
+  --out "$V3_AGL_AUDIT_OUT"
