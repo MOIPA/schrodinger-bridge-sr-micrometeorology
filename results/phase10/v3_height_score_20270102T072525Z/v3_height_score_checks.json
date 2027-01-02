@@ -1,0 +1,23 @@
+{
+  "12_selected_hours": true,
+  "all_168_stamps_unique": true,
+  "loader_round3_v2_same_order": true,
+  "chosen_batches_match_original": true,
+  "all_scores_have_n_11880": true,
+  "all_rmse_finite": true,
+  "dyn_w_mean_matches_164": true,
+  "dynamic_meta_minus1_zero": true,
+  "dynamic_10m_anchor": true,
+  "b0_same_across_models": true,
+  "truth_same_across_models": true,
+  "dynamic_w_min": 0.0,
+  "dynamic_w_max": 0.9999999403953552,
+  "dynamic_w_in_0_1": true,
+  "all_methods_A_B_C_present": true,
+  "elapsed_within_budget": true,
+  "gpu_peak_alloc_bytes": 1334649856,
+  "static_archive_wind_max_absdiff": 0.0,
+  "static_archive_shear_max_absdiff": 0.0,
+  "static_archive_wind_within_1e5": true,
+  "static_archive_shear_within_1e6": true
+}

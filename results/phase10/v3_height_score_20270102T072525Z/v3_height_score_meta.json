@@ -1,0 +1,50 @@
+{
+  "task": "Round 42 V3-B2 static-vs-dynamic AGL paired scoring",
+  "utc_hours": [
+    "2020-07-04T00:00:00",
+    "2020-07-04T12:00:00",
+    "2020-07-11T00:00:00",
+    "2020-07-11T12:00:00",
+    "2020-07-18T00:00:00",
+    "2020-07-18T12:00:00",
+    "2020-07-25T00:00:00",
+    "2020-07-25T12:00:00",
+    "2020-07-30T00:00:00",
+    "2020-07-30T12:00:00",
+    "2020-07-31T00:00:00",
+    "2020-07-31T12:00:00"
+  ],
+  "fold_hours": {
+    "1": [
+      "2020-07-04T00:00:00",
+      "2020-07-04T12:00:00"
+    ],
+    "2": [
+      "2020-07-11T00:00:00",
+      "2020-07-11T12:00:00"
+    ],
+    "3": [
+      "2020-07-18T00:00:00",
+      "2020-07-18T12:00:00"
+    ],
+    "4": [
+      "2020-07-25T00:00:00",
+      "2020-07-25T12:00:00",
+      "2020-07-30T00:00:00",
+      "2020-07-30T12:00:00",
+      "2020-07-31T00:00:00",
+      "2020-07-31T12:00:00"
+    ]
+  },
+  "device": "NVIDIA RTX PRO 5000 Blackwell",
+  "torch": "2.14.1+cu130",
+  "elapsed_s": 44.47469186782837,
+  "budget_seconds": 1800,
+  "task_start": "2027-01-02T07:11:53Z",
+  "peak_gpu_alloc_bytes": 1334649856,
+  "n_forward_calls": 24,
+  "n_selected_hours_per_model": 12,
+  "n_weight_updates": 0,
+  "n_trained_params": 0,
+  "notes": "B0 is the original y0 interpolation; R3 is the round-3 model; V2 is the round-37 shear-aux model. Dynamic table is post-hoc scoring only; no model was trained with it."
+}

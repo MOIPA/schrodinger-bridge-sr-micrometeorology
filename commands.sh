@@ -85,3 +85,21 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
   --statics-dir "$V3_AGL_AUDIT_STATICS" \
   --wrf-root "$V3_AGL_AUDIT_WRF" \
   --out "$V3_AGL_AUDIT_OUT"
+
+# ---- Round 42: V3-B2 static/dynamic-height paired scoring ------------------
+# GPU scoring of the selected original test batches; no training or weight
+# update.  All inputs are supplied by environment variables (no server path in
+# this file).  Outputs are aggregate per-hour SSE and summaries only.
+: "${V3_HEIGHT_SCORE_OUT:?set V3_HEIGHT_SCORE_OUT to a new output directory}"
+: "${V3_HEIGHT_SCORE_ROUND3:?set V3_HEIGHT_SCORE_ROUND3 to the frozen round-3 run root}"
+: "${V3_HEIGHT_SCORE_V2:?set V3_HEIGHT_SCORE_V2 to the frozen round-37 run root}"
+: "${V3_HEIGHT_SCORE_WRF:?set V3_HEIGHT_SCORE_WRF to the MYJ d04 wrfout root}"
+: "${V3_HEIGHT_SCORE_A164:?set V3_HEIGHT_SCORE_A164 to the round-41 dynamic-height archive}"
+
+"$PYTHON" -m unittest tests.test_phase10_v3_height_score -q
+"$PYTHON" scripts/outline/165_phase10_v3_height_score.py \
+  --round3-root "$V3_HEIGHT_SCORE_ROUND3" \
+  --v2-root "$V3_HEIGHT_SCORE_V2" \
+  --wrf-root "$V3_HEIGHT_SCORE_WRF" \
+  --a164-dir "$V3_HEIGHT_SCORE_A164" \
+  --out "$V3_HEIGHT_SCORE_OUT"

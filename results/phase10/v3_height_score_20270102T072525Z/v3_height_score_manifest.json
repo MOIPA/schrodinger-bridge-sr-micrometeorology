@@ -1,0 +1,79 @@
+{
+  "role": "phase10 round42 V3-B2 static vs dynamic height paired scoring (de-identified manifest)",
+  "branch": "experiment/phase10-v3-height-score",
+  "base_commit": "f52801d",
+  "manifest_created_utc": "20270102T073518Z",
+  "n_files": 14,
+  "files": [
+    {
+      "path": "commands.sh",
+      "sha256": "f9c342b863e8af17febfd56bbb9d7ebb7fa53707ff6777f378a7b75a7607551d",
+      "bytes": 5377
+    },
+    {
+      "path": "docs/phase10/v3_height_score_report.md",
+      "sha256": "72f94b119e28e87c5aca80dca0e84bd7a2d78adff214a104304a66fba5e43f9a",
+      "bytes": 7777
+    },
+    {
+      "path": "scripts/outline/165_phase10_v3_height_score.py",
+      "sha256": "dc29822f5666cc81a145db3763d2cb1f120c75a28cb0abcffe89fe6189776442",
+      "bytes": 31506
+    },
+    {
+      "path": "tests/test_phase10_v3_height_score.py",
+      "sha256": "07c668010c3e609e2d44669b38bc101c1eb389dd01eddbd8f9f4a5ea66d1bbc5",
+      "bytes": 2448
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/README.md",
+      "sha256": "37be082e8e7210302b594ab4b00891e51df0746dc9b177cab38d9889ed2f5e20",
+      "bytes": 2349
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/REPORT.md",
+      "sha256": "72f94b119e28e87c5aca80dca0e84bd7a2d78adff214a104304a66fba5e43f9a",
+      "bytes": 7777
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_checks.json",
+      "sha256": "b86de784cef1cf582745f21d51a4c8df3dbd0b4fdcdeaed1144293a0bd70a433",
+      "bytes": 744
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_direct30-70.csv",
+      "sha256": "4aa8c37b25ce5836cfe2ac10445a46f7ba9e8d21c6a3c782f6d2812ad90b0024",
+      "bytes": 9206
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_effects.csv",
+      "sha256": "bd8771d01f2c9b6d1c54ace63d8f535422bb295c89dde3d797e0b6ef7c988abe",
+      "bytes": 20057
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_hourly_shear.csv",
+      "sha256": "da5e0b7d055adc315c6047e04f20f5e7c8f12e24f568f05d0426fb9f7a8599da",
+      "bytes": 56704
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_hourly_wind.csv",
+      "sha256": "41bb01b42add510913c9634ba414988fa53a2a40da525e95a433fb6dca7891cb",
+      "bytes": 43842
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_meta.json",
+      "sha256": "072f136792b08cce8f2800b458cfd86d10ce6eb37ae6021f3dbca83bb6029965",
+      "bytes": 1353
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_static_archive_check.csv",
+      "sha256": "0ab69071a86d5202e3e0097e7a1e5cc595c0e999033cc1161afbaa4e3bc9eaa9",
+      "bytes": 852
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/v3_height_score_summary.csv",
+      "sha256": "6482ff14133f20409a41b447aad24be3a5aff9e79bb24c5c377cabaa619d138f",
+      "bytes": 51331
+    }
+  ]
+}
