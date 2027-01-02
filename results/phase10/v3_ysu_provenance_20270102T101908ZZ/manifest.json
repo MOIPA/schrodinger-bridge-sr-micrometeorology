@@ -1,0 +1,45 @@
+{
+ "task": "Round 47 YSU provenance audit",
+ "files": {
+  "scripts/outline/172_phase10_v3_ysu_provenance.py": {
+   "sha256": "e6892f79d197d40d605e8f76cdf86f56047e57961f575d44c44b4fe2b5181587",
+   "bytes": 18014
+  },
+  "tests/test_phase10_v3_ysu_provenance.py": {
+   "sha256": "3f1cc404739d54a4577fdeccf7778447bae0f91570954c76c0eba79ab77c1ed4",
+   "bytes": 2668
+  },
+  "docs/phase10/v3_ysu_provenance_report.md": {
+   "sha256": "1d5fa8b98a881020dbfae8cd2257bf70ed14948f181a4ffdf41b43442ec6acc9",
+   "bytes": 6863
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/README.md": {
+   "sha256": "e872fa93be18b27f36623412347a2057d271a99652a071263a6ded0aeff2e2f7",
+   "bytes": 586
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/v3_ysu_provenance_18hours.csv": {
+   "sha256": "8592fb5c741c0854687970738c5ce257c9057a5cdd6d48a05020937ccfa31298",
+   "bytes": 695
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/v3_ysu_provenance_configs.csv": {
+   "sha256": "30b3deccfac4e737b0dcc72cafb13a85f5a80052d36e182eb36bf0ab38850bd4",
+   "bytes": 2989
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/v3_ysu_provenance_headers.csv": {
+   "sha256": "bc1901f6a29329084a463c9f13f294fc5897cb9ffa3606058866605c0b55d66a",
+   "bytes": 5087
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/v3_ysu_provenance_raw_vs_cache.csv": {
+   "sha256": "676b618008431706e5dad7f8c241ee252601e077faaaf8d827e544e0b69a883f",
+   "bytes": 9714
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/v3_ysu_provenance_summary.json": {
+   "sha256": "0e262656ffc50cb8345cde789c5bbe86384c5b079ed8eff9b8f539ae2b11852b",
+   "bytes": 12745
+  },
+  "results/phase10/v3_ysu_provenance_20270102T101908ZZ/v3_ysu_provenance_times.csv": {
+   "sha256": "b866de5f993ca7455a515c089724a5fe7d320dae996b101a64579eca69853fad",
+   "bytes": 3840
+  }
+ }
+}

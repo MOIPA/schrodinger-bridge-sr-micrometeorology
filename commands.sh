@@ -159,3 +159,10 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
   --xfer-normalize "$V3_YSU_XFER_NORM" --fold-normalize "$V3_YSU_FOLD_NORM" \
   --xfer-split "$V3_YSU_XFER_SPLIT" --folds-root "$V3_YSU_FOLDS" \
   --out "$V3_YSU_OUT"
+
+# Round 47 YSU provenance audit (read-only CPU; see report for arguments)
+# python scripts/outline/172_phase10_v3_ysu_provenance.py --round3-root <R3> --v2-root <V2> \
+#   --transfer-out <round46/results/.../v3_ysu_transfer_20270102T085900Z> \
+#   --ysu-root <YSU wrfout> --fine-cache <prepare_npz_outline_fine> --coarse-cache <prepare_npz_outline_coarse_d01> \
+#   --segments-csv <round32 segments.csv> --out <new results dir>
+# python -m unittest -q tests.test_phase10_v3_ysu_provenance
