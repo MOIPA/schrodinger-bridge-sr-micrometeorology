@@ -1,0 +1,60 @@
+{
+ "task": "Round 46 V3-C2 YSU frozen transfer",
+ "task_start": "2027-01-02T08:52:31Z",
+ "task_file_sha": "0f15cc96f325e40e4c2e3eebf4e175ad243c0aa63fe237537f7246201c582172",
+ "script_sha256": "385638d9c58ddd5d5464a822e6c2bb9c3cf68ccafc6f1caecc31b53562713f7c",
+ "weight_sha256": {
+  "R3": {
+   "1": "262d2ba2b2b184f033da4e6ae57ba551b055078b21f14f06d61911cc1eb0e13e",
+   "2": "048a95875207d251314cc070ac6b1c0eef20dcf11797fa76e47c25cbf815d069",
+   "3": "06789acbd5b8af0e52ea47b237c18f1c968e97210fbb569f8e9ff26a3f0a5dff",
+   "4": "f7dd330a520dc89e9059ab599df0baaa9f40cabace3be98c4b7ae1cdca1ec364"
+  },
+  "V2": {
+   "1": "f3359b6f27d7ecf2b40007f2bc930363123b4b89fe3bccc844fa1d142da0f94a",
+   "2": "24abc18468527be1c8e28dd642beab1b6449255ac4231418ea3b410531ca0c37",
+   "3": "66c3505ec4a6a3b3289028d68d1b9cb00726841b1f9cc0b426fc7ffa48853971",
+   "4": "61057371f4c74256b3b7dbad8580de3a218b7909636c8918466c04c6d3a4eefb"
+  }
+ },
+ "static_sha256": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+ "rules": {
+  "hours": "672 UTC hours 2020-07-04T00..2020-07-31T23",
+  "scopes": [
+   "all672",
+   "fold1",
+   "fold2",
+   "fold3",
+   "fold4",
+   "last48",
+   "drop_last2"
+  ],
+  "heights": [
+   10,
+   30,
+   50,
+   70,
+   100,
+   150,
+   200,
+   300,
+   500,
+   700,
+   1000
+  ],
+  "pairs7": [
+   "30-50",
+   "50-70",
+   "70-100",
+   "100-150",
+   "150-200",
+   "200-300",
+   "300-500"
+  ],
+  "six": "direct30-70 + 70-100..300-500",
+  "B0": "same field, static table before training only (B0 from y0)",
+  "normalization": "fold MYJ training sigma copied to ysu for both models",
+  "dynamic": "YSU own d04 PH+PHB/HGT, post-hoc scoring only"
+ },
+ "note": "no weights updated; only YSU coarse input and YSU fine reference"
+}

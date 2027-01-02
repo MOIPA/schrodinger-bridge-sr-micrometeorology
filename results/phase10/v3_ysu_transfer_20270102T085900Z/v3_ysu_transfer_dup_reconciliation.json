@@ -1,0 +1,15 @@
+{
+ "issue": "dup_rows n/sse were collected by searching all B0 rows after both paths; V2 pass double-counted B0 (n_wind8 190080 vs R3 95040)",
+ "impact": "bookkeeping only: per-height B0 rows duplicated and identical; metrics deduped before all aggregates",
+ "fix": "recomputed n/sse per path from dedup B0 rows; verified 16 B0 rows/hour have identical per-height n/sse; hash comparisons already passed",
+ "after": {
+  "dup_same_truth_hash_672": true,
+  "dup_same_b0_hash_672": true,
+  "dup_same_n_wind8_672": true,
+  "dup_same_sse_wind8_672": true,
+  "dup_same_n_adj7_672": true,
+  "dup_same_sse_adj7_672": true,
+  "dup_same_n_direct_672": true,
+  "dup_same_sse_direct_672": true
+ }
+}

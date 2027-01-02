@@ -1,0 +1,134 @@
+{
+ "task": "Round 46 V3-C2",
+ "commit_base": "215086eb50f3922216b61cf4bbd6fe25ccce80d1",
+ "files": {
+  "scripts/outline/170_phase10_v3_ysu_transfer.py": {
+   "sha256": "b2413ebe1e7a2460d321de06466fed4c8300a77d296424f0917bee1eecf5d8ff",
+   "bytes": 24305
+  },
+  "scripts/outline/171_phase10_v3_ysu_transfer_qualification.py": {
+   "sha256": "d66688ac09f707fe43b01a6a0b3c9bc00dea6e9763e96d3de5dfe4ec40642343",
+   "bytes": 4736
+  },
+  "tests/test_phase10_v3_ysu_transfer.py": {
+   "sha256": "58af3046b6cb95339af74ffc89567b6570c68a835e3d922b7da731485bfdbdd6",
+   "bytes": 4038
+  },
+  "docs/phase10/v3_ysu_transfer_report.md": {
+   "sha256": "740477ac964944ea26196cba9bf72936b55d33e39accdd92c06cb4c48f8484ca",
+   "bytes": 8660
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/README.md": {
+   "sha256": "a1b67e66c32ff3fb7e8c2b3262a7678c1ac55cc3decdf1bba3b82e6aa725a326",
+   "bytes": 492
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/REPORT.md": {
+   "sha256": "740477ac964944ea26196cba9bf72936b55d33e39accdd92c06cb4c48f8484ca",
+   "bytes": 8660
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/commands.sh": {
+   "sha256": "ade025732154e10300d6a72c74b51454bd6b7bd635b0d918ec80247d4c371287",
+   "bytes": 585
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_checks.json": {
+   "sha256": "6e616a176be6ead22e2984958eb8b0d83689df0f56abd8ffd7e5f1a3322986fc",
+   "bytes": 3556
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_config_checks.json": {
+   "sha256": "cbf06587ba1b2fb49f5d852debc44e78085f51fb8c407b8f6c94ddb632290dd5",
+   "bytes": 3078
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_derived_norm_fold1.json": {
+   "sha256": "ee420afaafe67ee08c9a574a4ba9cba58a828e33fdbe3194c52fe4422e77f536",
+   "bytes": 27489
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_derived_norm_fold2.json": {
+   "sha256": "faaf32fb1e780e0425cf5d3a523bbbf2f0469aaf6e0692796ef4fabcd8dc3379",
+   "bytes": 27538
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_derived_norm_fold3.json": {
+   "sha256": "a6987826400df66790bb312dbfdedc623b93548a2d3a5aa5e0f0a62b80976303",
+   "bytes": 27584
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_derived_norm_fold4.json": {
+   "sha256": "15fd359090067e61355d98cd85b25f978a8bbe122dfde28a8d45c98233931959",
+   "bytes": 27413
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_dup_hashes_all.csv": {
+   "sha256": "097c4a663efa49b3c1009b1dc12c6e2ddfcef4c474914b21d71be09aaba922df",
+   "bytes": 304911
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_dup_path_R3.csv": {
+   "sha256": "44e6e80b44c72414d8d3406162e8ee8d3f4c307a1897ece0ae4d588f8f202718",
+   "bytes": 152499
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_dup_path_V2.csv": {
+   "sha256": "4ca542e3546654316cc84187c135499703957fed8be640fa84c6f81308ffb91a",
+   "bytes": 152499
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_dup_reconciliation.json": {
+   "sha256": "3578d091d9a1cbec8d40420754543d735f41bc1063712f0bd0809d04fbc2644c",
+   "bytes": 685
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_dynamic_geometry.csv": {
+   "sha256": "e7ada4829de9112bce87276a93bf360dac5e8b037f297cb2cf48606c48a4fb1c",
+   "bytes": 92886
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_effects.csv": {
+   "sha256": "b9156ebf0a71280e84f1e2ee0d1ecd7d4af4eb9e2fd2b5e0deb36c03c5a75ab8",
+   "bytes": 18764
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_freeze.json": {
+   "sha256": "01b467dbdbe7c016e044b9108971bede06d5adc398db4688d3d28c96ea9e813e",
+   "bytes": 1728
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_hourly_direct30-70.csv": {
+   "sha256": "bb2f1c8b720a93003e1ddd493d818a202a8705751f64eae3c4b30a1f1df2a6bc",
+   "bytes": 251925
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_hourly_direct30-70_dedup.csv": {
+   "sha256": "7a5033387d1ae8da5c418a46e18b97f5780081cfdd0dbb370ecf97add1d88598",
+   "bytes": 189012
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_hourly_shear.csv": {
+   "sha256": "c9b54461ef42e67c8c31b037e155888eb45b6dbf5ef78b7317dcb47a2c84fca3",
+   "bytes": 1715902
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_hourly_shear_dedup.csv": {
+   "sha256": "fad46f2cbe9b62be2868f34dc06e43f8e80fecfae05954246374dfc0eb262bd2",
+   "bytes": 1287271
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_hourly_wind.csv": {
+   "sha256": "8c158e172733a0076c5308d2c90a4b5539d4dd5dae66c7673fe4c489b066dd91",
+   "bytes": 1468561
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_hourly_wind_dedup.csv": {
+   "sha256": "0d99b4cd08f0169872879b230e31a255560791285081ae087f62714a6dd9acca",
+   "bytes": 1103405
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_meta.json": {
+   "sha256": "2c501d6c85140a971514c09e890148ea5e81c09425ec22462906c6ea75dd0a96",
+   "bytes": 804
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_metrics.csv": {
+   "sha256": "71a360f017199941df84a0006d0fabea76001f2c4c076942197c69a7569fff39",
+   "bytes": 27995
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_qualification.csv": {
+   "sha256": "420e20661ec4796844648e773fb7cf1ef84276d4f2a3df8c31a03ef8f649c4d5",
+   "bytes": 12077
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_qualification_summary.csv": {
+   "sha256": "0e2b2b8d0bde7faaf7c65b95cc1581ec3ffe99f52be541be204bc1e42a4fd541",
+   "bytes": 3332
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_stats.json": {
+   "sha256": "de33a81387ae493741c5f0b0ec2790060bf1664a1d5e9359b368f068633b3f5d",
+   "bytes": 3302
+  },
+  "results/phase10/v3_ysu_transfer_20270102T085900Z/v3_ysu_transfer_times.csv": {
+   "sha256": "663b8c4e879a146fa98d181c1eda83cc13c539274982ac2965b6434a1f502ddc",
+   "bytes": 115868
+  }
+ }
+}

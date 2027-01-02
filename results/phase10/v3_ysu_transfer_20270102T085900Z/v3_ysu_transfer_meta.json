@@ -1,0 +1,19 @@
+{
+ "task": "Round 46 V3-C2 YSU frozen transfer",
+ "task_start": "2027-01-02T08:52:31Z",
+ "elapsed_s": 491.15932273864746,
+ "gpu_seconds": 156.82718896865845,
+ "n_forward_calls": 672,
+ "n_weight_updates": 0,
+ "device": "NVIDIA RTX PRO 5000 Blackwell",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_alloc_bytes": 1338471936,
+ "n_hours": 672,
+ "all_checks_after": 1,
+ "n_checks": 113,
+ "note": "duplicate B0 summary accounting fixed before reporting: per-path n/sse recomputed from dedup B0; no inference/metric changed",
+ "all_boolean_checks_pass": true,
+ "n_boolean_checks": 113,
+ "post_freeze_script_sha256": "b2413ebe1e7a2460d321de06466fed4c8300a77d296424f0917bee1eecf5d8ff",
+ "postfreeze_note": "after freeze, only the Times string compare and duplicate-B0 bookkeeping were fixed; inference metrics unchanged"
+}
