@@ -53,3 +53,10 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
 
 "$PYTHON" -m unittest tests.test_phase10_v3_diagnostics -q
 "$PYTHON" scripts/outline/161_phase10_v3_diagnostics.py --out "$V3_DIAG_OUT"
+
+# ---- Round 39: V3-04 endpoint-error decomposition (CPU, read-only) --------
+# No training, inference, or model updates.  The two input runs are frozen.
+: "${V3_ENDPOINT_OUT:?set V3_ENDPOINT_OUT to a new output directory}"
+
+"$PYTHON" -m unittest tests.test_phase10_v3_endpoint -q
+"$PYTHON" scripts/outline/162_phase10_v3_endpoint.py --out "$V3_ENDPOINT_OUT"

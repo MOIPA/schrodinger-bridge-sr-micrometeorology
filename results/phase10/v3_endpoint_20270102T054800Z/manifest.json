@@ -1,0 +1,89 @@
+{
+  "role": "phase10 round39 V3-04 endpoint-error decomposition (de-identified manifest)",
+  "branch": "experiment/phase10-v3-endpoint",
+  "base_commit": "ab19e86",
+  "manifest_created_utc": "20270102T055353Z",
+  "n_files": 15,
+  "checks": {
+    "n_checks": 33,
+    "all_pass": true,
+    "n_tests": 11
+  },
+  "files": [
+    {
+      "path": "commands.sh",
+      "sha256": "1b838bf3ca73745cafd7311d1e8ee815610666109b5bb1d64bc9a8eba7bcc742",
+      "bytes": 2980
+    },
+    {
+      "path": "docs/phase10/v3_endpoint_report.md",
+      "sha256": "425800d362c26ec2d74d2a0ccfe6bcbc07b53eb0ba4e7b1f90e8fd0e9e198806",
+      "bytes": 10685
+    },
+    {
+      "path": "scripts/outline/162_phase10_v3_endpoint.py",
+      "sha256": "617d9587ed1fa1762efe66035e466436416376864470920b648d7c66d5397dd9",
+      "bytes": 24414
+    },
+    {
+      "path": "tests/test_phase10_v3_endpoint.py",
+      "sha256": "7495dce96d7b38fc098bec641ba0f23ed43c321a3e82259029bb33df277ee4ec",
+      "bytes": 7011
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/README.md",
+      "sha256": "ae77438fd20c674752e58f2d6288fcd00de6c17c6bf1a604a7a0c6e2108d678b",
+      "bytes": 2237
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/REPORT.md",
+      "sha256": "425800d362c26ec2d74d2a0ccfe6bcbc07b53eb0ba4e7b1f90e8fd0e9e198806",
+      "bytes": 10685
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_checks.json",
+      "sha256": "63215a10f20adc90d07125ec55d445ff545f8e16b48bb342143b7be0d973b646",
+      "bytes": 1260
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_common_qualification.csv",
+      "sha256": "1f773687a4f08d2ff7456c795734c201dd41446418e31c4ac1961ba915f0bbac",
+      "bytes": 2878
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_common_transitions.csv",
+      "sha256": "8445ebb1c44a945654fd45953725a3e9cf187d06881c6813653d19f8c3cafac0",
+      "bytes": 5949
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_cos_summary.csv",
+      "sha256": "12ea054426f1331e6ca7b3e1f8cb62c5350c5d49ae85313fcab12b96d289a54c",
+      "bytes": 2274
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_hourly.csv",
+      "sha256": "1a2faa2a2bfe598afeeec04f006b17bf841b1bca5b51cad9e63a2018f140a812",
+      "bytes": 2447530
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_scopes.csv",
+      "sha256": "a7e8108a48ef85f73f4c8960c1920e61f1599c6fffacb0140d0acd12866c5d0f",
+      "bytes": 23117
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_strict_categories.csv",
+      "sha256": "d215762452b87487085bc4d8664af262825c1d2e9701abd199362c31fcc5fca6",
+      "bytes": 1263
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_summary.json",
+      "sha256": "607de62a7aa3d2e307206a80b8d2462a33a4a6da6ba3f68838b030bad83b65d7",
+      "bytes": 17932
+    },
+    {
+      "path": "results/phase10/v3_endpoint_20270102T054800Z/v3_endpoint_v2_denominator.csv",
+      "sha256": "c909ec0689f44fcfbac2a3f5a812d49ccfeed780a90a43db5f7ab7f8c24c354c",
+      "bytes": 1459
+    }
+  ]
+}
