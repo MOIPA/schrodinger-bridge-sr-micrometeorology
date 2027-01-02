@@ -1,0 +1,29 @@
+{
+  "n_hours_672": true,
+  "folds_168": true,
+  "all_times_ok": true,
+  "n_masked_zero": true,
+  "n_nan_zero": true,
+  "n_defaultfill_zero": true,
+  "no_fill_attrs": true,
+  "idx_minus1_zero": true,
+  "idx_lt_minus2_zero": true,
+  "idx_gt21_zero": true,
+  "all_valid_11880": true,
+  "all_w_in_0_1": true,
+  "mono_all": true,
+  "w_sum_err_all": 0.0,
+  "w_sum_err_ok": true,
+  "n_idx_changed_500_total": 7936356,
+  "frac_idx_changed_500": 0.9941122534872535,
+  "n_hours_500_changed": 672,
+  "idx500_mode_counts": {
+    "8": 672
+  },
+  "same_30_50_70_frac_min": 1.0,
+  "same_30_50_70_frac_max": 1.0,
+  "n_idx_changed_8_total": 7939813,
+  "frac_idx_changed_8": 0.9945452791806958,
+  "n_hours_same3_incomplete": 0,
+  "elapsed_cpu_s": 5.827875137329102
+}

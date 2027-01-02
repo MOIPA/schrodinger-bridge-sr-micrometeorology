@@ -47,6 +47,14 @@ class TestV3HeightScore(unittest.TestCase):
         self.assertLess(q["V2_vs_R3_static_pct"], 0)
         self.assertLess(q["V2_vs_R3_dynamic_pct"], 0)
 
+    def test_165_source_uses_corrected_units(self):
+        src=(ROOT/"scripts/outline/165_phase10_v3_height_score.py").read_text()
+        self.assertIn("R3_dynamic_minus_static_native",src)
+        self.assertIn("R3_dyn_vs_static_pct",src)
+        e=_read("v3_height_score_effects.csv")
+        q=e[(e.scope=="all12")&(e.metric=="wind_500")].iloc[0]
+        self.assertAlmostEqual(q["R3_dyn_minus_static_pp"]/100,q["R3_dynamic"]-q["R3_static"],places=8)
+
     def test_static_archive_reproduction_exact(self):
         c = _read("v3_height_score_static_archive_check.csv")
         self.assertEqual(len(c), 24)

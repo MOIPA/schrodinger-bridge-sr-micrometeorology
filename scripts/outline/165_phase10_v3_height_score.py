@@ -508,10 +508,14 @@ def main():
                          "V2_dynamic": float(pv2.loc[(sc, mt), "dynamic"]),
                          "B0_static": float(p0.loc[(sc, mt), "static"]),
                          "B0_dynamic": float(p0.loc[(sc, mt), "dynamic"]),
-                         "R3_dyn_minus_static_pp": 100.0 * (piv.loc[(sc, mt), "dynamic"] - piv.loc[(sc, mt), "static"]),
-                         "V2_dyn_minus_static_pp": 100.0 * (pv2.loc[(sc, mt), "dynamic"] - pv2.loc[(sc, mt), "static"]),
-                         "V2_vs_R3_static_pct": 100.0 * (pv2.loc[(sc, mt), "static"] / piv.loc[(sc, mt), "static"] - 1),
-                         "V2_vs_R3_dynamic_pct": 100.0 * (pv2.loc[(sc, mt), "dynamic"] / piv.loc[(sc, mt), "dynamic"] - 1)})
+                         "R3_dynamic_minus_static_native": float(piv.loc[(sc, mt), "dynamic"] - piv.loc[(sc, mt), "static"]),
+                         "V2_dynamic_minus_static_native": float(pv2.loc[(sc, mt), "dynamic"] - pv2.loc[(sc, mt), "static"]),
+                         "R3_dyn_vs_static_pct": 100.0 * (float(piv.loc[(sc, mt), "dynamic"] / piv.loc[(sc, mt), "static"]) - 1),
+                         "V2_dyn_vs_static_pct": 100.0 * (float(pv2.loc[(sc, mt), "dynamic"] / pv2.loc[(sc, mt), "static"]) - 1),
+                         "V2_vs_R3_static_pct": 100.0 * (float(pv2.loc[(sc, mt), "static"] / piv.loc[(sc, mt), "static"]) - 1),
+                         "V2_vs_R3_dynamic_pct": 100.0 * (float(pv2.loc[(sc, mt), "dynamic"] / piv.loc[(sc, mt), "dynamic"]) - 1),
+                         "V2_vs_R3_dyn_minus_static_pp": (100.0 * (float(pv2.loc[(sc, mt), "dynamic"] / piv.loc[(sc, mt), "dynamic"]) - 1)
+                                                         - 100.0 * (float(pv2.loc[(sc, mt), "static"] / piv.loc[(sc, mt), "static"]) - 1))})
     eff2 = pd.DataFrame(outd)
     eff2.to_csv(out / "v3_height_score_effects.csv", index=False)
 

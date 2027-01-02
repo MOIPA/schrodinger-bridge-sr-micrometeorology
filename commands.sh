@@ -103,3 +103,19 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
   --wrf-root "$V3_HEIGHT_SCORE_WRF" \
   --a164-dir "$V3_HEIGHT_SCORE_A164" \
   --out "$V3_HEIGHT_SCORE_OUT"
+
+# ---- Round 43: V3-B3 full 672-hour static/dynamic-height paired scoring ----
+# One GPU pass only; no training and no weight update.  All inputs are env vars.
+: "${V3_HEIGHT_FULL_OUT:?set V3_HEIGHT_FULL_OUT to a new output directory}"
+: "${V3_HEIGHT_FULL_ROUND3:?set V3_HEIGHT_FULL_ROUND3 to the frozen round-3 run root}"
+: "${V3_HEIGHT_FULL_V2:?set V3_HEIGHT_FULL_V2 to the frozen round-37 run root}"
+: "${V3_HEIGHT_FULL_WRF:?set V3_HEIGHT_FULL_WRF to the MYJ d04 wrfout root}"
+: "${V3_HEIGHT_FULL_CACHE:?set V3_HEIGHT_FULL_CACHE to a new dynamic-height cache path}"
+"$PYTHON" -m unittest tests.test_phase10_v3_height_full -q
+"$PYTHON" scripts/outline/166_phase10_v3_height_full.py \
+  --round3-root "$V3_HEIGHT_FULL_ROUND3" --v2-root "$V3_HEIGHT_FULL_V2" \
+  --wrf-root "$V3_HEIGHT_FULL_WRF" --out "$V3_HEIGHT_FULL_OUT" \
+  --dyn-cache "$V3_HEIGHT_FULL_CACHE" --task-start 2027-01-02T07:53:17Z \
+  --budget-seconds 1800
+# After a successful inference pass, CPU-only re-analysis from the saved CSVs:
+# "$PYTHON" scripts/outline/166_phase10_v3_height_full.py ... --resume-csv

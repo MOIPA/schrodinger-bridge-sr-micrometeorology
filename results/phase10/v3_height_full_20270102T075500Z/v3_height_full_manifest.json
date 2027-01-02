@@ -1,0 +1,129 @@
+{
+  "role": "phase10 round43 V3-B3 full 672h static/dynamic height paired scoring (de-identified manifest)",
+  "branch": "experiment/phase10-v3-height-full",
+  "base_commit": "a16beb410d4ca0753014a962faee19f6c13b52e6",
+  "manifest_created_utc": "20270102T080908Z",
+  "n_files": 24,
+  "files": [
+    {
+      "path": "commands.sh",
+      "bytes": 6455,
+      "sha256": "8d9400ed08267b8c23c6ef0817700bde5ca0eeebb5fd1badc2e7df5183516a54"
+    },
+    {
+      "path": "docs/phase10/v3_height_full_report.md",
+      "bytes": 6991,
+      "sha256": "081a2f56e8059c6db608642bbbf2ccdfbd9e9cf3ea31b73da25beffcfb7cf731"
+    },
+    {
+      "path": "scripts/outline/166_phase10_v3_height_full.py",
+      "bytes": 33615,
+      "sha256": "8a8d13deacc22a6a18ceaeccacc9178c9e7ad84b01d590e5ba49aabf9a283e7e"
+    },
+    {
+      "path": "scripts/outline/165_phase10_v3_height_score.py",
+      "bytes": 32069,
+      "sha256": "cc94f2bd4f35e590e32643516a5a8289d5dee4c5a63c2398e16c9e9fa780fb99"
+    },
+    {
+      "path": "tests/test_phase10_v3_height_full.py",
+      "bytes": 3299,
+      "sha256": "8faa680151516ed7b58133410b30bf4e868ca67946edef21537b829df16affeb"
+    },
+    {
+      "path": "tests/test_phase10_v3_height_score.py",
+      "bytes": 2905,
+      "sha256": "3047b840160c9ed2f7019d4de327c55ac013b13d673b1136fa58387ad8c21282"
+    },
+    {
+      "path": "docs/phase10/v3_height_score_report.md",
+      "bytes": 8472,
+      "sha256": "5dd3197c0dfac37ade1b73ff251758fc7e01718112c9d5202be15a3c36a7ea83"
+    },
+    {
+      "path": "results/phase10/v3_height_score_20270102T072525Z/README.md",
+      "bytes": 2427,
+      "sha256": "7688ee255b55fbc3bd84c8338797602e930eae740af30c0b1cd9e90471a0a2cc"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/README.md",
+      "bytes": 3239,
+      "sha256": "b46df0ecd6a9c38b0123d3ba6af29e3b6e067e502e0642e53fd679eebb7cc822"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/REPORT.md",
+      "bytes": 6991,
+      "sha256": "081a2f56e8059c6db608642bbbf2ccdfbd9e9cf3ea31b73da25beffcfb7cf731"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_checks.json",
+      "bytes": 1481,
+      "sha256": "9baa8f55f8a9100d8fa530c5f161ba2d06a0d6f0d0856835be1dd45bffda0dd7"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_direct30-70.csv",
+      "bytes": 399994,
+      "sha256": "bfa5a89b50b3bf787a5904a9cac47a6f5de38646b9a87acfe991131ccb6fbf62"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_effects.csv",
+      "bytes": 39520,
+      "sha256": "276e42ca2552c504869d21272d69ec754d05e21cf15439fc7dc9be7a5f55db33"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_freeze.json",
+      "bytes": 1906,
+      "sha256": "68b320765ae438958a7d0c9464cb413632b4c045cab74d36cb2b0d22dbd07c2d"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_geometry.csv",
+      "bytes": 92715,
+      "sha256": "2594248973acc335b3787efde165776a73f9c8851164b9a4c52d111ec2360916"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_hourly_shear.csv",
+      "bytes": 2712432,
+      "sha256": "8b4d5df16e30cc320303d5f2497184c47a9697a2f6ab8588347d7dc88b8ffd27"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_hourly_wind.csv",
+      "bytes": 2445917,
+      "sha256": "73ada64ac57dccf51bf3290e436623020c51c79b49ec340c592a724052bf5f40"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_meta.json",
+      "bytes": 386,
+      "sha256": "a11000743371f83a9980e335d4e754c3da8adff6dcd1396484413dc22768b161"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_preflight_checks.json",
+      "bytes": 748,
+      "sha256": "96498d74e16a3f8d129746c5ba8f9e62b31de6ff1a4439d792dd49ba9deae720"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_qualification.csv",
+      "bytes": 28989,
+      "sha256": "9b46fb668c3fd7e6e20710faf6de25ff9d20155f6312182011ed4f465a5aeec1"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_qualification_summary.csv",
+      "bytes": 7227,
+      "sha256": "15dbecdd86a7496eaa8140b779de6e1e155b215686ff0ebe26210ee42f69002d"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_runtime.json",
+      "bytes": 565,
+      "sha256": "bb06517e6a27b843ae22c5c55f3dfbe9ac721999ac2d60efe0892971b1af0945"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_static_archive_check.csv",
+      "bytes": 84507,
+      "sha256": "acff8760f55bb00746db2ffdda3bb460650992e76c7c1a7403f65f8cfe2351bd"
+    },
+    {
+      "path": "results/phase10/v3_height_full_20270102T075500Z/v3_height_full_summary.csv",
+      "bytes": 62267,
+      "sha256": "3b6f2b89bd1610dc40ac9d8155f974f5b17a657ba73957afdd4e748817264de9"
+    }
+  ]
+}

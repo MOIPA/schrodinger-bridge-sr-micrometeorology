@@ -1,0 +1,62 @@
+{
+  "task": "Round 43 V3-B3 full 672h static/dynamic AGL paired scoring",
+  "task_start": "2027-01-02T07:53:17Z",
+  "budget_seconds": 1800,
+  "script": "166_phase10_v3_height_full.py",
+  "script_sha256": "8a8d13deacc22a6a18ceaeccacc9178c9e7ad84b01d590e5ba49aabf9a283e7e",
+  "weights_sha256": {
+    "R3": {
+      "1": "262d2ba2b2b184f033da4e6ae57ba551b055078b21f14f06d61911cc1eb0e13e",
+      "2": "048a95875207d251314cc070ac6b1c0eef20dcf11797fa76e47c25cbf815d069",
+      "3": "06789acbd5b8af0e52ea47b237c18f1c968e97210fbb569f8e9ff26a3f0a5dff",
+      "4": "f7dd330a520dc89e9059ab599df0baaa9f40cabace3be98c4b7ae1cdca1ec364"
+    },
+    "V2": {
+      "1": "f3359b6f27d7ecf2b40007f2bc930363123b4b89fe3bccc844fa1d142da0f94a",
+      "2": "24abc18468527be1c8e28dd642beab1b6449255ac4231418ea3b410531ca0c37",
+      "3": "66c3505ec4a6a3b3289028d68d1b9cb00726841b1f9cc0b426fc7ffa48853971",
+      "4": "61057371f4c74256b3b7dbad8580de3a218b7909636c8918466c04c6d3a4eefb"
+    }
+  },
+  "rules": {
+    "hours": "672 UTC hours 2020-07-04T00:00:00 .. 2020-07-31T23:00:00",
+    "scopes": [
+      "all672",
+      "fold1",
+      "fold2",
+      "fold3",
+      "fold4",
+      "last48",
+      "drop_last2"
+    ],
+    "thresholds_percent": [
+      0.0,
+      1.0,
+      5.0
+    ],
+    "wind_8": [
+      30,
+      50,
+      70,
+      100,
+      150,
+      200,
+      300,
+      500
+    ],
+    "shear7": [
+      "30-50",
+      "50-70",
+      "70-100",
+      "100-150",
+      "150-200",
+      "200-300",
+      "300-500"
+    ],
+    "six": "30-70 direct + 70-100,100-150,150-200,200-300,300-500",
+    "direct30_70": "((e_u70-e_u30)/40)^2 + ((e_v70-e_v30)/40)^2",
+    "gate": "same batch/order/weights/precision; no retraining; one GPU",
+    "budget": "1800 s total from task_start including preflight and inference"
+  },
+  "note": "Script hash updated after round-43 post-inference bug fixes; inference weights and task start unchanged."
+}

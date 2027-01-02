@@ -1,0 +1,16 @@
+{
+  "task": "Round 43 V3-B3 full 672h paired scoring",
+  "first_successful_inference_last_progress": {
+    "calls": 672,
+    "ver": "V2",
+    "fold": 4,
+    "batch": 83,
+    "elapsed_s": 362
+  },
+  "note": "elapsed_s from the first successful inference process and includes CPU preflight; later CSV-only re-analyses used CPU and no GPU.",
+  "n_weight_updates": 0,
+  "gpu_budget_seconds": 1800,
+  "n_forward_calls": 672,
+  "raw_log_published": false,
+  "raw_log_reason": "The driver log contains machine paths; only this de-identified timing summary is published."
+}

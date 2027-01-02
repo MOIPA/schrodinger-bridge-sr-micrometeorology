@@ -13,8 +13,8 @@ No retraining, no test-time adaptation, no changed historical run.
 ## Headline
 
 - **500 m wind gets worse under dynamic height for both models**:
-  R3 +2.0109 pp RMSE, V2 +1.8071 pp (static table → dynamic table).
-- **300–500 m shear gets slightly better**: R3 −0.006038 pp, V2 −0.005958 pp
+  R3 RMSE +0.020109 m s-1 (relative +2.2281%), V2 +0.018070 m s-1 (+1.9546%) (static table → dynamic table).
+- **300–500 m shear gets slightly better**: R3 −6.038e-5 s-1 (relative −1.2701%), V2 −5.958e-5 s-1 (−1.2414%)
   (RMSE difference); this is a very small change.
 - Relative to R3, V2 improves 7-pair adjacent shear by 4.40% (static) or
   4.83% (dynamic), but the 500 m wind is 2.44%/2.17% worse, and the

@@ -1,0 +1,12 @@
+{
+  "task": "Round 43 V3-B3 full 672h static/dynamic AGL paired scoring",
+  "task_start": "2027-01-02T07:53:17Z",
+  "budget_seconds": 1800,
+  "elapsed_s": 19.52611780166626,
+  "n_forward_calls": 672,
+  "n_weight_updates": 0,
+  "device": "NVIDIA RTX PRO 5000 Blackwell",
+  "torch": "2.14.1+cu130",
+  "peak_gpu_alloc_bytes": 0,
+  "note": "dynamic height table is post-hoc scoring only."
+}
