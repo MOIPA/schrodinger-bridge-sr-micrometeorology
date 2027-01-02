@@ -1,0 +1,91 @@
+{
+ "round": "44",
+ "name": "V3-B4 fixed-partition spatial diagnostics",
+ "files": [
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/README.md",
+   "sha256": "c3902578ea424b3bf04c8c75989aea5328edce40b5e0d16446822dd0132d1ee4",
+   "bytes": 956
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/REPORT.md",
+   "sha256": "df4ace51c703113b933fa624e614bd8c4aa7681466ff3893e9a7812102a55f10",
+   "bytes": 11291
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_checks.json",
+   "sha256": "e18fc7c9f6c6760033509224ec3fc4559768c1783048c4c3634c3d7cfd040e81",
+   "bytes": 5278
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_effects.csv",
+   "sha256": "1b46646f5b5c4024dda1162c1f39cc7352f4d3829fe102c4d174a1889c0f7c4b",
+   "bytes": 156563
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_height_index_changes.csv",
+   "sha256": "e97149b65e49e511402fac4e2d83c32c2ebd0bc9927af75f8b47964438593efd",
+   "bytes": 215
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_hourly_checks.csv",
+   "sha256": "490476d5e271bd82b5e765c8d91c536593ec7deab38c5c4f06234380d9ea61e2",
+   "bytes": 260941
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_hourly_direct30-70.csv",
+   "sha256": "d55e266ca2f3550b28aa881c52001dafca5b24e832e9b8397888f2c620f7a3ca",
+   "bytes": 1007263
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_hourly_shear.csv",
+   "sha256": "a5e828b391eb8df0334a92f1efba72d65453e64a6605f987f83ed61f31d619d8",
+   "bytes": 6856359
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_hourly_wind.csv",
+   "sha256": "5f5d24bcc6b61bd46c25b58d8ee9abd695a0f4e9bf0698ec01fcd44328d8ba80",
+   "bytes": 6236687
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_meta.json",
+   "sha256": "5b83b6ad4daea0d16066f7c2ca88fc3f7e4f92d8fa6ff7e4ff66b15973362457",
+   "bytes": 409
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_partition_freeze.json",
+   "sha256": "e181c544a592c1304355b89b3d83a4baa9e9f1c2679f9df5240a6d0388d61a23",
+   "bytes": 2993
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_preflight_checks.json",
+   "sha256": "68f9c85c81dd41e985df1ef3eade1b62b8238be59de524215913adbef1e5d700",
+   "bytes": 624
+  },
+  {
+   "path": "results/phase10/v3_spatial_20270102T082055Z/v3_spatial_summary.csv",
+   "sha256": "88d743541d7adf087b96f206209465f163191c7c1f489b0f9fecebfa0457c3b6",
+   "bytes": 152672
+  },
+  {
+   "path": "scripts/outline/167_phase10_v3_spatial.py",
+   "sha256": "629b45444df5555f7ee2681ca1addf10abe29a5498ffc90686cc99d89392fa00",
+   "bytes": 26398
+  },
+  {
+   "path": "tests/test_phase10_v3_spatial.py",
+   "sha256": "bc4ace1085922e0567641013e3c8f7220b4f284b99f1e9c30d3284dbad280dde",
+   "bytes": 6123
+  },
+  {
+   "path": "docs/phase10/v3_spatial_report.md",
+   "sha256": "df4ace51c703113b933fa624e614bd8c4aa7681466ff3893e9a7812102a55f10",
+   "bytes": 11291
+  },
+  {
+   "path": "commands.sh",
+   "sha256": "64de878ed9f0b9019d13a0a9accb75fcc211d9c9a0c4c915b54bc63c5d74033d",
+   "bytes": 7499
+  }
+ ]
+}

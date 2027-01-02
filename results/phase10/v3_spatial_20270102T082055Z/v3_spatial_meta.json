@@ -1,0 +1,12 @@
+{
+  "task": "Round 44 V3-B4 fixed-partition spatial diagnostics",
+  "task_start": "2027-01-02T08:20:55Z",
+  "budget_seconds": 1800,
+  "elapsed_s": 84.33081698417664,
+  "n_forward_calls": 672,
+  "n_weight_updates": 0,
+  "device": "NVIDIA RTX PRO 5000 Blackwell",
+  "torch": "2.14.1+cu130",
+  "peak_gpu_alloc_bytes": 1338471936,
+  "note": "dynamic AGL table is post-hoc scoring only; no training or selection"
+}

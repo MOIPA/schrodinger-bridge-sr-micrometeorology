@@ -1,0 +1,22 @@
+{
+  "water_6030": true,
+  "lowland_2925": true,
+  "highland_2925": true,
+  "land_5850": true,
+  "all_11880": true,
+  "partition_sum": true,
+  "no_water_land_overlap": true,
+  "low_high_disjoint": true,
+  "no_land_eq_median": true,
+  "dyn_cache_shape_ok": true,
+  "dyn_idx_minus1_zero": true,
+  "dyn_idx_lt_minus2_zero": true,
+  "dyn_idx_gt21_zero": true,
+  "dyn_w_sum_ident_0": true,
+  "loader_order_same_chronological": true,
+  "n_loader_hours_672": true,
+  "n_idx_changed_8_total": 7939813,
+  "n_idx_changed_8_denominator": 63866880,
+  "frac_idx_changed_8": 0.12431815989758697,
+  "round43_denominator_missing_factor": 8
+}

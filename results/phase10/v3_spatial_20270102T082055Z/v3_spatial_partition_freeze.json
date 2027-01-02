@@ -1,0 +1,85 @@
+{
+  "task": "Round 44 V3-B4 fixed-partition spatial diagnostics (dynamic height)",
+  "task_start": "2027-01-02T08:20:55Z",
+  "budget_seconds": 1800,
+  "script": "167_phase10_v3_spatial.py",
+  "script_sha256": "629b45444df5555f7ee2681ca1addf10abe29a5498ffc90686cc99d89392fa00",
+  "statics_sha256": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+  "dyn_cache_sha256": "2e20169bd5437a1a4911f13c1ebe1aff52752cf1bab34d7be4f128c8e3c734e5",
+  "weights_sha256": {
+    "R3": {
+      "1": "262d2ba2b2b184f033da4e6ae57ba551b055078b21f14f06d61911cc1eb0e13e",
+      "2": "048a95875207d251314cc070ac6b1c0eef20dcf11797fa76e47c25cbf815d069",
+      "3": "06789acbd5b8af0e52ea47b237c18f1c968e97210fbb569f8e9ff26a3f0a5dff",
+      "4": "f7dd330a520dc89e9059ab599df0baaa9f40cabace3be98c4b7ae1cdca1ec364"
+    },
+    "V2": {
+      "1": "f3359b6f27d7ecf2b40007f2bc930363123b4b89fe3bccc844fa1d142da0f94a",
+      "2": "24abc18468527be1c8e28dd642beab1b6449255ac4231418ea3b410531ca0c37",
+      "3": "66c3505ec4a6a3b3289028d68d1b9cb00726841b1f9cc0b426fc7ffa48853971",
+      "4": "61057371f4c74256b3b7dbad8580de3a218b7909636c8918466c04c6d3a4eefb"
+    }
+  },
+  "partitions": {
+    "water_threshold": 0.5,
+    "land_hgt_median_m": 45.9559440612793,
+    "land_median_rule": "lowland = land & hgt<=median; highland = land & hgt>median",
+    "group_sizes": {
+      "water": 6030,
+      "lowland": 2925,
+      "highland": 2925,
+      "land": 5850,
+      "all": 11880
+    },
+    "group_mask_sha256": {
+      "water": "3a3dba9923feffc0328e73dfbc356080885ee26d16ed1ddf800285f14ec09bbb",
+      "lowland": "31f11b1be63c267ecde84b48cc318d548e17b420526abf92e1d2947f903c9f3d",
+      "highland": "0326c26661d5823c4ed97a1e209dfadcfd5733fe494130cee68cf3b4ae525974",
+      "land": "89e1717b1ffb51993c690408bcd821968b181e623da8935922e6e2da3721405a",
+      "all": "1b59327e96ba8c84b38178af66219949822ed1f6879b77aa580944cf7d73cd1c"
+    },
+    "water_min": 0.0,
+    "water_max": 1.0,
+    "hgt_min": -9.313225746154785e-10,
+    "hgt_max": 707.1439208984375,
+    "land_eq_median_count": 0,
+    "overlap_water_land": 0
+  },
+  "rules": {
+    "hours": "672 UTC hours 2020-07-04 .. 2020-07-31; 4 folds of 168",
+    "groups": "water>=0.5; land low/high at median hgt; land=low+high; all=11880",
+    "dyn": "round-43 dynamic AGL tables (post-hoc; never used for training)",
+    "scopes": [
+      "all672",
+      "fold1",
+      "fold2",
+      "fold3",
+      "fold4",
+      "last48",
+      "drop_last2"
+    ],
+    "wind_8": [
+      30,
+      50,
+      70,
+      100,
+      150,
+      200,
+      300,
+      500
+    ],
+    "shear7": [
+      "30-50",
+      "50-70",
+      "70-100",
+      "100-150",
+      "150-200",
+      "200-300",
+      "300-500"
+    ],
+    "six": "30-70 direct + 70-100,100-150,150-200,200-300,300-500",
+    "direct30_70": "((e_u70-e_u30)/40)^2+((e_v70-e_v30)/40)^2",
+    "units": "RMSE = sqrt(sum SSE / sum n); wind 8h n=8*group_size*hours",
+    "budget": "1800 s from task_start including GPU preflight/retry"
+  }
+}

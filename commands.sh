@@ -119,3 +119,19 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
   --budget-seconds 1800
 # After a successful inference pass, CPU-only re-analysis from the saved CSVs:
 # "$PYTHON" scripts/outline/166_phase10_v3_height_full.py ... --resume-csv
+
+# ---- Round 44: V3-B4 fixed-partition (water / lowland / highland) diagnostics ----
+# CPU analysis of frozen predictions; GPU forward only, no training.  Paths are
+# supplied via environment variables (nothing private is stored here).
+: "${V3_SPATIAL_OUT:?set V3_SPATIAL_OUT to a new output directory}"
+: "${V3_SPATIAL_ROUND3:?set V3_SPATIAL_ROUND3 to the frozen round-3 root}"
+: "${V3_SPATIAL_V2:?set V3_SPATIAL_V2 to the frozen round-37 root}"
+: "${V3_SPATIAL_ROUND43:?set V3_SPATIAL_ROUND43 to the round-43 results dir}"
+: "${V3_SPATIAL_STATICS:?set V3_SPATIAL_STATICS to fold1 statics.npz}"
+: "${V3_SPATIAL_DYN:?set V3_SPATIAL_DYN to the round-43 dynamic AGL cache}"
+"$PYTHON" -m unittest tests.test_phase10_v3_spatial -q
+"$PYTHON" scripts/outline/167_phase10_v3_spatial.py \
+  --round3-root "$V3_SPATIAL_ROUND3" --v2-root "$V3_SPATIAL_V2" \
+  --round43-results "$V3_SPATIAL_ROUND43" --statics-npz "$V3_SPATIAL_STATICS" \
+  --dyn-cache "$V3_SPATIAL_DYN" --out "$V3_SPATIAL_OUT" \
+  --task-start 2027-01-02T08:20:55Z --budget-seconds 1800
