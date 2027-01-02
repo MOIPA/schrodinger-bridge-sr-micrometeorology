@@ -1,0 +1,25 @@
+{
+ "task": "V3-C1 YSU compatibility",
+ "rows": 672,
+ "target_m": [
+  30,
+  50,
+  70,
+  100,
+  150,
+  200,
+  300,
+  500
+ ],
+ "n_dynamic_sample_times": 20,
+ "static_sha": "b00b865fc163260dff97fbc94e5abd5658848892cb69c73696ab189c38c602d3",
+ "checks_true": 147,
+ "checks_false": [],
+ "limitations": [
+  "sampled Times/XLAT/PH only",
+  "no inference",
+  "no full-month variable scan"
+ ],
+ "task_start": "2027-01-02T08:38:33Z",
+ "elapsed_sec": null
+}

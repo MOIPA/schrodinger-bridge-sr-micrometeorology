@@ -135,3 +135,27 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
   --round43-results "$V3_SPATIAL_ROUND43" --statics-npz "$V3_SPATIAL_STATICS" \
   --dyn-cache "$V3_SPATIAL_DYN" --out "$V3_SPATIAL_OUT" \
   --task-start 2027-01-02T08:20:55Z --budget-seconds 1800
+
+# ---- Round 45: V3-C1 YSU/MYJ compatibility (read-only CPU) ----
+: "${V3_YSU_MYJ_ROOT:?set to MYJ main-month wrfout dir}"
+: "${V3_YSU_YSU_ROOT:?set to YSU main-month wrfout dir}"
+: "${V3_YSU_FOLDS:?set to phase10_round2/folds root}"
+: "${V3_YSU_XFER_STATIC:?set to xfer_ysu statics.npz}"
+: "${V3_YSU_FREEZE:?set to v3_spatial_partition_freeze.json}"
+: "${V3_YSU_COARSE:?set to prepare_npz_outline_coarse_d01}"
+: "${V3_YSU_FINE:?set to prepare_npz_outline_fine}"
+: "${V3_YSU_XFER_NORM:?set to xfer_ysu normalize_config.json}"
+: "${V3_YSU_FOLD_NORM:?set to fold1 normalize_config.json}"
+: "${V3_YSU_XFER_SPLIT:?set to xfer_ysu split.json}"
+: "${V3_YSU_OUT:?set to a new output directory}"
+"$PYTHON" -m unittest tests.test_phase10_v3_ysu_compat -q
+"$PYTHON" scripts/outline/168_phase10_v3_ysu_compat.py \
+  --myj-root "$V3_YSU_MYJ_ROOT" --ysu-root "$V3_YSU_YSU_ROOT" \
+  --folds-root "$V3_YSU_FOLDS" --xfer-static "$V3_YSU_XFER_STATIC" \
+  --freeze-json "$V3_YSU_FREEZE" --out "$V3_YSU_OUT" \
+  --task-start 2027-01-02T08:38:33Z
+"$PYTHON" scripts/outline/169_phase10_v3_ysu_cache_checks.py \
+  --coarse-dir "$V3_YSU_COARSE" --fine-dir "$V3_YSU_FINE" \
+  --xfer-normalize "$V3_YSU_XFER_NORM" --fold-normalize "$V3_YSU_FOLD_NORM" \
+  --xfer-split "$V3_YSU_XFER_SPLIT" --folds-root "$V3_YSU_FOLDS" \
+  --out "$V3_YSU_OUT"

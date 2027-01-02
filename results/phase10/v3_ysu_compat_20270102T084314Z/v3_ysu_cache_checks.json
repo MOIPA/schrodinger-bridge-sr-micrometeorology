@@ -1,0 +1,12 @@
+{
+ "all_hourly_caches_for_672": true,
+ "cache_missing": 0,
+ "coszen_equal_all_samples": true,
+ "coszen_present_all_samples": true,
+ "old_norm_ysu_equals_myj_arrays": true,
+ "old_norm_differs_from_fold_norm": true,
+ "old_ysu_test144_overlap_with_union672": 144,
+ "old_ysu_test144_subset_of_union": true,
+ "old_ysu_test_is_0716_0731": true,
+ "old_ysu_split_count_test": 144
+}

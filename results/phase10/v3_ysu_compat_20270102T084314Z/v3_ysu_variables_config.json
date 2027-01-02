@@ -1,0 +1,138 @@
+{
+ "d04": {
+  "n_myj": 112,
+  "n_ysu": 133,
+  "only_myj": [
+   "CLAT",
+   "COSALPHA",
+   "COSZEN",
+   "EL_PBL",
+   "LAI",
+   "MF_VX_INV",
+   "SINALPHA",
+   "SR",
+   "TKE_PBL",
+   "TMN",
+   "U10E",
+   "V10E"
+  ],
+  "only_ysu": [
+   "GLW",
+   "ISEEDARRAY_SPP_LSM",
+   "LWDNB",
+   "LWDNBC",
+   "LWDNT",
+   "LWDNTC",
+   "LWUPB",
+   "LWUPBC",
+   "LWUPT",
+   "LWUPTC",
+   "MAX_MSTFX",
+   "MAX_MSTFY",
+   "QGRAUP",
+   "RAINC",
+   "RAINNC",
+   "RAINSH",
+   "REFD_MAX",
+   "SAVE_TOPO_FROM_REAL",
+   "SH2O",
+   "SMOIS",
+   "SWDNB",
+   "SWDNBC",
+   "SWDNT",
+   "SWDNTC",
+   "SWDOWN",
+   "SWNORM",
+   "SWUPB",
+   "SWUPBC",
+   "SWUPT",
+   "SWUPTC",
+   "THIS_IS_AN_IDEAL_RUN",
+   "TISO",
+   "VAR_SSO"
+  ],
+  "attr_diff": [
+   {
+    "attr": "BL_PBL_PHYSICS",
+    "myj": "2",
+    "ysu": "1"
+   },
+   {
+    "attr": "SF_SFCLAY_PHYSICS",
+    "myj": "2",
+    "ysu": "1"
+   }
+  ],
+  "map_proj": 3,
+  "has_cosalpha": true,
+  "ysu_has_cosalpha": false
+ },
+ "d01": {
+  "n_myj": 112,
+  "n_ysu": 133,
+  "only_myj": [
+   "CLAT",
+   "COSALPHA",
+   "COSZEN",
+   "EL_PBL",
+   "LAI",
+   "MF_VX_INV",
+   "SINALPHA",
+   "SR",
+   "TKE_PBL",
+   "TMN",
+   "U10E",
+   "V10E"
+  ],
+  "only_ysu": [
+   "GLW",
+   "ISEEDARRAY_SPP_LSM",
+   "LWDNB",
+   "LWDNBC",
+   "LWDNT",
+   "LWDNTC",
+   "LWUPB",
+   "LWUPBC",
+   "LWUPT",
+   "LWUPTC",
+   "MAX_MSTFX",
+   "MAX_MSTFY",
+   "QGRAUP",
+   "RAINC",
+   "RAINNC",
+   "RAINSH",
+   "REFD_MAX",
+   "SAVE_TOPO_FROM_REAL",
+   "SH2O",
+   "SMOIS",
+   "SWDNB",
+   "SWDNBC",
+   "SWDNT",
+   "SWDNTC",
+   "SWDOWN",
+   "SWNORM",
+   "SWUPB",
+   "SWUPBC",
+   "SWUPT",
+   "SWUPTC",
+   "THIS_IS_AN_IDEAL_RUN",
+   "TISO",
+   "VAR_SSO"
+  ],
+  "attr_diff": [
+   {
+    "attr": "BL_PBL_PHYSICS",
+    "myj": "2",
+    "ysu": "1"
+   },
+   {
+    "attr": "SF_SFCLAY_PHYSICS",
+    "myj": "2",
+    "ysu": "1"
+   }
+  ],
+  "map_proj": 3,
+  "has_cosalpha": true,
+  "ysu_has_cosalpha": false
+ }
+}

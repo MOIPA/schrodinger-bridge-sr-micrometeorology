@@ -1,0 +1,5 @@
+scheme,domain,n_files,n_unique,n_expected,n_20200704_31,expected_20200704_31,missing,duplicate
+myj,d01,31,31,31,28,28,0,0
+myj,d04,744,744,744,672,672,0,0
+ysu,d01,31,31,31,28,28,0,0
+ysu,d04,744,744,744,672,672,0,0
