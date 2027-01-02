@@ -1,0 +1,21 @@
+{
+  "n_hourly_rows_checked": 4704,
+  "n_scope_rows_checked": 77,
+  "n_cos_scopes_checked": 7,
+  "row_max_abs_diff": {
+    "r_lower": 0.0,
+    "r_upper": 0.0,
+    "vec_mse": 0.0,
+    "amplitude": 0.0,
+    "alignment": 0.0,
+    "cos_uncentered": 0.0
+  },
+  "scope_max_abs_diff": {
+    "vec_mse": 4.547473508864641e-13,
+    "amplitude": 1.4210854715202004e-14,
+    "alignment": 4.547473508864641e-13
+  },
+  "cos_max_abs_diff": 0.0,
+  "cos_fields_checked": 28,
+  "all_pass": true
+}

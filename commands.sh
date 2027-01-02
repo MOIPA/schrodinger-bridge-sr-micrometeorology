@@ -60,3 +60,11 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
 
 "$PYTHON" -m unittest tests.test_phase10_v3_endpoint -q
 "$PYTHON" scripts/outline/162_phase10_v3_endpoint.py --out "$V3_ENDPOINT_OUT"
+
+# ---- Round 40: correct B0 endpoint source (CPU, read-only) ---------------
+# The inputs are the frozen round-3 and round-37 archives; round-39 outputs
+# stay untouched.  Output goes to a new sibling directory.
+: "${V3_ENDPOINT_FIX_OUT:?set V3_ENDPOINT_FIX_OUT to a new output directory}"
+
+"$PYTHON" -m unittest tests.test_phase10_v3_endpoint tests.test_phase10_v3_endpoint_fix -q
+"$PYTHON" scripts/outline/163_phase10_v3_endpoint_fix.py --out "$V3_ENDPOINT_FIX_OUT"

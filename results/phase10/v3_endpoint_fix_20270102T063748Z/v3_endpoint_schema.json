@@ -1,0 +1,31 @@
+{
+  "schema": "phase10 round40 v3 endpoint fix (B0 source correction)",
+  "row_count_hourly": 4704,
+  "scope_rows": 77,
+  "n_grid_points_per_hour_pair": 11880,
+  "accumulated_columns": {
+    "columns": [
+      "*_vec_mse",
+      "*_amplitude",
+      "*_alignment"
+    ],
+    "meaning": "sum over n_obs grid points (SSE); unit s^-2; NOT a mean",
+    "note": "historical names retained for exact comparison with round 39"
+  },
+  "normalised_columns": {
+    "*_rms_lower": "sqrt(SSE_lower / n_obs), m s^-1",
+    "*_rms_upper": "sqrt(SSE_upper / n_obs), m s^-1",
+    "*_vec_mse_per_point": "SSE_vec / n_obs, s^-2",
+    "*_amplitude_per_point": "SSE_amplitude / n_obs, s^-2",
+    "*_alignment_per_point": "SSE_alignment / n_obs, s^-2"
+  },
+  "row_checks": [
+    "row_check_n_obs_11880",
+    "row_check_hour",
+    "row_check_pair",
+    "row_check_layer_pair",
+    "row_check_denominator_positive",
+    "row_check_cos_in_unit_interval"
+  ],
+  "b0_source": "old acc_y0 + old acc_sh_y0 (round 40 corrected; round 39 used acc_agl by mistake)"
+}
