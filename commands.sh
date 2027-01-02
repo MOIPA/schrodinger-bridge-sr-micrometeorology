@@ -45,3 +45,11 @@ bash scripts/outline/157_phase10_v2_shear_run.sh train "$V2_SHEAR_RUN_OUT"
 bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
 "$PYTHON" scripts/outline/159_phase10_v2_shear_run_report.py \
   --run "$V2_SHEAR_RUN_OUT"
+
+# ---- Round 38: archived V3 shear diagnostics (CPU, read-only) ------------
+# No training, inference, or model updates.  The output directory is a new
+# sibling of the frozen round-3 and round-37 result directories.
+: "${V3_DIAG_OUT:?set V3_DIAG_OUT to a new output directory}"
+
+"$PYTHON" -m unittest tests.test_phase10_v3_diagnostics -q
+"$PYTHON" scripts/outline/161_phase10_v3_diagnostics.py --out "$V3_DIAG_OUT"

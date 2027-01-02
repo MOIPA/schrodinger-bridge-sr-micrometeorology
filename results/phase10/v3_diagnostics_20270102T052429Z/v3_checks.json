@@ -1,0 +1,23 @@
+{
+  "hours_unique_672": true,
+  "hours_contiguous_hourly": true,
+  "fold_hours_168_each": true,
+  "hours_equal_old_new": true,
+  "all_counts_11880": true,
+  "counts_positive_all_hours_levels": true,
+  "counts_equal_between_models": true,
+  "counts_equal_baseline": true,
+  "shear_count_is_upper_level_count": true,
+  "b0_wind_identical_old_new": true,
+  "b0_shear_identical_old_new": true,
+  "all_used_accumulators_finite": true,
+  "b0_profile_identical_old_new": true,
+  "quadrant_total_4704": true,
+  "quadrant_counts_sum_to_total": true,
+  "transition_rows_sum_4704": true,
+  "decomp_hourly_rows_4704": true,
+  "decomp_no_negative_align": true,
+  "decomp_magnitude_le_vector": true,
+  "decomp_closure_within_1e-12": true,
+  "all_checks_pass": true
+}

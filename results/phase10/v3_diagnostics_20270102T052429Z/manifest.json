@@ -1,0 +1,93 @@
+{
+  "role": "phase10 round38 v3 archived shear diagnostics (de-identified manifest)",
+  "branch": "experiment/phase10-v3-diagnostics",
+  "base_commit": "23e9aa061d3f8172a9d1688c3abf557c37bd5d78",
+  "manifest_created_utc": "20270102T053654Z",
+  "n_files": 16,
+  "checks": {
+    "n_checks": 21,
+    "all_pass": true
+  },
+  "files": [
+    {
+      "path": "commands.sh",
+      "sha256": "abe51d0e00c0afa0b3592583d3c7c1609e5351d21358ea185e088a30feba84bd",
+      "bytes": 2620
+    },
+    {
+      "path": "docs/phase10/v3_data_inventory_subagent.md",
+      "sha256": "c266d887e9fd3d3ae5ef9fd550f92ba5151181723cf43d23d664a9fc388cf516",
+      "bytes": 3994
+    },
+    {
+      "path": "docs/phase10/v3_diagnostics_report.md",
+      "sha256": "85c67cd802abd64b2c690310594b89941bd4a23230a1653133c6e8aebebda698",
+      "bytes": 12079
+    },
+    {
+      "path": "scripts/outline/161_phase10_v3_diagnostics.py",
+      "sha256": "0822302c091b65911a3a63f285a86c2f7efae777bae9aaefb732df7e97d1c007",
+      "bytes": 20599
+    },
+    {
+      "path": "tests/test_phase10_v3_diagnostics.py",
+      "sha256": "85d65fa3f75a1d21fb79409089773a403814a921c27786853ea6db48997356b0",
+      "bytes": 9417
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/README.md",
+      "sha256": "1f7e5348a2dc567a01dd12ebe3c92bd2a482b4019f3bc6ead221b1e9b8e38a7a",
+      "bytes": 2079
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/REPORT.md",
+      "sha256": "85c67cd802abd64b2c690310594b89941bd4a23230a1653133c6e8aebebda698",
+      "bytes": 12079
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_checks.json",
+      "sha256": "a09d82d7ebfd044b08c47e822e3719a48748cdf838c6e3595113842a4924bcd8",
+      "bytes": 752
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_quadrant_transitions.csv",
+      "sha256": "2baa4759e058691950437046cb4e505fac0f7e2e66220494448ed58265ca1851",
+      "bytes": 1092
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_quadrants.csv",
+      "sha256": "e796f07acc79c876e4987fc58c6d7cba85acfa427836eee20795984b7916b945",
+      "bytes": 740
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_shear_decomp_bands.csv",
+      "sha256": "51920fecff34d416fd2a610a93dfbe021c226c4d117e615cb7a70bc687da62fb",
+      "bytes": 6041
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_shear_decomp_hourly.csv",
+      "sha256": "5f38542658fcb919cb2a159fd2c11ad4d8dba4e1d97d5d398f0da47c9fdbf3b7",
+      "bytes": 983003
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_shear_decomp_summary.csv",
+      "sha256": "f29f9fde8803a6c7c1bf77c62d85d4af025492d637d52494f1ae95eba86fc37d",
+      "bytes": 598
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_shear_metrics.csv",
+      "sha256": "c478a852d1851bd73a73347554711d9ee33f16879fabba0a54b489ff458f255c",
+      "bytes": 153613
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_summary.json",
+      "sha256": "fe05c32d156e9e094cb524db992206ca72530e9d4fd559aaf83b45f8e6be10a8",
+      "bytes": 8581
+    },
+    {
+      "path": "results/phase10/v3_diagnostics_20270102T052429Z/v3_threshold_ties_neutral.csv",
+      "sha256": "eba7988f3ddf23ba5a52d41a40e450d11fd42d2e6f9be7486bb09a1348d57091",
+      "bytes": 244
+    }
+  ]
+}
