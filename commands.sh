@@ -166,3 +166,9 @@ bash scripts/outline/157_phase10_v2_shear_run.sh eval "$V2_SHEAR_RUN_OUT"
 #   --ysu-root <YSU wrfout> --fine-cache <prepare_npz_outline_fine> --coarse-cache <prepare_npz_outline_coarse_d01> \
 #   --segments-csv <round32 segments.csv> --out <new results dir>
 # python -m unittest -q tests.test_phase10_v3_ysu_provenance
+
+# Round 48 YSU boundary provenance fill (read-only CPU; 8 missing hours)
+# python scripts/outline/173_phase10_v3_ysu_boundaries.py --times-csv <round46 times.csv> \
+#   --prov-summary <round47 summary.json> --ysu-root <YSU wrfout> --fine-cache <...> \
+#   --coarse-cache <...> --out <new results dir>
+# python -m unittest -q tests.test_phase10_v3_ysu_boundaries

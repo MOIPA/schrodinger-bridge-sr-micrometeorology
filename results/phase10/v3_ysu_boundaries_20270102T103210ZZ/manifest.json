@@ -1,0 +1,45 @@
+{
+ "task": "Round 48 YSU boundary provenance fill",
+ "files": {
+  "scripts/outline/173_phase10_v3_ysu_boundaries.py": {
+   "sha256": "858dd94a4b82cac079535db2ebebe1d5379ff4b3382fd7b8612d93f03bd06966",
+   "bytes": 8481
+  },
+  "tests/test_phase10_v3_ysu_boundaries.py": {
+   "sha256": "9724855c7ce85368367d942d70ac94cdb38373366e1b5f58a8751a0864ff2fcd",
+   "bytes": 1886
+  },
+  "docs/phase10/v3_ysu_boundaries_report.md": {
+   "sha256": "14e15ddf52d757d760ce84bfab5cb5dbee7de481d1719ad583a0ca869e1d15b4",
+   "bytes": 3402
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/README.md": {
+   "sha256": "c7dce4eca9cf5c4b1ecb0cca5e9040fc77a3bab25e941a3f1e33c2d739762335",
+   "bytes": 585
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/v3_ysu_boundaries_gap8.csv": {
+   "sha256": "5f07126b828dd529348238e2eacbd495db7ed8c950582be6e72271edf9b0c0ec",
+   "bytes": 164
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/v3_ysu_boundaries_headers.csv": {
+   "sha256": "55d65d8164219cfa471b36130f0887526c8933a82c4f9b2fd0c7f7618378d4b3",
+   "bytes": 2601
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/v3_ysu_boundaries_raw_vs_cache.csv": {
+   "sha256": "790b641a4825188a7ac5a83380b4e8952365775f94cae864036b0d4db4f3d52a",
+   "bytes": 4723
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/v3_ysu_boundaries_summary.json": {
+   "sha256": "faf498551bec9f2244e432ffbfc3281b6b4a9c8ad7cb55c41736d866215deabb",
+   "bytes": 7268
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/v3_ysu_boundaries_targets.csv": {
+   "sha256": "82122abe8e0fcad3191031b0766421958d0616c40347d282767830a85fee6456",
+   "bytes": 2155
+  },
+  "results/phase10/v3_ysu_boundaries_20270102T103210ZZ/v3_ysu_boundaries_times.csv": {
+   "sha256": "a99cc195092ccd0e8f8a0cc5b476c42b7e31865d6a6c17793c1f303255e56ed4",
+   "bytes": 627
+  }
+ }
+}
